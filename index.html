@@ -68,6 +68,10 @@
   .pk-actions button{flex:1; min-height:40px; padding:8px 0; border-radius:10px; border:1px solid var(--line);
     background:var(--card); color:var(--text); font-size:13px; font-weight:700}
   .pk-actions button.pk-add{background:var(--accent); color:#191900; border-color:var(--accent)}
+  .card.urgent{border:2px solid var(--accent)}
+  .urgent-badge{display:inline-block; font-size:11px; font-weight:800; padding:2px 8px; border-radius:999px;
+    background:var(--minus); color:#fff; margin-left:6px; vertical-align:2px}
+  .urgent-badge.tomorrow{background:var(--accent); color:#191900}
 </style>
 </head>
 <body>
@@ -195,6 +199,10 @@
       <select id="lot-area"></select>
       <label>自分の地域（この地域の抽選を優先表示）</label>
       <select id="my-area"></select>
+    </div>
+    <div class="card urgent hidden" id="lot-urgent-card">
+      <div style="font-weight:700; margin-bottom:6px">締切間近（48時間以内）</div>
+      <div id="lot-urgent"></div>
     </div>
     <div class="card"><div id="lottery-list"></div></div>
   </section>
@@ -632,7 +640,39 @@ function fillAreas(){
 document.getElementById("lot-area").addEventListener("change", renderLotteries);
 document.getElementById("my-area").addEventListener("change", e=>{ myArea = e.target.value; store.set("myArea", myArea); renderLotteries(); });
 const LOT_STATUS = ["未応募","応募済み","当選","落選"];
+function remainHM(iso){
+  const ms = new Date(iso).getTime() - Date.now(); if (ms <= 0) return "まもなく終了";
+  const m = Math.floor(ms/6e4), h = Math.floor(m/60);
+  return h >= 24 ? `あと${Math.floor(h/24)}日${h%24}時間` : (h > 0 ? `あと${h}時間${m%60}分` : `あと${m}分`);
+}
+function dayLabel(iso){
+  const d = new Date(iso), n = new Date();
+  const day = x => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+  const diff = Math.round((day(d) - day(n)) / 864e5);
+  return diff === 0 ? "本日締切" : diff === 1 ? "明日締切" : "";
+}
+function renderUrgent(){
+  const now = Date.now();
+  const list = LOTTERIES.filter(l => {
+    if (!l.apply_end) return false;
+    const e = new Date(l.apply_end).getTime();
+    return e > now && e - now <= 48*36e5;
+  }).sort((a,b)=> new Date(a.apply_end) - new Date(b.apply_end));
+  document.getElementById("lot-urgent-card").classList.toggle("hidden", !list.length);
+  document.getElementById("lot-urgent").innerHTML = list.map(l=>{
+    const dl = dayLabel(l.apply_end);
+    return `<div class="item">
+      <div style="font-weight:700">${l.shop}${dl ? `<span class="urgent-badge${dl==="明日締切"?" tomorrow":""}">${dl}</span>` : ""}</div>
+      <div>${l.product}</div>
+      <div class="muted">${l.area}／${fmtDT(l.apply_end)}締切（${remainHM(l.apply_end)}）</div>
+      <div class="row" style="margin-top:6px">
+        ${l.url ? `<a class="btn small" href="${l.url}" target="_blank" rel="noopener" style="text-decoration:none">応募する</a>` : ""}
+      </div>
+    </div>`;
+  }).join("");
+}
 function renderLotteries(){
+  renderUrgent();
   const area = document.getElementById("lot-area").value;
   const now = Date.now();
   const list = LOTTERIES.filter(l => !area || l.area === area || l.area === "全国")
