@@ -1,0 +1,26 @@
+name: watch-announcements
+# 新商品発表の監視: 日中 (JST 9:00-24:00) は20分おきに軽く確認する
+on:
+  schedule:
+    - cron: "*/20 0-15 * * *" # UTC 0:00-15:59 = JST 9:00-24:59
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/fetch_announcements.py
+      - run: python scripts/watch_lotteries.py
+      - name: Commit if changed
+        run: |
+          git config user.name "pokeka-system"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet || git commit -m "watch: update products/lotteries"
+          git push
+          git push origin HEAD:gh-pages
