@@ -1,0 +1,26 @@
+name: daily-update
+# 価格・抽選の日次更新: 毎朝 JST 7:00
+on:
+  schedule:
+    - cron: "0 22 * * *" # UTC 22:00 = JST 7:00
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/fetch_prices.py
+      - run: python scripts/fetch_lotteries.py
+      - name: Commit if changed
+        run: |
+          git config user.name "pokeka-system"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet || git commit -m "daily: update prices/lotteries"
+          git push
+          git push origin HEAD:gh-pages
