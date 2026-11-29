@@ -675,7 +675,7 @@ function renderLotteries(){
   renderUrgent();
   const area = document.getElementById("lot-area").value;
   const now = Date.now();
-  const list = LOTTERIES.filter(l => !area || l.area === area || l.area === "全国")
+  const list = LOTTERIES.filter(l => !area || l.area === area)
     .sort((a,b)=>{
       const am = myArea && a.area === myArea ? 0 : 1, bm = myArea && b.area === myArea ? 0 : 1;
       if (am !== bm) return am - bm;
