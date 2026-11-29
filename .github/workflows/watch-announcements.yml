@@ -23,4 +23,3 @@ jobs:
           git add data/
           git diff --cached --quiet || git commit -m "watch: update products/lotteries"
           git push
- 
