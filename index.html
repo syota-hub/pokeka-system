@@ -145,7 +145,7 @@
       <input id="f-master-search" placeholder="名前・型番で検索">
       <div id="f-picked" class="muted"></div>
       <div id="f-picker"></div>
-      <details style="margin-top:10px">
+      <details id="f-details" style="margin-top:10px">
       <summary class="muted" style="cursor:pointer">詳細入力・マスターに無い場合（手入力）</summary>
       <label>名前（マスターに無い場合は直接入力）</label>
       <input id="f-name" placeholder="カード名／商品名">
@@ -176,7 +176,7 @@
         <div><label>購入日</label><input id="f-date" type="date"></div>
         <div><label>現在価格の手入力（任意）</label><input id="f-manual" type="number" min="0" placeholder="自動取得できない品目用"></div>
       </div>
-      <button class="btn" id="btn-add">台帳に追加</button>
+      <button class="btn" id="btn-add">この内容で追加</button>
       </details>
     </div>
     <div class="card">
@@ -477,7 +477,9 @@ function pkPick(id){
   document.getElementById("f-number").value = m.number || "";
   document.getElementById("f-rarity").value = m.rarity || "";
   document.getElementById("f-picked").textContent =
-    `選択中： ${m.name}${m.number ? "（" + m.number + "）" : ""} — 「詳細入力」を開いて個数・状態・鑑定グレード・購入価格を入れて「台帳に追加」を押してください。そのまま追加するなら検索結果の「台帳に追加」でも登録できます`;
+    `選択中： ${m.name}${m.number ? "（" + m.number + "）" : ""} — 個数・状態・鑑定グレード・購入価格を入れて「この内容で追加」を押してください。そのまま追加するなら検索結果の「台帳に追加」でも登録できます`;
+  document.getElementById("f-details").open = true;
+  document.getElementById("f-picked").scrollIntoView({behavior:"smooth", block:"nearest"});
 }
 function pkAdd(id, btn){
   const m = MASTER.singles.find(x => x.id === id); if (!m) return;
@@ -499,13 +501,17 @@ function pkAdd(id, btn){
     manual: ""
   });
   store.set("assets", assets); takeSnapshot(); renderLedger(); renderHome();
+  pickerMasterId = null;
   document.getElementById("f-picked").textContent = `台帳に追加しました： ${m.name} ×${qty}（生カード）`;
   if (btn){ const t = btn.textContent; btn.textContent = "追加しました ✓"; setTimeout(() => { btn.textContent = t; }, 1500); }
 }
 let pkTimer = null;
 document.getElementById("f-master-search").addEventListener("input", () => {
+  pickerMasterId = null;
   clearTimeout(pkTimer); pkTimer = setTimeout(renderPicker, 180);
 });
+document.getElementById("f-name").addEventListener("input", ()=>{ pickerMasterId = null; });
+document.getElementById("f-type").addEventListener("change", ()=>{ pickerMasterId = null; });
 document.getElementById("btn-add").addEventListener("click", ()=>{
   const name = document.getElementById("f-name").value.trim();
   if (!name) return alert("名前を入れてください");
@@ -526,6 +532,7 @@ document.getElementById("btn-add").addEventListener("click", ()=>{
     manual: document.getElementById("f-manual").value
   });
   store.set("assets", assets); takeSnapshot(); renderLedger(); renderHome();
+  pickerMasterId = null;
   alert("台帳に追加しました");
 });
 function filteredAssets(){
@@ -612,9 +619,10 @@ function onPhoto(file){
       document.getElementById("f-name").value = m.name || "";
       document.getElementById("f-number").value = m.number || "";
       document.getElementById("f-rarity").value = m.rarity || "";
-      document.getElementById("f-picked").textContent = `選択中： ${m.name}${m.number ? "（"+m.number+"）" : ""} — 「詳細入力」を開いて個数・購入価格を入れて「台帳に追加」を押してください`;
+      document.getElementById("f-picked").textContent = `選択中： ${m.name}${m.number ? "（"+m.number+"）" : ""} — 個数・購入価格を入れて「この内容で追加」を押してください`;
+      document.getElementById("f-details").open = true;
       document.getElementById("candidates").innerHTML = "";
-      st.textContent = "フォームに反映しました。個数・購入価格を入れて「台帳に追加」を押してください。";
+      st.textContent = "フォームに反映しました。個数・購入価格を入れて「この内容で追加」を押してください。";
     }));
   };
   rd.readAsDataURL(file);
@@ -653,7 +661,13 @@ function renderUrgent(){
     const e = new Date(l.apply_end).getTime();
     return e > now && e - now <= 48*36e5;
   }).sort((a,b)=> new Date(a.apply_end) - new Date(b.apply_end));
-  document.getElementById("lot-urgent-card").classList.toggle("hidden", !list.length);
+  const allUrgent = LOTTERIES.filter(l => {
+    if (!l.apply_end) return false;
+    const e = new Date(l.apply_end).getTime();
+    return e > now && e - now <= 48*36e5;
+  });
+  const hiddenUrgent = area ? allUrgent.length - list.length : 0;
+  document.getElementById("lot-urgent-card").classList.toggle("hidden", !(list.length || hiddenUrgent > 0));
   document.getElementById("lot-urgent").innerHTML = list.map(l=>{
     const dl = dayLabel(l.apply_end);
     return `<div class="item">
@@ -664,7 +678,7 @@ function renderUrgent(){
         ${l.url ? `<a class="btn small" href="${l.url}" target="_blank" rel="noopener" style="text-decoration:none">応募する</a>` : ""}
       </div>
     </div>`;
-  }).join("");
+  }).join("") + (hiddenUrgent > 0 ? `<div class="muted" style="margin-top:6px">他エリア・全国の締切間近が ${hiddenUrgent}件 あります（エリアを「すべてのエリア」にすると表示されます）</div>` : "");
 }
 function renderLotteries(){
   renderUrgent();
