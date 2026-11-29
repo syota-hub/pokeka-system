@@ -143,9 +143,10 @@
       </select>
       <label>マスターから選ぶ（検索）</label>
       <input id="f-master-search" placeholder="名前・型番で検索">
-      <select id="f-master"></select>
       <div id="f-picked" class="muted"></div>
       <div id="f-picker"></div>
+      <details style="margin-top:10px">
+      <summary class="muted" style="cursor:pointer">詳細入力・マスターに無い場合（手入力）</summary>
       <label>名前（マスターに無い場合は直接入力）</label>
       <input id="f-name" placeholder="カード名／商品名">
       <div class="grid2">
@@ -176,6 +177,7 @@
         <div><label>現在価格の手入力（任意）</label><input id="f-manual" type="number" min="0" placeholder="自動取得できない品目用"></div>
       </div>
       <button class="btn" id="btn-add">台帳に追加</button>
+      </details>
     </div>
     <div class="card">
       <div style="font-weight:700; margin-bottom:8px">絞り込み</div>
@@ -389,20 +391,7 @@ const masterAll = () => [
   ...MASTER.boxes.map(m=>({...m, _t:"box"})),
   ...MASTER.sets.map(m=>({...m, _t:"set"}))
 ];
-function fillMaster(){
-  const q = document.getElementById("f-master-search").value.trim();
-  const sel = document.getElementById("f-master");
-  const list = masterAll().filter(m => !q || (m.name||"").includes(q) || (m.number||"").includes(q));
-  sel.innerHTML = '<option value="">（マスター未選択）</option>' + list.map(m=>`<option value="${m.id}">${m.name}${m.number ? "（"+m.number+"）" : ""}</option>`).join("");
-}
-document.getElementById("f-master-search").addEventListener("input", fillMaster);
-document.getElementById("f-master").addEventListener("change", e=>{
-  const m = masterAll().find(x=>x.id === e.target.value); if (!m) return;
-  document.getElementById("f-name").value = m.name || "";
-  document.getElementById("f-number").value = m.number || "";
-  document.getElementById("f-rarity").value = m.rarity || "";
-  document.getElementById("f-type").value = m._t;
-});
+function fillMaster(){ /* 旧セレクト式は廃止（検索ピッカーに一本化）。初期化からの呼び出し互換のため空関数として残す */ }
 
 /* ============ カード検索ピッカー（名前→イラスト→タップで選択／追加） ============ */
 let pickerMasterId = null;   // ピッカーで「選ぶ」を押したカードの master id（セレクト未反映時の受け皿）
@@ -474,6 +463,11 @@ function renderPicker(){
   }));
   box.querySelectorAll("[data-pk-pick]").forEach(b => b.addEventListener("click", () => pkPick(b.dataset.pkPick)));
   box.querySelectorAll("[data-pk-add]").forEach(b => b.addEventListener("click", () => pkAdd(b.dataset.pkAdd, b)));
+  box.querySelectorAll("img.pk-thumb").forEach(img => img.addEventListener("error", () => {
+    const d = document.createElement("div");
+    d.className = "pk-thumb pk-thumb-none"; d.innerHTML = "画像<br>なし";
+    img.replaceWith(d);
+  }));
 }
 function pkPick(id){
   const m = MASTER.singles.find(x => x.id === id); if (!m) return;
@@ -482,10 +476,8 @@ function pkPick(id){
   document.getElementById("f-name").value = m.name || "";
   document.getElementById("f-number").value = m.number || "";
   document.getElementById("f-rarity").value = m.rarity || "";
-  const sel = document.getElementById("f-master");
-  sel.value = [...sel.options].some(o => o.value === id) ? id : "";
   document.getElementById("f-picked").textContent =
-    `選択中： ${m.name}${m.number ? "（" + m.number + "）" : ""} — 個数・状態・鑑定グレード・購入価格を入れて「台帳に追加」を押してください`;
+    `選択中： ${m.name}${m.number ? "（" + m.number + "）" : ""} — 「詳細入力」を開いて個数・状態・鑑定グレード・購入価格を入れて「台帳に追加」を押してください。そのまま追加するなら検索結果の「台帳に追加」でも登録できます`;
 }
 function pkAdd(id, btn){
   const m = MASTER.singles.find(x => x.id === id); if (!m) return;
@@ -514,17 +506,13 @@ let pkTimer = null;
 document.getElementById("f-master-search").addEventListener("input", () => {
   clearTimeout(pkTimer); pkTimer = setTimeout(renderPicker, 180);
 });
-document.getElementById("f-master").addEventListener("change", e => {
-  pickerMasterId = e.target.value || null;
-  if (e.target.value) document.getElementById("f-picked").textContent = "";
-});
 document.getElementById("btn-add").addEventListener("click", ()=>{
   const name = document.getElementById("f-name").value.trim();
   if (!name) return alert("名前を入れてください");
   assets.push({
     id: "a" + Date.now(),
     type: document.getElementById("f-type").value,
-    masterId: document.getElementById("f-master").value || pickerMasterId || null,
+    masterId: pickerMasterId || null,
     name,
     number: document.getElementById("f-number").value.trim(),
     rarity: document.getElementById("f-rarity").value.trim(),
@@ -616,10 +604,15 @@ function onPhoto(file){
     document.getElementById("candidates").innerHTML = cands.map(m =>
       `<button class="cand" data-cand="${m.id}">✔ ${m.name}${m.number ? "（"+m.number+"）" : ""}</button>`).join("");
     document.querySelectorAll("[data-cand]").forEach(b=> b.addEventListener("click", ()=>{
-      const sel = document.getElementById("f-master");
+      const m = masterAll().find(x=>x.id === b.dataset.cand); if (!m) return;
+      pickerMasterId = m.id;
       document.getElementById("f-master-search").value = "";
-      fillMaster(); sel.value = b.dataset.cand;
-      sel.dispatchEvent(new Event("change"));
+      document.getElementById("f-picker").innerHTML = "";
+      document.getElementById("f-type").value = m._t;
+      document.getElementById("f-name").value = m.name || "";
+      document.getElementById("f-number").value = m.number || "";
+      document.getElementById("f-rarity").value = m.rarity || "";
+      document.getElementById("f-picked").textContent = `選択中： ${m.name}${m.number ? "（"+m.number+"）" : ""} — 「詳細入力」を開いて個数・購入価格を入れて「台帳に追加」を押してください`;
       document.getElementById("candidates").innerHTML = "";
       st.textContent = "フォームに反映しました。個数・購入価格を入れて「台帳に追加」を押してください。";
     }));
@@ -653,7 +646,9 @@ function dayLabel(iso){
 }
 function renderUrgent(){
   const now = Date.now();
+  const area = document.getElementById("lot-area").value;
   const list = LOTTERIES.filter(l => {
+    if (area && l.area !== area) return false;
     if (!l.apply_end) return false;
     const e = new Date(l.apply_end).getTime();
     return e > now && e - now <= 48*36e5;
