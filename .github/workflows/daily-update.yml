@@ -23,4 +23,3 @@ jobs:
           git add data/
           git diff --cached --quiet || git commit -m "daily: update prices/lotteries"
           git push
-          git push origin HEAD:gh-pages
