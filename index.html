@@ -192,6 +192,17 @@
       <div class="muted" id="ledger-summary"></div>
     </div>
     <div class="card"><div id="ledger-list"></div></div>
+    <div class="card">
+      <div style="font-weight:700; margin-bottom:6px">データのバックアップ</div>
+      <div class="muted" style="margin-bottom:8px">台帳・抽選の状況・設定はこの端末の中だけに保存されています。消えてしまう前に、ときどき書き出してファイルとして保管してください。</div>
+      <div class="muted" id="backup-last" style="margin-bottom:8px"></div>
+      <div class="grid2">
+        <button class="btn sub" id="btn-export">書き出し（JSON）</button>
+        <button class="btn sub" id="btn-import">読み込み</button>
+      </div>
+      <input type="file" id="file-import" accept=".json,application/json" class="hidden">
+      <div id="backup-msg" class="muted" style="margin-top:6px"></div>
+    </div>
   </section>
 
   <!-- 抽選 -->
@@ -279,7 +290,7 @@ function condLine(masterId){
   const parts = [];
   for (const t of ["A","B","C","D"]){
     const c = p.cond[t];
-    if (c && c.p != null) parts.push(t + " " + yen(c.p) + "（" + (c.n ?? 0) + "件）");
+    if (c && c.p != null) parts.push(t + " " + yen(c.p) + "（" + (Number(c.n) || 0) + "件）");
   }
   return parts.length ? "参考（スニダン）" + parts.join("・") : "";
 }
@@ -341,10 +352,10 @@ function renderHome(){
     .filter(l => l.apply_end && new Date(l.apply_end).getTime() > now)
     .sort((a,b)=> new Date(a.apply_end) - new Date(b.apply_end)).slice(0,3);
   document.getElementById("home-lotteries").innerHTML = upcoming.length
-    ? upcoming.map(l => `<div class="item"><div>${l.shop}：${l.product}</div><div class="muted">締切 ${fmtDT(l.apply_end)}（${remain(l.apply_end)}）</div></div>`).join("")
+    ? upcoming.map(l => `<div class="item"><div>${esc(l.shop)}：${esc(l.product)}</div><div class="muted">締切 ${fmtDT(l.apply_end)}（${remain(l.apply_end)}）</div></div>`).join("")
     : "<div class='muted'>受付中の抽選はありません</div>";
   document.getElementById("home-products").innerHTML = PRODUCTS.length
-    ? PRODUCTS.map(p => `<div class="item"><div>${p.name}</div><div class="muted">${p.kind||""}${p.release ? "／発売 "+p.release : ""}${p.list_price ? "／定価 "+yen(p.list_price) : ""}</div></div>`).join("")
+    ? PRODUCTS.map(p => `<div class="item"><div>${esc(p.name)}</div><div class="muted">${esc(p.kind||"")}${p.release ? "／発売 "+esc(p.release) : ""}${p.list_price ? "／定価 "+yen(p.list_price) : ""}</div></div>`).join("")
     : "<div class='muted'>新商品情報はありません</div>";
 }
 function drawChart(){
@@ -359,8 +370,8 @@ function drawChart(){
   const Y = v => 160 - (v - lo) / (hi - lo) * 140;
   let html = "";
   data.forEach((s,i)=>{ if(i) html += `<line x1="${X(i-1)}" y1="${Y(data[i-1].total)}" x2="${X(i)}" y2="${Y(s.total)}" stroke="#ffd23f" stroke-width="2"/>`; });
-  data.forEach((s,i)=>{ html += `<circle cx="${X(i)}" cy="${Y(s.total)}" r="7" fill="#ffd23f" data-i="${i}" style="cursor:pointer"><title>${s.date}</title></circle>`; });
-  html += `<text x="14" y="14" fill="#9a9aa6" font-size="10">${yen(max)}</text><text x="14" y="176" fill="#9a9aa6" font-size="10">${data[0].date} 〜 ${data[data.length-1].date}</text>`;
+  data.forEach((s,i)=>{ html += `<circle cx="${X(i)}" cy="${Y(s.total)}" r="7" fill="#ffd23f" data-i="${i}" style="cursor:pointer"><title>${esc(s.date)}</title></circle>`; });
+  html += `<text x="14" y="14" fill="#9a9aa6" font-size="10">${yen(max)}</text><text x="14" y="176" fill="#9a9aa6" font-size="10">${esc(data[0].date)} 〜 ${esc(data[data.length-1].date)}</text>`;
   svg.innerHTML = html;
   svg.querySelectorAll("circle").forEach(c=>{
     c.addEventListener("click", ()=> showDay(data[Number(c.dataset.i)], data));
@@ -375,8 +386,8 @@ function showDay(snap, data){
     return {name: a.name, grade: a.grade, v, diff: pv == null ? null : v - pv};
   }).filter(Boolean).sort((x,y)=> Math.abs(y.diff||0) - Math.abs(x.diff||0));
   document.getElementById("chart-detail").innerHTML =
-    `<div style="color:var(--text); font-size:14px; margin-top:6px">${snap.date} の内訳（合計 ${yen(snap.total)}）</div>` +
-    (rows.length ? rows.map(r=>`<div class="item row"><span class="grow">${r.name}${r.grade ? ` <span class="tag grade">${r.grade}</span>` : ""}</span><span>${yen(r.v)}</span><span class="${r.diff==null?"":(r.diff>=0?"plus":"minus")}" style="min-width:76px; text-align:right">${r.diff==null?"—":(r.diff>=0?"+":"")+yen(r.diff)}</span></div>`).join("")
+    `<div style="color:var(--text); font-size:14px; margin-top:6px">${esc(snap.date)} の内訳（合計 ${yen(snap.total)}）</div>` +
+    (rows.length ? rows.map(r=>`<div class="item row"><span class="grow">${esc(r.name)}${r.grade ? ` <span class="tag grade">${esc(r.grade)}</span>` : ""}</span><span>${yen(r.v)}</span><span class="${r.diff==null?"":(r.diff>=0?"plus":"minus")}" style="min-width:76px; text-align:right">${r.diff==null?"—":(r.diff>=0?"+":"")+yen(r.diff)}</span></div>`).join("")
     : "<div class='muted'>この日の品目データはありません</div>");
 }
 function fmtDT(iso){ const d = new Date(iso); return (d.getMonth()+1)+"/"+d.getDate()+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); }
@@ -401,6 +412,8 @@ let pkSeq = 0;
 const normStr = s => (s || "").normalize("NFKC").toLowerCase()
   .replace(/[ァ-ヶ]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60)); // カタカナ→ひらがな寄せ
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* 外部由来URLは https:// で始まる場合だけリンク用に許可し、エスケープ済みの文字列を返す（それ以外は null） */
+const safeUrl = u => { const s = String(u ?? "").trim(); return /^https:\/\//i.test(s) ? esc(s) : null; };
 function pkBuild(){
   pkIndex = MASTER.singles.map(m => ({m, nn: normStr(m.name), nnum: normStr(m.number).replace(/\s/g, "")}));
 }
@@ -558,17 +571,17 @@ function renderLedger(){
     const p = priceOf(a), v = assetValue(a);
     const d = v == null ? null : v - (a.buy||0)*(a.qty||1);
     return `<div class="item">
-      <div class="row"><span class="grow" style="font-weight:700">${a.name}</span>
-      <button class="pill" data-del="${a.id}">削除</button></div>
+      <div class="row"><span class="grow" style="font-weight:700">${esc(a.name)}</span>
+      <button class="pill" data-del="${esc(a.id)}">削除</button></div>
       <div>
-        ${a.grade ? `<span class="tag grade">${a.grade}</span>` : ""}
-        ${a.rarity ? `<span class="tag">${a.rarity}</span>` : ""}
-        ${a.number ? `<span class="tag">${a.number}</span>` : ""}
+        ${a.grade ? `<span class="tag grade">${esc(a.grade)}</span>` : ""}
+        ${a.rarity ? `<span class="tag">${esc(a.rarity)}</span>` : ""}
+        ${a.number ? `<span class="tag">${esc(a.number)}</span>` : ""}
         <span class="tag">${{single:"シングル",box:"ボックス",set:"セット"}[a.type]}</span>
-        ${a.shrink ? `<span class="tag">シュリンク${a.shrink}</span>` : ""}
-        ${a.cert ? `<span class="tag">認定 ${a.cert}</span>` : ""}
+        ${a.shrink ? `<span class="tag">シュリンク${esc(a.shrink)}</span>` : ""}
+        ${a.cert ? `<span class="tag">認定 ${esc(a.cert)}</span>` : ""}
       </div>
-      <div class="muted">×${a.qty||1}／購入 ${yen((a.buy||0)*(a.qty||1))}${a.date ? "（"+a.date+"）" : ""}</div>
+      <div class="muted">×${Number(a.qty)||1}／購入 ${yen((a.buy||0)*(a.qty||1))}${a.date ? "（"+esc(a.date)+"）" : ""}</div>
       <div class="row"><span class="grow">${v == null ? "価格未取得" : "評価 " + yen(v)}</span>
       ${d == null ? "" : `<span class="${d>=0?"plus":"minus"}">${d>=0?"+":""}${yen(d)}</span>`}
       <span class="muted">${p.src}</span></div>
@@ -609,7 +622,7 @@ function onPhoto(file){
     );
     st.textContent = cands.length ? "候補が見つかりました。タップで確定してください。" : "候補が見つかりませんでした。検索・手入力で登録できます。";
     document.getElementById("candidates").innerHTML = cands.map(m =>
-      `<button class="cand" data-cand="${m.id}">✔ ${m.name}${m.number ? "（"+m.number+"）" : ""}</button>`).join("");
+      `<button class="cand" data-cand="${esc(m.id)}">✔ ${esc(m.name)}${m.number ? "（"+esc(m.number)+"）" : ""}</button>`).join("");
     document.querySelectorAll("[data-cand]").forEach(b=> b.addEventListener("click", ()=>{
       const m = masterAll().find(x=>x.id === b.dataset.cand); if (!m) return;
       pickerMasterId = m.id;
@@ -670,12 +683,13 @@ function renderUrgent(){
   document.getElementById("lot-urgent-card").classList.toggle("hidden", !(list.length || hiddenUrgent > 0));
   document.getElementById("lot-urgent").innerHTML = list.map(l=>{
     const dl = dayLabel(l.apply_end);
+    const u = safeUrl(l.url);
     return `<div class="item">
-      <div style="font-weight:700">${l.shop}${dl ? `<span class="urgent-badge${dl==="明日締切"?" tomorrow":""}">${dl}</span>` : ""}</div>
-      <div>${l.product}</div>
-      <div class="muted">${l.area}／${fmtDT(l.apply_end)}締切（${remainHM(l.apply_end)}）</div>
+      <div style="font-weight:700">${esc(l.shop)}${dl ? `<span class="urgent-badge${dl==="明日締切"?" tomorrow":""}">${dl}</span>` : ""}</div>
+      <div>${esc(l.product)}</div>
+      <div class="muted">${esc(l.area)}／${fmtDT(l.apply_end)}締切（${remainHM(l.apply_end)}）</div>
       <div class="row" style="margin-top:6px">
-        ${l.url ? `<a class="btn small" href="${l.url}" target="_blank" rel="noopener" style="text-decoration:none">応募する</a>` : ""}
+        ${u ? `<a class="btn small" href="${u}" target="_blank" rel="noopener" style="text-decoration:none">応募する</a>` : ""}
       </div>
     </div>`;
   }).join("") + (hiddenUrgent > 0 ? `<div class="muted" style="margin-top:6px">他エリア・全国の締切間近が ${hiddenUrgent}件 あります（エリアを「すべてのエリア」にすると表示されます）</div>` : "");
@@ -695,15 +709,16 @@ function renderLotteries(){
   document.getElementById("lottery-list").innerHTML = list.length ? list.map(l=>{
     const st = lotState[l.id] || "未応募";
     const open = l.apply_end && new Date(l.apply_end).getTime() > now && (!l.apply_start || new Date(l.apply_start).getTime() <= now);
+    const u = safeUrl(l.url);
     return `<div class="item">
-      <div style="font-weight:700">${l.shop}</div>
-      <div>${l.product}</div>
-      <div class="muted">${l.area}／${l.apply_start ? fmtDT(l.apply_start)+"〜" : ""}${l.apply_end ? fmtDT(l.apply_end)+"締切（"+remain(l.apply_end)+"）" : "期間未定"}${l.result_date ? "／結果 "+l.result_date : ""}</div>
-      ${l.conditions ? `<div class="muted">条件: ${l.conditions}</div>` : ""}
+      <div style="font-weight:700">${esc(l.shop)}</div>
+      <div>${esc(l.product)}</div>
+      <div class="muted">${esc(l.area)}／${l.apply_start ? fmtDT(l.apply_start)+"〜" : ""}${l.apply_end ? fmtDT(l.apply_end)+"締切（"+remain(l.apply_end)+"）" : "期間未定"}${l.result_date ? "／結果 "+esc(l.result_date) : ""}</div>
+      ${l.conditions ? `<div class="muted">条件: ${esc(l.conditions)}</div>` : ""}
       <div class="row" style="margin-top:6px">
-        ${l.url ? `<a href="${l.url}" target="_blank" rel="noopener">${open ? "応募ページへ" : "公式ページ"}</a>` : ""}
+        ${u ? `<a href="${u}" target="_blank" rel="noopener">${open ? "応募ページへ" : "公式ページ"}</a>` : ""}
         <span class="grow"></span>
-        <select data-lot="${l.id}" style="width:auto; margin:0; padding:6px">
+        <select data-lot="${esc(l.id)}" style="width:auto; margin:0; padding:6px">
           ${LOT_STATUS.map(s=>`<option ${s===st?"selected":""}>${s}</option>`).join("")}
         </select>
       </div>
@@ -717,12 +732,12 @@ function renderLotteries(){
 /* ============ バラパック ============ */
 function renderPacks(){
   document.getElementById("pack-list").innerHTML = MASTER.packs.length ? MASTER.packs.map(p=>{
-    const c = packCnt[p.id] || 0;
+    const c = Number(packCnt[p.id]) || 0;
     return `<div class="item row">
-      <span class="grow" style="font-weight:700">${p.name}</span>
-      <button class="count-btn" data-pack="${p.id}" data-d="-1">−</button>
+      <span class="grow" style="font-weight:700">${esc(p.name)}</span>
+      <button class="count-btn" data-pack="${esc(p.id)}" data-d="-1">−</button>
       <span style="min-width:44px; text-align:center; font-size:18px; font-weight:800">${c}</span>
-      <button class="count-btn" data-pack="${p.id}" data-d="1">＋</button>
+      <button class="count-btn" data-pack="${esc(p.id)}" data-d="1">＋</button>
     </div>`;
   }).join("") : "<div class='muted'>パックのマスターがまだありません</div>";
   document.querySelectorAll("[data-pack]").forEach(b=> b.addEventListener("click", ()=>{
@@ -732,12 +747,78 @@ function renderPacks(){
   }));
 }
 
+/* ============ バックアップ（書き出し／読み込み） ============ */
+/* store の名前空間 "pk_" のキーをすべて対象にする（台帳・スナップショット・抽選状況・パック・地域設定・最終書き出し日） */
+const BACKUP_KEYS = ["assets","snapshots","lottery","packs","myArea","backupLastExport"];
+function renderBackupInfo(){
+  const el = document.getElementById("backup-last");
+  const last = store.get("backupLastExport", "");
+  if (!last){ el.textContent = "最終書き出し：まだありません"; return; }
+  const d = new Date(last);
+  if (isNaN(d.getTime())){ el.textContent = "最終書き出し：まだありません"; return; }
+  const days = Math.floor((Date.now() - d.getTime()) / 864e5);
+  el.textContent = "最終書き出し：" + (d.getMonth()+1) + "月" + d.getDate() + "日"
+    + (days >= 30 ? "（30日以上経っています。新しいバックアップをおすすめします）" : "");
+}
+function exportBackup(){
+  store.set("backupLastExport", todayStr());
+  const data = {};
+  for (let i = 0; i < localStorage.length; i++){
+    const k = localStorage.key(i);
+    if (k && k.startsWith("pk_")){
+      const raw = localStorage.getItem(k);
+      try{ data[k.slice(3)] = JSON.parse(raw); }catch(e){ data[k.slice(3)] = raw; }
+    }
+  }
+  const payload = {app:"pokeka", version:1, exported_at:new Date().toISOString(), data};
+  const blob = new Blob([JSON.stringify(payload, null, 2)], {type:"application/json"});
+  const a = document.createElement("a");
+  const d = new Date();
+  a.href = URL.createObjectURL(blob);
+  a.download = "pokeka-backup-" + d.getFullYear() + String(d.getMonth()+1).padStart(2,"0") + String(d.getDate()).padStart(2,"0") + ".json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=> URL.revokeObjectURL(a.href), 5000);
+  renderBackupInfo();
+  document.getElementById("backup-msg").textContent = "バックアップファイルを書き出しました";
+}
+function importBackup(file){
+  const msg = document.getElementById("backup-msg");
+  if (!file) return;
+  const rd = new FileReader();
+  rd.onload = ()=>{
+    let obj = null;
+    try{ obj = JSON.parse(rd.result); }catch(e){ obj = null; }
+    const fail = t => { msg.textContent = "読み込み失敗：" + t + "。何も変更していません。"; };
+    if (!obj || typeof obj !== "object" || Array.isArray(obj)) return fail("ファイルの形式が正しくありません");
+    const data = (obj.data && typeof obj.data === "object" && !Array.isArray(obj.data)) ? obj.data : obj;
+    /* 形の検証：想定キーのうち存在するものは型が合っていること。1つでも不正なら何も書き換えない */
+    const isObj = v => v != null && typeof v === "object" && !Array.isArray(v);
+    for (const k of Object.keys(data)){
+      if (!BACKUP_KEYS.includes(k)) return fail("想定外の項目（" + k + "）が含まれています");
+      const v = data[k];
+      if ((k === "assets" || k === "snapshots") && !Array.isArray(v)) return fail("「" + k + "」の形式が正しくありません");
+      if ((k === "lottery" || k === "packs") && !isObj(v)) return fail("「" + k + "」の形式が正しくありません");
+      if ((k === "myArea" || k === "backupLastExport") && typeof v !== "string") return fail("「" + k + "」の形式が正しくありません");
+    }
+    if (!BACKUP_KEYS.some(k => k in data)) return fail("バックアップデータが見つかりません");
+    if (!confirm("現在のデータをバックアップの内容で上書きします。よろしいですか？")) { msg.textContent = "読み込みを中止しました"; return; }
+    for (const k of BACKUP_KEYS){ if (k in data) store.set(k, data[k]); }
+    location.reload();
+  };
+  rd.onerror = ()=>{ msg.textContent = "読み込み失敗：ファイルを読めませんでした。何も変更していません。"; };
+  rd.readAsText(file);
+}
+document.getElementById("btn-export").addEventListener("click", exportBackup);
+document.getElementById("btn-import").addEventListener("click", ()=> document.getElementById("file-import").click());
+document.getElementById("file-import").addEventListener("change", e=>{ importBackup(e.target.files[0]); e.target.value = ""; });
+
 /* ============ 初期化 ============ */
 (async ()=>{
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
   await loadData();
   fillMaster(); fillAreas();
   takeSnapshot();
-  renderHome(); renderLedger(); renderLotteries(); renderPacks();
+  renderHome(); renderLedger(); renderLotteries(); renderPacks(); renderBackupInfo();
 })();
 </script>
 </body>
