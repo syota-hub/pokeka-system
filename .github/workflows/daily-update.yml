@@ -6,20 +6,32 @@ on:
   workflow_dispatch: {}
 permissions:
   contents: write
+concurrency:
+  group: daily-update
+  cancel-in-progress: false
 jobs:
   daily:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python scripts/fetch_prices.py
+      - name: Fetch prices (TCGPro buyback)
+        timeout-minutes: 60
+        continue-on-error: true
+        run: python scripts/fetch_prices.py
+      - name: Fetch PSA10 prices
+        continue-on-error: true
+        run: python scripts/fetch_psa10.py
       - run: python scripts/fetch_lotteries.py
       - name: Commit if changed
         run: |
           git config user.name "pokeka-system"
           git config user.email "actions@users.noreply.github.com"
-          git add data/
+          git add data/prices.json data/prices-meta.json data/psa10-prices.json data/psa10-match-report.json data/lotteries.json
           git diff --cached --quiet || git commit -m "daily: update prices/lotteries"
+          git pull --rebase
           git push
+
