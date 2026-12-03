@@ -1,0 +1,774 @@
+{
+ "as_of": "2026-11-27",
+ "source_url": "https://kaitori-homura.com/column/2026/10/27/pokemon-psa10-buyback-price-list/",
+ "rows": 119,
+ "matched": [
+  {
+   "key": "インフェルノX|116/080",
+   "price": 321500,
+   "via": "code+number",
+   "homura_name": "メガリザードンXex MUR"
+  },
+  {
+   "key": "フュージョンアーツ|119/100",
+   "price": 170000,
+   "via": "code+number",
+   "homura_name": "ミュウVMAX HR: SA"
+  },
+  {
+   "key": "ウルトラムーン|070/066",
+   "price": 164500,
+   "via": "code+number",
+   "homura_name": "シロナ SR"
+  },
+  {
+   "key": "ひかる伝説|057/072",
+   "price": 138000,
+   "via": "code+number",
+   "homura_name": "ひかるレックウザ H"
+  },
+  {
+   "key": "TAG TEAM GX タッグオールスターズ|196/173",
+   "price": 133000,
+   "via": "code+number",
+   "homura_name": "ブルーの探索 SR"
+  },
+  {
+   "key": "ロケット団の栄光|125/098",
+   "price": 88000,
+   "via": "code+number",
+   "homura_name": "ロケット団のミュウツーex SAR"
+  },
+  {
+   "key": "超電ブレイカー|132/106",
+   "price": 87000,
+   "via": "code+number",
+   "homura_name": "ピカチュウex SAR"
+  },
+  {
+   "key": "GXウルトラシャイニー|219/150",
+   "price": 73500,
+   "via": "code+number",
+   "homura_name": "ミュウツーGX SSR"
+  },
+  {
+   "key": "ドリームリーグ|068/049",
+   "price": 71500,
+   "via": "code+number",
+   "homura_name": "リーリエの全力 SR"
+  },
+  {
+   "key": "フルメタルウォール|061/054",
+   "price": 64500,
+   "via": "code+number",
+   "homura_name": "ブルーの探索 SR"
+  },
+  {
+   "key": "スターバース|103/100",
+   "price": 57000,
+   "via": "code+number",
+   "homura_name": "リザードンV SR: SA"
+  },
+  {
+   "key": "GXウルトラシャイニー|153/150",
+   "price": 54000,
+   "via": "code+number",
+   "homura_name": "シロナ SR"
+  },
+  {
+   "key": "メガブレイブ|091/063",
+   "price": 47500,
+   "via": "code+number",
+   "homura_name": "リーリエの決心 SAR"
+  },
+  {
+   "key": "ムニキスゼロ|117/080",
+   "price": 46500,
+   "via": "code+number",
+   "homura_name": "メガジガルデex MUR"
+  },
+  {
+   "key": "VMAXクライマックス|279/184",
+   "price": 42000,
+   "via": "code+number",
+   "homura_name": "ピカチュウVMAX UR"
+  },
+  {
+   "key": "ドリームリーグ|070/049",
+   "price": 41000,
+   "via": "code+number",
+   "homura_name": "ソルガレオ&amp;ルナアーラGX (リーリエ) HR"
+  },
+  {
+   "key": "ブラックボルト|169/086",
+   "price": 39500,
+   "via": "code+number",
+   "homura_name": "ゼクロムex SAR"
+  },
+  {
+   "key": "ホワイトフレア|168/086",
+   "price": 37500,
+   "via": "code+number",
+   "homura_name": "レシラムex SAR"
+  },
+  {
+   "key": "VMAXクライマックス|245/184",
+   "price": 29000,
+   "via": "code+number",
+   "homura_name": "ブラッキーVMAX CSR"
+  },
+  {
+   "key": "ドリームリーグ|058/049",
+   "price": 27500,
+   "via": "code+number",
+   "homura_name": "ミミッキュ (アセロラ) CHR"
+  },
+  {
+   "key": "スカーレット&バイオレット プロモカード|064/SV-P",
+   "price": 26500,
+   "via": "code+number",
+   "homura_name": "サンダース: プロモ"
+  },
+  {
+   "key": "ホワイトフレア|173/086",
+   "price": 25500,
+   "via": "code+number",
+   "homura_name": "トウコ SAR"
+  },
+  {
+   "key": "VMAXクライマックス|232/184",
+   "price": 24000,
+   "via": "code+number",
+   "homura_name": "ニンフィアVMAX CSR"
+  },
+  {
+   "key": "VMAXクライマックス|233/184",
+   "price": 24000,
+   "via": "code+number",
+   "homura_name": "ミミッキュV (アセロラ) CSR"
+  },
+  {
+   "key": "VSTARユニバース|221/172",
+   "price": 24000,
+   "via": "code+number",
+   "homura_name": "ミュウツーVSTAR SAR"
+  },
+  {
+   "key": "ポケモンカード151|149/165",
+   "price": 23500,
+   "via": "code+number",
+   "homura_name": "カイリュー R: マスターボールミラー"
+  },
+  {
+   "key": "VSTARユニバース|212/172",
+   "price": 23500,
+   "via": "code+number",
+   "homura_name": "リザードンVSTAR SAR"
+  },
+  {
+   "key": "ロケット団の栄光|127/098",
+   "price": 22500,
+   "via": "code+number",
+   "homura_name": "ロケット団のクロバットex SAR"
+  },
+  {
+   "key": "バトルリージョン|084/067",
+   "price": 22000,
+   "via": "code+number",
+   "homura_name": "ガブリアスV CSR"
+  },
+  {
+   "key": "スターバース|112/100",
+   "price": 20500,
+   "via": "code+number",
+   "homura_name": "アルセウスV SR: SA"
+  },
+  {
+   "key": "VMAXクライマックス|234/184",
+   "price": 20000,
+   "via": "code+number",
+   "homura_name": "ミミッキュVMAX (アセロラ) CSR"
+  },
+  {
+   "key": "スカーレット&バイオレット プロモカード|289/SV-P",
+   "price": 19500,
+   "via": "code+number",
+   "homura_name": "フクオカのピカチュウ P"
+  },
+  {
+   "key": "超電ブレイカー|122/106",
+   "price": 19000,
+   "via": "code+number",
+   "homura_name": "ピカチュウex SR"
+  },
+  {
+   "key": "スカーレット&バイオレット プロモカード|049/SV-P",
+   "price": 18500,
+   "via": "code+number",
+   "homura_name": "コライドン: プロモ"
+  },
+  {
+   "key": "スカーレット&バイオレット プロモカード|218/SV-P",
+   "price": 18500,
+   "via": "code+number",
+   "homura_name": "ピカチュウ P"
+  },
+  {
+   "key": "ポケモンカード151|208/165",
+   "price": 18000,
+   "via": "code+number",
+   "homura_name": "ミュウex UR"
+  },
+  {
+   "key": "VSTARユニバース|215/172",
+   "price": 15500,
+   "via": "code+number",
+   "homura_name": "スイクンV SAR"
+  },
+  {
+   "key": "VSTARユニバース|214/172",
+   "price": 15000,
+   "via": "code+number",
+   "homura_name": "バオッキーVSTAR SAR"
+  },
+  {
+   "key": "VSTARユニバース|243/172",
+   "price": 14500,
+   "via": "code+number",
+   "homura_name": "ナタネの活気 SAR"
+  },
+  {
+   "key": "ポケモンカード151|133/165",
+   "price": 13500,
+   "via": "code+number",
+   "homura_name": "イーブイ C: マスターボールミラー"
+  },
+  {
+   "key": "VSTARユニバース|218/172",
+   "price": 13500,
+   "via": "code+number",
+   "homura_name": "ライコウV SAR"
+  },
+  {
+   "key": "ポケモンカード151|185/165",
+   "price": 13500,
+   "via": "code+number",
+   "homura_name": "リザードンex SR"
+  },
+  {
+   "key": "連撃マスター|081/070",
+   "price": 12000,
+   "via": "code+number",
+   "homura_name": "モミ SR"
+  },
+  {
+   "key": "VSTARユニバース|228/172",
+   "price": 11500,
+   "via": "code+number",
+   "homura_name": "ダークライVSTAR SAR"
+  },
+  {
+   "key": "ポケモンカード151|001/165",
+   "price": 11500,
+   "via": "code+number",
+   "homura_name": "フシギダネ C: マスターボールミラー"
+  },
+  {
+   "key": "ポケモンカード151|181/165",
+   "price": 10000,
+   "via": "code+number",
+   "homura_name": "カビゴン AR"
+  },
+  {
+   "key": "VSTARユニバース|246/172",
+   "price": 10000,
+   "via": "code+number",
+   "homura_name": "カミツレのきらめき SR"
+  },
+  {
+   "key": "白熱のアルカナ|084/068",
+   "price": 10000,
+   "via": "code+number",
+   "homura_name": "ジャローダV CSR"
+  },
+  {
+   "key": "ポケモンカード151|170/165",
+   "price": 10000,
+   "via": "code+number",
+   "homura_name": "ゼニガメ AR"
+  },
+  {
+   "key": "メガブレイブ|087/063",
+   "price": 10000,
+   "via": "code+number",
+   "homura_name": "メガフシギバナex SAR"
+  },
+  {
+   "key": "ポケモンカード151|175/165",
+   "price": 9500,
+   "via": "code+number",
+   "homura_name": "コダック AR"
+  },
+  {
+   "key": "超電ブレイカー|133/106",
+   "price": 9500,
+   "via": "code+number",
+   "homura_name": "サザンドラex SAR"
+  },
+  {
+   "key": "ダークファンタズマ|086/071",
+   "price": 9500,
+   "via": "code+number",
+   "homura_name": "ヒナツ SR"
+  },
+  {
+   "key": "メガ プロモカード|020/M-P",
+   "price": 9500,
+   "via": "code+number",
+   "homura_name": "ピカチュウ P"
+  },
+  {
+   "key": "VSTARユニバース|234/172",
+   "price": 9000,
+   "via": "code+number",
+   "homura_name": "ヒスイゾロアークVSTAR SAR"
+  },
+  {
+   "key": "白熱のアルカナ|089/068",
+   "price": 8500,
+   "via": "code+number",
+   "homura_name": "セレナ HR"
+  },
+  {
+   "key": "スカーレット&バイオレット プロモカード|120/SV-P",
+   "price": 8500,
+   "via": "code+number",
+   "homura_name": "ピカチュウ: プロモ"
+  },
+  {
+   "key": "VMAXクライマックス|195/184",
+   "price": 8000,
+   "via": "code+number",
+   "homura_name": "ゼクロム (N) CHR"
+  },
+  {
+   "key": "インフェルノX|094/080",
+   "price": 8000,
+   "via": "code+number",
+   "homura_name": "メガリザードンXex SR"
+  },
+  {
+   "key": "VSTARユニバース|195/172",
+   "price": 8000,
+   "via": "code+number",
+   "homura_name": "ラティアス AR"
+  },
+  {
+   "key": "白熱のアルカナ|082/068",
+   "price": 7500,
+   "via": "code+number",
+   "homura_name": "ふりそで SR"
+  },
+  {
+   "key": "ロストアビス|114/100",
+   "price": 7000,
+   "via": "code+number",
+   "homura_name": "おじょうさま SR"
+  },
+  {
+   "key": "バイオレットex|086/078",
+   "price": 7000,
+   "via": "code+number",
+   "homura_name": "スリープ AR"
+  },
+  {
+   "key": "バイオレットex|097/078",
+   "price": 6500,
+   "via": "code+number",
+   "homura_name": "カエデ SR"
+  },
+  {
+   "key": "メガブレイブ|089/063",
+   "price": 6000,
+   "via": "code+number",
+   "homura_name": "メガアブソルex SAR"
+  },
+  {
+   "key": "VMAXクライマックス|046/184",
+   "price": 5500,
+   "via": "code+number",
+   "homura_name": "ピカチュウVMAX RRR"
+  },
+  {
+   "key": "ムニキスゼロ|113/080",
+   "price": 5000,
+   "via": "code+number",
+   "homura_name": "メガジガルデex SAR"
+  },
+  {
+   "key": "VMAXクライマックス|120/184",
+   "price": 5000,
+   "via": "code+number",
+   "homura_name": "レックウザVMAX RRR"
+  }
+ ],
+ "unmatched": [
+  {
+   "name": "モクロー ムンク展: プロモ",
+   "sub": "290 SM-P・プロモーションカード「SM-P」",
+   "price": 368000,
+   "product_url": "https://kaitori-homura.com/products/5920",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "ニンフィアVMAX HR: SA",
+   "sub": "S6a 093/069・強化拡張パック「イーブイヒーローズ」",
+   "price": 220500,
+   "product_url": "https://kaitori-homura.com/products/6234",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "グレイシアVMAX HR: SA",
+   "sub": "S6a 091/069・強化拡張パック「イーブイヒーローズ」",
+   "price": 127500,
+   "product_url": "https://kaitori-homura.com/products/6445",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "ピッピ (リーリエ) プロモ",
+   "sub": "SM-P 381・プロモーションカード「SM-P」",
+   "price": 100500,
+   "product_url": "https://kaitori-homura.com/products/6141",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "マリィ SR",
+   "sub": "S1H 068/060・拡張パック「シールド」",
+   "price": 94500,
+   "product_url": "https://kaitori-homura.com/products/6015",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "ピカチュウVMAX(バンザイピカチュウ): プロモ",
+   "sub": "S-P 123・ピカピカ!ピカチュウ!プロモカードキャンペーン",
+   "price": 70500,
+   "product_url": "https://kaitori-homura.com/products/6159",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "ナンジャモ SAR",
+   "sub": "SV2D 096/071・拡張パック「クレイバースト」 収録BOX：クレイバースト",
+   "price": 66000,
+   "product_url": "https://kaitori-homura.com/products/6249",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "エーフィVMAX: SA/プロモ",
+   "sub": "S-P 189・プロモーションカード「S-P」",
+   "price": 59500,
+   "product_url": "https://kaitori-homura.com/products/6535",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "カナザワのピカチュウ: プロモ (マークあり)",
+   "sub": "S-P 144・プロモーションカード「S-P」",
+   "price": 57500,
+   "product_url": "https://kaitori-homura.com/products/6496",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "リザードンex SAR",
+   "sub": "SV4a 349/190・ハイクラスパック「シャイニートレジャーex」 収録BOX：シャイニートレジャーex",
+   "price": 57500,
+   "product_url": "https://kaitori-homura.com/products/5861",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "ミュウ UR",
+   "sub": "030/028",
+   "price": 56000,
+   "product_url": "https://kaitori-homura.com/products/5991",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "ゲッコウガex SAR",
+   "sub": "SV5a 090/066・強化拡張パック「クリムゾンヘイズ」 収録BOX：クリムゾンヘイズ",
+   "price": 54500,
+   "product_url": "https://kaitori-homura.com/products/6441",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "ピカチュウV SR",
+   "sub": "S4 104/100・拡張パック「仰天のボルテッカー」 収録BOX：仰天のボルテッカー",
+   "price": 45500,
+   "product_url": "https://kaitori-homura.com/products/6162",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "グレイシアV SR: SA",
+   "sub": "S6a 077/069・強化拡張パック「イーブイヒーローズ」 収録BOX：イーブイヒーローズ",
+   "price": 42000,
+   "product_url": "https://kaitori-homura.com/products/6447",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "ラティアスex SAR",
+   "sub": "SV7a 087/064・強化拡張パック「楽園ドラゴーナ」 収録BOX：楽園ドラゴーナ",
+   "price": 38500,
+   "product_url": "https://kaitori-homura.com/products/5902",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "ソニア SR",
+   "sub": "S1a 077/070・強化拡張パック「VMAXライジング」 収録BOX：VMAXライジング",
+   "price": 38000,
+   "product_url": "https://kaitori-homura.com/products/6301",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "ヒトカゲ :フルイラスト",
+   "sub": "SVG 051/049・スペシャルデッキセットex「フシギバナ・リザードン・カメックス」",
+   "price": 34500,
+   "product_url": "https://kaitori-homura.com/products/6140",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "セレビィV: プロモ",
+   "sub": "S-P 175・プロモーションカード「白銀のランス・漆黒のガイスト 2BOX購入キャンペーン」",
+   "price": 32500,
+   "product_url": "https://kaitori-homura.com/products/6304",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "マリィ（マリィの練習）: プロモ",
+   "sub": "S-P 140・プロモーションカード「S-P」",
+   "price": 32000,
+   "product_url": "https://kaitori-homura.com/products/6017",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "イーブイ nagaba",
+   "sub": "062/SV-P",
+   "price": 30000,
+   "product_url": "https://kaitori-homura.com/products/6558",
+   "reason": "no code/number parsed"
+  },
+  {
+   "name": "ピカチュウ P",
+   "sub": "SM-P 367・プロモーションカード「スペシャルジャンボカードパック ミュウツー&amp;ミュウGX」",
+   "price": 27000,
+   "product_url": "https://kaitori-homura.com/products/6645",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "マリィ SR (シャイニーマリィ)",
+   "sub": "S4a 198/190・ハイクラスパック「シャイニースターV」 収録BOX：シャイニースターV",
+   "price": 26500,
+   "product_url": "https://kaitori-homura.com/products/6014",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "メガカイリューex SAR",
+   "sub": "M2a 246/193・ハイクラスパック「MEGAドリームex」 収録BOX：メガドリームex",
+   "price": 26500,
+   "product_url": "https://kaitori-homura.com/products/5959",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "オリジンディアルガV SR: SA",
+   "sub": "S10D 075/067・拡張パック「タイムゲイザー」 収録BOX：タイムゲイザー",
+   "price": 24500,
+   "product_url": "https://kaitori-homura.com/products/6520",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "ブラッキー :マスターボールミラー",
+   "sub": "SV8a 092/187・ハイクラスパック「テラスタルフェスex」 収録BOX：テラスタルフェスex",
+   "price": 23000,
+   "product_url": "https://kaitori-homura.com/products/6093",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "ナンジャモ SAR",
+   "sub": "SV4a 350/190・ハイクラスパック「シャイニートレジャーex」 収録BOX：シャイニートレジャーex",
+   "price": 19500,
+   "product_url": "https://kaitori-homura.com/products/6248",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "MレックウザEX: プロモ",
+   "sub": "S8a-P 024/025・プロモカードパック 25th ANNIVERSARY edition",
+   "price": 18500,
+   "product_url": "https://kaitori-homura.com/products/6599",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "ピカチュウ",
+   "sub": "CLL 008/032・ポケモンカードゲーム Classic",
+   "price": 18500,
+   "product_url": "https://kaitori-homura.com/products/6187",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "フシギダネ :フルイラスト",
+   "sub": "SVG 050/049・スペシャルデッキセットex「フシギバナ・リザードン・カメックス」",
+   "price": 17500,
+   "product_url": "https://kaitori-homura.com/products/6103",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "ヒガナの決意 SR",
+   "sub": "S7R 079/067・拡張パック「蒼空ストリーム」 収録BOX：蒼空ストリーム",
+   "price": 17000,
+   "product_url": "https://kaitori-homura.com/products/6153",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "リーフィアex SAR",
+   "sub": "SV8a 200/187・ハイクラスパック「テラスタルフェスex」 収録BOX：テラスタルフェスex",
+   "price": 16500,
+   "product_url": "https://kaitori-homura.com/products/5895",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "ナンジャモのハラバリーex SAR",
+   "sub": "SV9 125/100・拡張パック「バトルパートナーズ」 収録BOX：バトルパートナーズ",
+   "price": 15000,
+   "product_url": "https://kaitori-homura.com/products/6614",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "いたずら好きのピチュー：プロモ",
+   "sub": "214 S-P・プロモーションカード「S-P」",
+   "price": 13500,
+   "product_url": "https://kaitori-homura.com/products/6551",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "ルリナ SR",
+   "sub": "S4 111/100・拡張パック「仰天のボルテッカー」 収録BOX：仰天のボルテッカー",
+   "price": 12500,
+   "product_url": "https://kaitori-homura.com/products/5830",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "ニンフィア :マスターボールミラー",
+   "sub": "SV8a 068/187・ハイクラスパック「テラスタルフェスex」 収録BOX：テラスタルフェスex",
+   "price": 12000,
+   "product_url": "https://kaitori-homura.com/products/6243",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "カスミのコダック AR",
+   "sub": "SV9a 071/063・強化拡張パック「熱風のアリーナ」 収録BOX：熱風のアリーナ",
+   "price": 11500,
+   "product_url": "https://kaitori-homura.com/products/6502",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "ポケモンごっこ SR",
+   "sub": "S4a 197/190・ハイクラスパック「シャイニースターV」 収録BOX：シャイニースターV",
+   "price": 11000,
+   "product_url": "https://kaitori-homura.com/products/6063",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "リザードンex SSR",
+   "sub": "SV4a 331/190・ハイクラスパック「シャイニートレジャーex」 収録BOX：シャイニートレジャーex",
+   "price": 11000,
+   "product_url": "https://kaitori-homura.com/products/5858",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "アロマなおねえさん SR",
+   "sub": "S6a 086/069・強化拡張パック『イーブイヒーローズ』 収録BOX：イーブイヒーローズ",
+   "price": 9500,
+   "product_url": "https://kaitori-homura.com/products/6566",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "カスミのラプラス AR",
+   "sub": "SV9a 072/063・強化拡張パック「熱風のアリーナ」 収録BOX：熱風のアリーナ",
+   "price": 9500,
+   "product_url": "https://kaitori-homura.com/products/6500",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "トドロクツキex SAR (ツキSAR) [SV4K 090/066](拡張パック「古代の咆哮」) PARADOX RIFT",
+   "sub": "収録BOX：古代の咆哮",
+   "price": 9500,
+   "product_url": "https://kaitori-homura.com/products/6260",
+   "reason": "no code/number parsed"
+  },
+  {
+   "name": "トドロクツキex SAR",
+   "sub": "SV8a 218/187・ハイクラスパック「テラスタルフェスex」 収録BOX：テラスタルフェスex",
+   "price": 9500,
+   "product_url": "https://kaitori-homura.com/products/6259",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "ナタネの活気 SR",
+   "sub": "S10D 078/067・拡張パック「タイムゲイザー」 収録BOX：タイムゲイザー",
+   "price": 9500,
+   "product_url": "https://kaitori-homura.com/products/10732",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "フリーザー AR",
+   "sub": "SV9 102/100・拡張パック「バトルパートナーズ」 収録BOX：バトルパートナーズ",
+   "price": 8500,
+   "product_url": "https://kaitori-homura.com/products/6074",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "イルカマンex SAR",
+   "sub": "SV8a 207/187・ハイクラスパック「テラスタルフェスex」 収録BOX：テラスタルフェスex",
+   "price": 7500,
+   "product_url": "https://kaitori-homura.com/products/6549",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "ヒビキのバクフーン AR",
+   "sub": "SV9a 070/063・強化拡張パック「熱風のアリーナ」 収録BOX：熱風のアリーナ",
+   "price": 7500,
+   "product_url": "https://kaitori-homura.com/products/6133",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "キハダ SR",
+   "sub": "SV1a 092/073・スカーレット＆バイオレット 拡張パック「トリプレットビート」 収録BOX：トリプレットビート",
+   "price": 6500,
+   "product_url": "https://kaitori-homura.com/products/6473",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "ソウブレイズex SAR",
+   "sub": "SV8a 203/187・ハイクラスパック「テラスタルフェスex」 収録BOX：テラスタルフェスex",
+   "price": 6000,
+   "product_url": "https://kaitori-homura.com/products/6302",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "アイリスの闘志 SAR",
+   "sub": "M2a 247/193・ハイクラスパック「MEGAドリームex」 収録BOX：メガドリームex",
+   "price": 5500,
+   "product_url": "https://kaitori-homura.com/products/6583",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "ドラパルトex SAR",
+   "sub": "SV8a 221/187・ハイクラスパック「テラスタルフェスex」 収録BOX：テラスタルフェスex",
+   "price": 5000,
+   "product_url": "https://kaitori-homura.com/products/6258",
+   "reason": "not in master (set/promo not ingested yet)"
+  },
+  {
+   "name": "メガユキメノコex SAR",
+   "sub": "M2a 233/193・ハイクラスパック「MEGAドリームex」 収録BOX：メガドリームex",
+   "price": 5000,
+   "product_url": "https://kaitori-homura.com/products/5939",
+   "reason": "not in master (set/promo not ingested yet)"
+  }
+ ]
+}
