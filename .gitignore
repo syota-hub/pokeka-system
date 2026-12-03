@@ -1,0 +1,20 @@
+# Python のバイトコードキャッシュ
+__pycache__/
+*.pyc
+
+# 照合レポート（価格照合の検証ログ。公開データには含めない）
+data/*match-report.json
+
+# 算出系の出力（PSA候補リストなど、アプリが読まない生成物）
+data/psa-candidates.json
+
+# 運用状態ファイル（ウォッチャーの状態・候補。Actions側で管理する）
+data/watch-state.json
+data/watch-candidates.json
+
+# 遊々亭プロトタイプ関連の生成物（万一 package 配下に出力された場合の保険）
+data/*yuyu*.json
+scripts/work/
+
+# ログ・ダンプ
+*.log

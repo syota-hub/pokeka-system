@@ -15,8 +15,9 @@
     font-family:"Hiragino Kaku Gothic ProN",system-ui,sans-serif; font-size:15px}
   header{position:sticky; top:0; background:var(--bg); z-index:10; padding:10px 12px 0}
   .title-tabs{display:flex; gap:8px}
-  .title-tab{flex:1; text-align:center; padding:9px; border-radius:10px 10px 0 0;
-    background:var(--card); color:var(--muted); font-weight:700; border:1px solid var(--line); border-bottom:none}
+  .title-tab{flex:1; text-align:center; padding:9px 4px; border-radius:10px 10px 0 0;
+    background:var(--card); color:var(--muted); font-weight:700; font-size:13px; white-space:nowrap;
+    border:1px solid var(--line); border-bottom:none}
   .title-tab.active{background:var(--card2); color:var(--text)}
   .title-tab.soon{opacity:.55}
   nav{display:flex; gap:6px; padding:10px 12px; position:sticky; top:52px; background:var(--bg); z-index:10}
@@ -77,12 +78,13 @@
 <body>
 <header>
   <div class="title-tabs">
-    <div class="title-tab active" id="tab-pokeka">ポケカ</div>
-    <div class="title-tab soon" id="tab-onepiece">ワンピース（準備中）</div>
+    <div class="title-tab active" id="tab-pokeka" data-title="pokeka" style="flex-grow:3">ポケカ</div>
+    <div class="title-tab" id="tab-onepiece" data-title="onepiece" style="flex-grow:8">ワンピースカード</div>
+    <div class="title-tab" id="tab-duel" data-title="duel" style="flex-grow:10">デュエル・マスターズ</div>
   </div>
   <div class="muted" style="padding:5px 2px 7px">β版（ベータ） v0.1 — 価格の自動取得は順次有効化中。台帳・抽選・グラフは利用できます</div>
 </header>
-<nav>
+<nav id="main-nav">
   <button data-view="home" class="active">ホーム</button>
   <button data-view="ledger">台帳</button>
   <button data-view="lottery">抽選</button>
@@ -99,6 +101,7 @@
         <span class="grow"></span>
         <span class="muted" id="price-updated"></span>
       </div>
+      <div class="muted" id="title-breakdown"></div>
     </div>
     <div class="card">
       <div class="row"><div class="grow" style="font-weight:700">資産推移</div>
@@ -228,6 +231,72 @@
     </div>
     <div class="card"><div id="pack-list"></div></div>
   </section>
+
+  <!-- ワンピースカード -->
+  <section id="title-onepiece" class="hidden">
+    <div class="card">
+      <div style="font-weight:700; font-size:17px; margin-bottom:6px">ワンピースカード</div>
+      <div class="muted" id="op-count"></div>
+      <div class="muted" id="op-price-asof"></div>
+    </div>
+    <div class="card">
+      <div style="font-weight:700; margin-bottom:8px">カード検索</div>
+      <input id="op-search" placeholder="名前・型番で検索">
+      <div id="op-results"></div>
+      <div class="muted" style="margin-top:8px">スーパーパラレル・金はマスター未対応。手入力してください</div>
+    </div>
+    <div class="card">
+      <details>
+      <summary class="muted" style="cursor:pointer">マスターに無いカードを手入力で登録</summary>
+      <label>名前</label>
+      <input id="op-m-name" placeholder="カード名">
+      <div class="grid2">
+        <div><label>型番</label><input id="op-m-number" placeholder="例 OP01-001"></div>
+        <div><label>レアリティ</label><input id="op-m-rarity" placeholder="例 SR"></div>
+      </div>
+      <div class="grid2">
+        <div><label>個数・枚数</label><input id="op-m-qty" type="number" min="1" value="1"></div>
+        <div><label>購入価格（1個あたり・円）</label><input id="op-m-buy" type="number" min="0" placeholder="0"></div>
+      </div>
+      <label>現在価格の手入力（任意）</label>
+      <input id="op-m-manual" type="number" min="0" placeholder="価格が分かる場合">
+      <button class="btn" id="op-m-add">この内容で台帳に追加</button>
+      <div class="muted" id="op-m-msg" style="margin-top:6px"></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- デュエル・マスターズ -->
+  <section id="title-duel" class="hidden">
+    <div class="card">
+      <div style="font-weight:700; font-size:17px; margin-bottom:6px">デュエル・マスターズ</div>
+      <div class="muted" id="dm-count"></div>
+    </div>
+    <div class="card">
+      <div style="font-weight:700; margin-bottom:8px">カード検索</div>
+      <input id="dm-search" placeholder="カード名で検索（例：鬼丸、5000VT）">
+      <div id="dm-step"></div>
+    </div>
+    <div class="card">
+      <details>
+      <summary class="muted" style="cursor:pointer">マスターに無いカードを手入力で登録</summary>
+      <label>名前</label>
+      <input id="dm-m-name" placeholder="カード名">
+      <div class="grid2">
+        <div><label>番号</label><input id="dm-m-number" placeholder="例 1/100"></div>
+        <div><label>レアリティ</label><input id="dm-m-rarity" placeholder="例 SR"></div>
+      </div>
+      <div class="grid2">
+        <div><label>個数・枚数</label><input id="dm-m-qty" type="number" min="1" value="1"></div>
+        <div><label>購入価格（1個あたり・円）</label><input id="dm-m-buy" type="number" min="0" placeholder="0"></div>
+      </div>
+      <label>現在価格の手入力（任意）</label>
+      <input id="dm-m-manual" type="number" min="0" placeholder="価格が分かる場合">
+      <button class="btn" id="dm-m-add">この内容で台帳に追加</button>
+      <div class="muted" id="dm-m-msg" style="margin-top:6px"></div>
+      </details>
+    </div>
+  </section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <script>
@@ -236,10 +305,15 @@
 const AREAS = ["全国","大手通販サイト","大手カードショップ","札幌","宮城（山形・福島含む）","埼玉","千葉","東京","神奈川","愛知（三重・岐阜含む）","大阪（京都・兵庫・奈良・和歌山含む）","広島","福岡（佐賀・大分・熊本含む）"];
 let MASTER = {singles:[],boxes:[],sets:[],packs:[]};
 let PRICES = {items:{}, updated_at:null};
+/* 他タイトル（タイトルキーで分ける。ポケカ側の変数・動作には触らない） */
+let OP_MASTER = {singles:[]};
+let OP_PRICES = {items:{}, updated_at:null};
+let DM_MASTER = {singles:[]};
 let LOTTERIES = [];
 let PRODUCTS = [];
+async function getJson(p, fb){ try{ const r = await fetch(p); if(!r.ok) throw 0; return await r.json(); }catch(e){ return fb; } }
 async function loadData(){
-  const get = async (p, fb) => { try{ const r = await fetch(p); if(!r.ok) throw 0; return await r.json(); }catch(e){ return fb; } };
+  const get = getJson;
   MASTER = await get("data/master.json", MASTER);
   // v0.3: 画像URLは data/images.json に分離配信 (master.json の転送サイズ上限対策)。取得失敗時は画像なしで継続する
   const im = await get("data/images.json", null);
@@ -250,6 +324,14 @@ async function loadData(){
   const pr = await get("data/prices.json", PRICES); PRICES = pr;
   const lo = await get("data/lotteries.json", {items:[]}); LOTTERIES = lo.items || [];
   const pd = await get("data/products.json", {items:[]}); PRODUCTS = pd.items || [];
+  /* 他タイトル：価格だけ起動時に先読みする（OP価格は約22KBと小さく、ホームの評価額・タイトル別内訳・
+     日次スナップショットに必要なため）。マスター本体（OP約3.5MB＋DM約7.8MB）は重いので読み込まず、
+     タブを初めて開いたときに遅延読み込みする（loadOpMaster / loadDmMaster） */
+  const opp = await get("data/onepiece-prices.json", null);
+  if (opp && typeof opp === "object"){
+    /* onepiece-prices.json は {masterId: {buyback,...}} の平坦な形。items 付きの形にも対応する */
+    OP_PRICES = {items: (opp.items && typeof opp.items === "object") ? opp.items : opp, updated_at: opp.updated_at || null};
+  }
 }
 /* ============ 端末保存 ============ */
 const store = {
@@ -261,11 +343,38 @@ let snaps    = store.get("snapshots", []);   // [{date,total,items:{assetId:valu
 let lotState = store.get("lottery", {});     // {lotteryId: "未応募"|"応募済み"|"当選"|"落選"}
 let packCnt  = store.get("packs", {});       // {packId: count}
 let myArea   = store.get("myArea", "");
+/* 行IDの正規化：台帳の削除は行ごとの id で1行を特定する（masterId では探さない）。
+   IDが無い・重複している行（旧形式データや取り込み分）があると削除が効かなくなるため、
+   読み込み直後に固有IDを振り直して保存し直す。通常データでは何も変わらない */
+(function(){
+  const seen = new Set(); let changed = false, n = 0;
+  for (const a of assets){
+    if (!a || typeof a !== "object") continue;
+    if (typeof a.id !== "string" || !a.id || seen.has(a.id)){
+      let nid; do { nid = "a" + Date.now() + "_r" + (n++); } while (seen.has(nid));
+      a.id = nid; changed = true;
+    }
+    seen.add(a.id);
+  }
+  if (changed) store.set("assets", assets);
+})();
 const yen = n => "¥" + Math.round(n).toLocaleString("ja-JP");
 const todayStr = () => { const d = new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
 
 /* ============ 評価額 ============ */
 function priceOf(a){
+  /* 他タイトル：台帳行の title で価格源を切り替える（title 無し＝従来のポケカ行は下の既存処理のまま） */
+  if (a.title === "onepiece"){
+    const p = a.masterId ? OP_PRICES.items[a.masterId] : null;
+    if (p && p.buyback != null) return {value:p.buyback, src:"買取"};
+    if (p && p.sale != null) return {value:p.sale, src:"販売価格"};
+    if (a.manual != null && a.manual !== "") return {value:Number(a.manual), src:"手入力"};
+    return {value:null, src:"価格未取得"};
+  }
+  if (a.title === "duel"){
+    if (a.manual != null && a.manual !== "") return {value:Number(a.manual), src:"手入力"};
+    return {value:null, src:"価格準備中"};
+  }
   const p = a.masterId ? PRICES.items[a.masterId] : null;
   if (a.grade && p && p.psa){
     const g = a.grade.replace("PSA","").replace("CGC","");
@@ -304,6 +413,22 @@ function totals(){
   }
   return {val, cost, pl: val - cost, unknown};
 }
+/* タイトル別の内訳（title 無し＝ポケカ）。価格なし件数をタイトルごとに正直に出すための集計 */
+function totalsByTitle(){
+  const out = {};
+  for (const key of ["pokeka","onepiece","duel"]){
+    let val = 0, unknown = 0, count = 0, manual = 0;
+    for (const a of assets){
+      if ((a.title || "pokeka") !== key) continue;
+      count++;
+      if (!a.masterId) manual++;
+      const v = assetValue(a);
+      if (v == null) unknown++; else val += v;
+    }
+    out[key] = {val, unknown, count, manual};
+  }
+  return out;
+}
 /* その日のスナップショットを1回だけ記録 */
 function takeSnapshot(){
   const t = totals(); if (!assets.length) return;
@@ -329,7 +454,34 @@ document.querySelectorAll("nav button").forEach(b=>{
     });
   });
 });
-document.getElementById("tab-onepiece").addEventListener("click", ()=> alert("ワンピースカードは、ポケカ完成後に別タブで追加予定です"));
+/* ============ タイトル切替 ============ */
+/* タイトルキー単位で画面を持つ。マスター・価格・抽選などのデータも将来はこのキーでタイトルごとに分ける */
+const TITLES = {
+  pokeka:   { name:"ポケカ" },
+  onepiece: { name:"ワンピースカード" },
+  duel:     { name:"デュエル・マスターズ" },
+};
+let currentTitle = "pokeka";
+function selectTitle(key){
+  if (!TITLES[key]) return;
+  currentTitle = key;
+  document.querySelectorAll(".title-tab").forEach(t=> t.classList.toggle("active", t.dataset.title === key));
+  const isPokeka = key === "pokeka";
+  document.getElementById("main-nav").classList.toggle("hidden", !isPokeka);
+  const activeView = document.querySelector("nav button.active").dataset.view;
+  ["home","ledger","lottery","packs"].forEach(v=>{
+    document.getElementById("view-"+v).classList.toggle("hidden", !isPokeka || v !== activeView);
+  });
+  ["onepiece","duel"].forEach(k=>{
+    document.getElementById("title-"+k).classList.toggle("hidden", k !== key);
+  });
+  /* 他タイトルのマスター本体はタブの初回選択時にだけ読み込む（2回目以降は読み込み済みを使い回す） */
+  if (key === "onepiece") return loadOpMaster();
+  if (key === "duel") return loadDmMaster();
+}
+document.querySelectorAll(".title-tab").forEach(t=>{
+  t.addEventListener("click", ()=> selectTitle(t.dataset.title));
+});
 
 /* ============ ホーム ============ */
 let period = 30;
@@ -345,6 +497,22 @@ function renderHome(){
   const pl = document.getElementById("total-pl");
   pl.textContent = assets.length ? (t.pl >= 0 ? "+" : "") + yen(t.pl) + (t.unknown ? `（価格未取得 ${t.unknown}件）` : "") : "台帳に登録すると表示されます";
   pl.className = t.pl >= 0 ? "plus" : "minus";
+  /* 他タイトルの所持があるときだけ、タイトル別の内訳（価格なし件数つき）を出す。ポケカのみの場合は空のまま */
+  const bt = totalsByTitle();
+  const bd = document.getElementById("title-breakdown");
+  if (bt.onepiece.count || bt.duel.count){
+    const part = (label, x, word) => {
+      const notes = [];
+      if (x.unknown) notes.push(word + " " + x.unknown + "件");
+      if (x.manual) notes.push("うち手入力 " + x.manual + "件");
+      return label + " " + yen(x.val) + (notes.length ? `（${notes.join("・")}）` : "");
+    };
+    bd.textContent = [
+      part("ポケカ", bt.pokeka, "価格未取得"),
+      part("ワンピース", bt.onepiece, "価格なし"),
+      part("デュエマ", bt.duel, "価格準備中")
+    ].join("／");
+  } else bd.textContent = "";
   document.getElementById("price-updated").textContent = PRICES.updated_at ? "価格データ: " + PRICES.updated_at : "";
   drawChart();
   const now = Date.now();
@@ -529,7 +697,7 @@ document.getElementById("btn-add").addEventListener("click", ()=>{
   const name = document.getElementById("f-name").value.trim();
   if (!name) return alert("名前を入れてください");
   assets.push({
-    id: "a" + Date.now(),
+    id: "a" + Date.now() + "_" + (pkSeq++),
     type: document.getElementById("f-type").value,
     masterId: pickerMasterId || null,
     name,
@@ -577,15 +745,15 @@ function renderLedger(){
         ${a.grade ? `<span class="tag grade">${esc(a.grade)}</span>` : ""}
         ${a.rarity ? `<span class="tag">${esc(a.rarity)}</span>` : ""}
         ${a.number ? `<span class="tag">${esc(a.number)}</span>` : ""}
-        <span class="tag">${{single:"シングル",box:"ボックス",set:"セット"}[a.type]}</span>
+        <span class="tag">${{single:"シングル",box:"ボックス",set:"セット"}[a.type]}</span>${a.title === "onepiece" ? `<span class="tag">ワンピース</span>` : ""}${a.title === "duel" ? `<span class="tag">デュエマ</span>` : ""}
         ${a.shrink ? `<span class="tag">シュリンク${esc(a.shrink)}</span>` : ""}
         ${a.cert ? `<span class="tag">認定 ${esc(a.cert)}</span>` : ""}
       </div>
       <div class="muted">×${Number(a.qty)||1}／購入 ${yen((a.buy||0)*(a.qty||1))}${a.date ? "（"+esc(a.date)+"）" : ""}</div>
-      <div class="row"><span class="grow">${v == null ? "価格未取得" : "評価 " + yen(v)}</span>
+      <div class="row"><span class="grow">${v == null ? (a.title === "duel" ? "価格準備中" : a.title === "onepiece" ? "価格なし" : "価格未取得") : "評価 " + yen(v)}</span>
       ${d == null ? "" : `<span class="${d>=0?"plus":"minus"}">${d>=0?"+":""}${yen(d)}</span>`}
       <span class="muted">${p.src}</span></div>
-      ${condLine(a.masterId) ? `<div class="muted">${condLine(a.masterId)}</div>` : ""}
+      ${!a.title && condLine(a.masterId) ? `<div class="muted">${condLine(a.masterId)}</div>` : ""}
     </div>`;
   }).join("") : "<div class='muted'>該当する品目がありません</div>";
   document.querySelectorAll("[data-del]").forEach(b=> b.addEventListener("click", ()=>{
@@ -753,12 +921,24 @@ const BACKUP_KEYS = ["assets","snapshots","lottery","packs","myArea","backupLast
 function renderBackupInfo(){
   const el = document.getElementById("backup-last");
   const last = store.get("backupLastExport", "");
-  if (!last){ el.textContent = "最終書き出し：まだありません"; return; }
-  const d = new Date(last);
-  if (isNaN(d.getTime())){ el.textContent = "最終書き出し：まだありません"; return; }
-  const days = Math.floor((Date.now() - d.getTime()) / 864e5);
-  el.textContent = "最終書き出し：" + (d.getMonth()+1) + "月" + d.getDate() + "日"
-    + (days >= 30 ? "（30日以上経っています。新しいバックアップをおすすめします）" : "");
+  let text;
+  const d0 = last ? new Date(last) : null;
+  if (!d0 || isNaN(d0.getTime())){
+    text = "最終書き出し：まだありません";
+  } else {
+    const days = Math.floor((Date.now() - d0.getTime()) / 864e5);
+    text = "最終書き出し：" + (d0.getMonth()+1) + "月" + d0.getDate() + "日"
+      + (days >= 30 ? "（30日以上経っています。新しいバックアップをおすすめします）" : "");
+  }
+  /* 読み込み前の自動控え（importBackup が上書き直前に保存）があれば、その日付も併記する */
+  try{
+    const pb = JSON.parse(localStorage.getItem("pokeka_preimport_backup") || "null");
+    if (pb && pb.saved_at){
+      const d = new Date(pb.saved_at);
+      if (!isNaN(d.getTime())) text += "／読み込み前の自動控え：" + (d.getMonth()+1) + "月" + d.getDate() + "日";
+    }
+  }catch(e){}
+  el.textContent = text;
 }
 function exportBackup(){
   store.set("backupLastExport", todayStr());
@@ -800,8 +980,25 @@ function importBackup(file){
       if ((k === "lottery" || k === "packs") && !isObj(v)) return fail("「" + k + "」の形式が正しくありません");
       if ((k === "myArea" || k === "backupLastExport") && typeof v !== "string") return fail("「" + k + "」の形式が正しくありません");
     }
+    /* 台帳の各行の形も検証する：行がオブジェクトでないバックアップは取り込まない。
+       title は許可リスト（pokeka／onepiece／duel）の値だけを認め、それ以外は取り込まない */
+    if (Array.isArray(data.assets)){
+      for (const a of data.assets){
+        if (!isObj(a)) return fail("台帳データの形式が正しくありません");
+        if ("title" in a && a.title != null && !["pokeka","onepiece","duel"].includes(a.title)) return fail("台帳データの形式が正しくありません");
+      }
+      /* title の無い行はポケカの行として明示する（各所の「title無し＝ポケカ」の扱いをデータ側でも揃える） */
+      for (const a of data.assets){ if (a.title == null) a.title = "pokeka"; }
+    }
     if (!BACKUP_KEYS.some(k => k in data)) return fail("バックアップデータが見つかりません");
     if (!confirm("現在のデータをバックアップの内容で上書きします。よろしいですか？")) { msg.textContent = "読み込みを中止しました"; return; }
+    /* 上書き前の自動控え：現在のデータを別キーに退避する。pk_ 名前空間外のキーに置くことで、
+       書き出し（pk_ のキーを全て対象）の対象に混ざらず、読み込みで上書きされることもない */
+    try{
+      const cur = {};
+      for (const k of BACKUP_KEYS){ const v = store.get(k, null); if (v !== null) cur[k] = v; }
+      localStorage.setItem("pokeka_preimport_backup", JSON.stringify({saved_at: new Date().toISOString(), data: cur}));
+    }catch(e){}
     for (const k of BACKUP_KEYS){ if (k in data) store.set(k, data[k]); }
     location.reload();
   };
@@ -819,7 +1016,353 @@ document.getElementById("file-import").addEventListener("change", e=>{ importBac
   fillMaster(); fillAreas();
   takeSnapshot();
   renderHome(); renderLedger(); renderLotteries(); renderPacks(); renderBackupInfo();
+  if (typeof initTitles === "function") initTitles();
 })();
+</script>
+<script>
+"use strict";
+/* ============ 他タイトルマスターの遅延読み込み ============ */
+/* 起動時はポケカのマスター＋全タイトルの価格だけを読み（loadData）、OP/DMのマスター本体は
+   タブを初めて開いたときに取得する。価格は先読み済みのため、マスター未読み込みでも
+   ホームの評価額・タイトル別内訳・日次スナップショットは従来どおり計算できる。
+   取得に失敗した場合は失敗扱いにして再取得を繰り返さない（検索側でその旨を表示する） */
+let opMasterPromise = null, dmMasterPromise = null;
+let opMasterFailed = false, dmMasterFailed = false;
+function loadOpMaster(){
+  if (OP_MASTER.singles.length || opMasterFailed) return Promise.resolve();
+  if (!opMasterPromise){
+    const el = document.getElementById("op-count");
+    if (el) el.textContent = "マスターを読み込み中…";
+    opMasterPromise = (async () => {
+      OP_MASTER = await getJson("data/onepiece-master.json", OP_MASTER);
+      if (!OP_MASTER.singles.length) opMasterFailed = true;
+      opMasterPromise = null;
+      initTitles();
+    })();
+  }
+  return opMasterPromise;
+}
+function loadDmMaster(){
+  if (DM_MASTER.singles.length || dmMasterFailed) return Promise.resolve();
+  if (!dmMasterPromise){
+    const el = document.getElementById("dm-count");
+    if (el) el.textContent = "マスターを読み込み中…";
+    dmMasterPromise = (async () => {
+      DM_MASTER = await getJson("data/duel-master.json", DM_MASTER);
+      if (!DM_MASTER.singles.length) dmMasterFailed = true;
+      dmMasterPromise = null;
+      dmByName = null; /* 読み込み後に名前インデックスを作り直す */
+      initTitles();
+    })();
+  }
+  return dmMasterPromise;
+}
+
+/* ============ ワンピースカード ============ */
+/* ポケカの検索ピッカーと同じ並び・見た目。価格は OP_PRICES の採用済み価格をその masterId の行にだけ表示する */
+const opQty = {};            // masterId -> 数量ステッパー上の個数
+let opIndex = null;          // [{m, nn, nnum}] 正規化済み検索インデックス
+const OP_VARIANT_LABEL = {parallel:"パラレル", sp:"SP"};
+function opPriceLine(m){
+  const p = OP_PRICES.items[m.id];
+  if (p && p.buyback != null) return "買取 " + yen(p.buyback);
+  if (p && p.sale != null) return "販売 " + yen(p.sale);
+  return "価格なし"; // 未照合のカードは価格なしと明示する（他版の価格は流用しない）
+}
+/* OP価格の取得日表示：採用価格は当面ドライラン取得値（2026-12-03時点）のため、その旨をOPタブに出す。
+   日次更新に組み込まれたら onepiece-prices.json 側の updated_at が自動で優先される（この関数の差し替え不要） */
+const OP_PRICES_ASOF_FALLBACK = "2026-12-03";
+function opPriceAsOfText(){
+  const raw = OP_PRICES.updated_at || OP_PRICES_ASOF_FALLBACK;
+  const m = String(raw).match(/^(\d{4})-(\d{2})-(\d{2})/);
+  const label = m ? (m[1] + "年" + Number(m[2]) + "月" + Number(m[3]) + "日") : String(raw);
+  return "価格は" + label + "時点の取得値です（毎朝の自動更新にはまだ含まれていません）";
+}
+function opBuild(){
+  opIndex = OP_MASTER.singles.map(m => ({m, nn: normStr(m.name), nnum: normStr(m.number).replace(/\s/g, "")}));
+}
+function opSearch(q){
+  if (!opIndex || opIndex.length !== OP_MASTER.singles.length) opBuild();
+  const nq = normStr(q).trim(); if (!nq) return [];
+  const nqn = nq.replace(/\s/g, "");
+  const hits = [];
+  for (const e of opIndex){
+    let tier = -1;
+    if (e.nn.startsWith(nq)) tier = 0;            // 名前前方一致
+    else if (e.nn.includes(nq)) tier = 1;         // 名前部分一致
+    else if (nqn && e.nnum.includes(nqn)) tier = 2; // 型番一致
+    if (tier < 0) continue;
+    hits.push({m: e.m, tier, img: e.m.image ? 1 : 0});
+  }
+  hits.sort((a, b) => a.tier - b.tier || b.img - a.img);
+  return hits;
+}
+function renderOp(){
+  const box = document.getElementById("op-results");
+  const q = document.getElementById("op-search").value;
+  if (!q.trim()){ box.innerHTML = ""; return; }
+  if (!OP_MASTER.singles.length){
+    /* マスター未読み込み：読み込み中を表示して取得を始め、終わったら描き直す */
+    box.innerHTML = "<div class='muted' style='margin-top:6px'>" + (opMasterFailed ? "マスターを読み込めませんでした" : "マスターを読み込み中…") + "</div>";
+    if (!opMasterFailed) loadOpMaster().then(() => { if (OP_MASTER.singles.length) renderOp(); });
+    return;
+  }
+  const MAX = 60;
+  const hits = opSearch(q);
+  if (!hits.length){ box.innerHTML = "<div class='muted' style='margin-top:6px'>該当するカードがありません</div>"; return; }
+  box.innerHTML =
+    `<div class="muted" style="margin:6px 0">${hits.length}件ヒット${hits.length > MAX ? `（上位${MAX}件を表示）` : ""}</div>` +
+    hits.slice(0, MAX).map(({m}) => {
+      const vl = OP_VARIANT_LABEL[m.variant] || "";
+      const pl = opPriceLine(m);
+      return `<div class="pk-row">
+        ${m.image ? `<img class="pk-thumb" loading="lazy" src="${esc(m.image)}" alt="">` : `<div class="pk-thumb pk-thumb-none">画像<br>なし</div>`}
+        <div class="grow">
+          <div class="pk-name">${esc(m.name)}</div>
+          <div class="muted">${esc(m.set || "")}${m.number ? " ／ " + esc(m.number) : ""}${m.rarity ? " ／ " + esc(m.rarity) : ""}${vl ? " ／ " + vl : ""}</div>
+          ${pl ? `<div class="muted">${pl}</div>` : ""}
+          <div class="pk-actions">
+            <button class="pk-add" data-op-add="${esc(m.id)}">台帳に追加</button>
+          </div>
+        </div>
+        <div class="pk-step">
+          <button data-op-dec="${esc(m.id)}" aria-label="減らす">−</button>
+          <span class="pk-qty">${opQty[m.id] || 1}</span>
+          <button data-op-inc="${esc(m.id)}" aria-label="増やす">＋</button>
+        </div>
+      </div>`;
+    }).join("");
+  box.querySelectorAll("[data-op-inc]").forEach(b => b.addEventListener("click", () => {
+    const id = b.dataset.opInc; opQty[id] = Math.min(999, (opQty[id] || 1) + 1);
+    b.closest(".pk-row").querySelector(".pk-qty").textContent = opQty[id];
+  }));
+  box.querySelectorAll("[data-op-dec]").forEach(b => b.addEventListener("click", () => {
+    const id = b.dataset.opDec; opQty[id] = Math.max(1, (opQty[id] || 1) - 1);
+    b.closest(".pk-row").querySelector(".pk-qty").textContent = opQty[id];
+  }));
+  box.querySelectorAll("[data-op-add]").forEach(b => b.addEventListener("click", () => opAdd(b.dataset.opAdd, b)));
+  box.querySelectorAll("img.pk-thumb").forEach(img => img.addEventListener("error", () => {
+    const d = document.createElement("div");
+    d.className = "pk-thumb pk-thumb-none"; d.innerHTML = "画像<br>なし";
+    img.replaceWith(d);
+  }));
+}
+function opAdd(id, btn){
+  const m = OP_MASTER.singles.find(x => x.id === id); if (!m) return;
+  const qty = Math.max(1, opQty[id] || 1);
+  assets.push({
+    id: "a" + Date.now() + "_" + (pkSeq++),
+    type: "single",
+    title: "onepiece",
+    masterId: id,
+    name: m.name || "",
+    number: m.number || "",
+    rarity: m.rarity || "",
+    condition: "美品",
+    grade: "",
+    cert: "",
+    shrink: "",
+    qty,
+    buy: 0,
+    date: "",
+    manual: ""
+  });
+  store.set("assets", assets); takeSnapshot(); renderLedger(); renderHome();
+  if (btn){ const t = btn.textContent; btn.textContent = "追加しました ✓"; setTimeout(() => { btn.textContent = t; }, 1500); }
+}
+let opTimer = null;
+document.getElementById("op-search").addEventListener("input", () => {
+  clearTimeout(opTimer); opTimer = setTimeout(renderOp, 180);
+});
+
+/* ============ デュエル・マスターズ ============ */
+/* 設計判断（duel-masters/design-decisions.md）どおり、データは刷り単位、表示は「名前 → 収録商品名 → 刷り」の二層 */
+const dmQty = {};            // 公式カードID -> 数量ステッパー上の個数
+let dmByName = null;         // Map: カード名 -> [刷り]
+/* ユーザー本人が使う呼び名（公式名には無い読みの別名）。推測ではなくユーザー指定の対応 */
+const DM_ALIASES = {"鬼丸ピリオド": "鬼丸「終斗」"};
+let dmState = {step:1, name:null, set:null}; // 1:名前検索 2:収録商品一覧 3:刷り選択
+function dmBuild(){
+  dmByName = new Map();
+  for (const m of DM_MASTER.singles){
+    const arr = dmByName.get(m.name);
+    if (arr) arr.push(m); else dmByName.set(m.name, [m]);
+  }
+}
+function dmSearchNames(q){
+  if (!dmByName) dmBuild();
+  const nq = normStr(q).trim(); if (!nq) return [];
+  const hits = [];
+  for (const [name, arr] of dmByName){
+    const nn = normStr(name);
+    let tier = -1;
+    if (nn.startsWith(nq)) tier = 0;
+    else if (nn.includes(nq)) tier = 1;
+    else {
+      for (const alias in DM_ALIASES){
+        /* 別名は正式名の一部分（鬼丸「終斗」）に対応する。正式名は「偽りの希望 鬼丸「終斗」」のように前置きを持つため包含で判定する */
+        if (name.includes(DM_ALIASES[alias]) && normStr(alias).includes(nq)) tier = 1;
+      }
+    }
+    if (tier < 0) continue;
+    hits.push({name, count: arr.length, tier});
+  }
+  hits.sort((a, b) => a.tier - b.tier || b.count - a.count || (a.name < b.name ? -1 : 1));
+  return hits;
+}
+function renderDm(){
+  const box = document.getElementById("dm-step");
+  if (dmState.step === 1){
+    const q = document.getElementById("dm-search").value;
+    if (!q.trim()){ box.innerHTML = ""; return; }
+    if (!DM_MASTER.singles.length){
+      /* マスター未読み込み：読み込み中を表示して取得を始め、終わったら描き直す（step2/3は読み込み後にしか到達しない） */
+      box.innerHTML = "<div class='muted' style='margin-top:6px'>" + (dmMasterFailed ? "マスターを読み込めませんでした" : "マスターを読み込み中…") + "</div>";
+      if (!dmMasterFailed) loadDmMaster().then(() => { if (DM_MASTER.singles.length) renderDm(); });
+      return;
+    }
+    const hits = dmSearchNames(q);
+    if (!hits.length){ box.innerHTML = "<div class='muted' style='margin-top:6px'>該当するカードがありません</div>"; return; }
+    box.innerHTML = `<div class="muted" style="margin:6px 0">${hits.length}件のカード名がヒットしました。名前を選ぶと収録商品の一覧が出ます</div>` +
+      hits.slice(0, 60).map(h => `<button class="cand" data-dm-name="${esc(h.name)}">${esc(h.name)} <span class="muted">（${h.count}刷り）</span></button>`).join("");
+    box.querySelectorAll("[data-dm-name]").forEach(b => b.addEventListener("click", () => {
+      dmState = {step:2, name: b.dataset.dmName, set:null};
+      renderDm();
+    }));
+  } else if (dmState.step === 2){
+    const entries = dmByName.get(dmState.name) || [];
+    const bySet = new Map();
+    for (const m of entries){
+      const arr = bySet.get(m.set);
+      if (arr) arr.push(m); else bySet.set(m.set, [m]);
+    }
+    box.innerHTML = `<div class="muted" style="margin:6px 0"><button class="pill" id="dm-back1">← 名前検索に戻る</button></div>` +
+      `<div style="font-weight:700; margin-bottom:6px">${esc(dmState.name)}（${entries.length}刷り）</div>` +
+      `<div class="muted" style="margin-bottom:6px">収録商品を選んでください</div>` +
+      [...bySet.entries()].map(([set, arr]) => `<button class="cand" data-dm-set="${esc(set)}">${esc(set)} <span class="muted">（${arr.length}刷り）</span></button>`).join("");
+    document.getElementById("dm-back1").addEventListener("click", () => { dmState = {step:1, name:null, set:null}; renderDm(); });
+    box.querySelectorAll("[data-dm-set]").forEach(b => b.addEventListener("click", () => {
+      dmState.set = b.dataset.dmSet; dmState.step = 3; renderDm();
+    }));
+  } else {
+    const entries = (dmByName.get(dmState.name) || []).filter(m => m.set === dmState.set);
+    box.innerHTML = `<div class="muted" style="margin:6px 0"><button class="pill" id="dm-back2">← 収録商品に戻る</button></div>` +
+      `<div style="font-weight:700; margin-bottom:6px">${esc(dmState.name)} ／ ${esc(dmState.set)}</div>` +
+      entries.map(m => `<div class="pk-row">
+        ${m.image ? `<img class="pk-thumb" loading="lazy" src="${esc(m.image)}" alt="">` : `<div class="pk-thumb pk-thumb-none">画像<br>なし</div>`}
+        <div class="grow">
+          <div class="pk-name">${esc(m.name)}</div>
+          <div class="muted">${esc(m.number || "")}${m.rarity ? " ／ " + esc(m.rarity) : ""} ／ ID ${esc(m.id)}</div>
+          <div class="muted">価格準備中</div>
+          <div class="pk-actions">
+            <button class="pk-add" data-dm-add="${esc(m.id)}">台帳に追加</button>
+          </div>
+        </div>
+        <div class="pk-step">
+          <button data-dm-dec="${esc(m.id)}" aria-label="減らす">−</button>
+          <span class="pk-qty">${dmQty[m.id] || 1}</span>
+          <button data-dm-inc="${esc(m.id)}" aria-label="増やす">＋</button>
+        </div>
+      </div>`).join("");
+    document.getElementById("dm-back2").addEventListener("click", () => { dmState.step = 2; renderDm(); });
+    box.querySelectorAll("[data-dm-inc]").forEach(b => b.addEventListener("click", () => {
+      const id = b.dataset.dmInc; dmQty[id] = Math.min(999, (dmQty[id] || 1) + 1);
+      b.closest(".pk-row").querySelector(".pk-qty").textContent = dmQty[id];
+    }));
+    box.querySelectorAll("[data-dm-dec]").forEach(b => b.addEventListener("click", () => {
+      const id = b.dataset.dmDec; dmQty[id] = Math.max(1, (dmQty[id] || 1) - 1);
+      b.closest(".pk-row").querySelector(".pk-qty").textContent = dmQty[id];
+    }));
+    box.querySelectorAll("[data-dm-add]").forEach(b => b.addEventListener("click", () => dmAdd(b.dataset.dmAdd, b)));
+    box.querySelectorAll("img.pk-thumb").forEach(img => img.addEventListener("error", () => {
+      const d = document.createElement("div");
+      d.className = "pk-thumb pk-thumb-none"; d.innerHTML = "画像<br>なし";
+      img.replaceWith(d);
+    }));
+  }
+}
+function dmAdd(id, btn){
+  const m = DM_MASTER.singles.find(x => x.id === id); if (!m) return;
+  const qty = Math.max(1, dmQty[id] || 1);
+  assets.push({
+    id: "a" + Date.now() + "_" + (pkSeq++),
+    type: "single",
+    title: "duel",
+    masterId: id,
+    name: m.name || "",
+    number: m.number || "",
+    rarity: m.rarity || "",
+    condition: "美品",
+    grade: "",
+    cert: "",
+    shrink: "",
+    qty,
+    buy: 0,
+    date: "",
+    manual: ""
+  });
+  store.set("assets", assets); takeSnapshot(); renderLedger(); renderHome();
+  if (btn){ const t = btn.textContent; btn.textContent = "追加しました ✓"; setTimeout(() => { btn.textContent = t; }, 1500); }
+}
+let dmTimer = null;
+document.getElementById("dm-search").addEventListener("input", () => {
+  dmState = {step:1, name:null, set:null};
+  clearTimeout(dmTimer); dmTimer = setTimeout(renderDm, 180);
+});
+
+/* ============ マスターに無いカードの手入力登録（他タイトル共通） ============ */
+/* 手入力行は masterId を持たず、title でタイトルを区別する。価格は手入力値があればそれを使い、無ければ価格なし／価格準備中になる */
+function manualAddTitle(titleKey, prefix){
+  const msg = document.getElementById(prefix + "-msg");
+  const name = document.getElementById(prefix + "-name").value.trim();
+  if (!name){ msg.textContent = "名前を入れてください"; return; }
+  assets.push({
+    id: "a" + Date.now() + "_" + (pkSeq++),
+    type: "single",
+    title: titleKey,
+    masterId: null,
+    name,
+    number: document.getElementById(prefix + "-number").value.trim(),
+    rarity: document.getElementById(prefix + "-rarity").value.trim(),
+    condition: "美品",
+    grade: "",
+    cert: "",
+    shrink: "",
+    qty: Math.max(1, Number(document.getElementById(prefix + "-qty").value) || 1),
+    buy: Number(document.getElementById(prefix + "-buy").value) || 0,
+    date: "",
+    manual: document.getElementById(prefix + "-manual").value
+  });
+  store.set("assets", assets); takeSnapshot(); renderLedger(); renderHome();
+  msg.textContent = "台帳に追加しました：" + name;
+}
+document.getElementById("op-m-add").addEventListener("click", ()=> manualAddTitle("onepiece", "op-m"));
+document.getElementById("dm-m-add").addEventListener("click", ()=> manualAddTitle("duel", "dm-m"));
+
+/* ============ 他タイトル共通の初期表示 ============ */
+function initTitles(){
+  const asof = document.getElementById("op-price-asof");
+  if (asof) asof.textContent = opPriceAsOfText();
+  const op = document.getElementById("op-count");
+  if (op){
+    if (OP_MASTER.singles.length){
+      const priced = OP_MASTER.singles.filter(s => { const p = OP_PRICES.items[s.id]; return p && (p.buyback != null || p.sale != null); }).length;
+      op.textContent = OP_MASTER.singles.length.toLocaleString("ja-JP") + "件のカード（価格つき " + priced.toLocaleString("ja-JP") + "件・価格なし " + (OP_MASTER.singles.length - priced).toLocaleString("ja-JP") + "件）";
+    }
+    else if (opMasterPromise) op.textContent = "マスターを読み込み中…";
+    else if (opMasterFailed) op.textContent = "マスターを読み込めませんでした";
+    else op.textContent = "マスターはタブを開いたときに読み込みます";
+  }
+  const dm = document.getElementById("dm-count");
+  if (dm){
+    if (DM_MASTER.singles.length){
+      dm.textContent = DM_MASTER.singles.length.toLocaleString("ja-JP") + "件のカード・" + new Set(DM_MASTER.singles.map(s => s.set)).size + "商品（価格は準備中）";
+    }
+    else if (dmMasterPromise) dm.textContent = "マスターを読み込み中…";
+    else if (dmMasterFailed) dm.textContent = "マスターを読み込めませんでした";
+    else dm.textContent = "マスターはタブを開いたときに読み込みます";
+  }
+}
 </script>
 </body>
 </html>
