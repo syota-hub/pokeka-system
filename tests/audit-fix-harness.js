@@ -1,6 +1,10 @@
 /* ポケカシステム index.html 検証ハーネス（node + DOMスタブ）
  * 使い方: node harness/audit-fix-harness.js [対象index.html]
  * - 対象ファイルに対して全チェック（従来相当＋監査修正ラウンド1・2＋遅延読み込みの新規チェック）を実行する
+ * - 2026-12-04: 抽選代行確認タブ（Phase 5）のチェックを追加
+ * - 2026-12-09: デュエマ機能を撤去（ユーザー決定）。DM推定価格（旧Phase 6）のチェックは削除し、
+ *   撤去の確認と台帳データ保持のチェック（Phase 7）に置き換えた。DM関連の旧チェック
+ *   （タブ・検索・手入力・XSS等）も撤去前提に合わせて削除・変更した
  * - あわせて work-backups/index-backup-20261203-audit-fix.html（修正前）でもポケカ画面だけを
  *   同一フィクスチャで描画し、出力がバイト単位で一致すること（ポケカ回帰なし）を確認する
  */
@@ -115,10 +119,10 @@ function buildDocument(html) {
     if (attrs.value !== undefined) el.value = attrs.value;
     byId.set(attrs.id, el);
   }
-  const defaults = { "f-type": "single", "f-condition": "美品", "f-grade": "", "f-shrink": "", "q-type": "", "q-grade": "", "q-pl": "", "f-qty": "1", "op-m-qty": "1", "dm-m-qty": "1", "lot-area": "", "my-area": "" };
+  const defaults = { "f-type": "single", "f-condition": "美品", "f-grade": "", "f-shrink": "", "q-type": "", "q-grade": "", "q-pl": "", "f-qty": "1", "op-m-qty": "1", "lot-area": "", "my-area": "" };
   for (const k in defaults) if (byId.has(k) && byId.get(k).value === "") byId.get(k).value = defaults[k];
   const navButtons = ["home", "ledger", "lottery", "packs"].map((v, i) => { const b = new El("button"); b.dataset.view = v; if (i === 0) b._classes.add("active"); return b; });
-  const titleTabs = ["pokeka", "onepiece", "duel"].map((v, i) => { const b = new El("div"); b.dataset.title = v; if (i === 0) b._classes.add("active"); return b; });
+  const titleTabs = ["pokeka", "onepiece"].map((v, i) => { const b = new El("div"); b.dataset.title = v; if (i === 0) b._classes.add("active"); return b; });
   const periodBtns = ["7", "30", "0"].map((v, i) => { const b = new El("button"); b.dataset.p = v; if (i === 1) b._classes.add("active"); return b; });
   const doc = {
     body: new El("body"),
@@ -190,7 +194,7 @@ async function boot(indexPath, seedAssets) {
   for (const s of scripts) vm.runInContext(s, ctx);
   const ev = code => vm.runInContext(code, ctx);
   /* 起動完了の目印：ポケカマスター取得＋初期化処理の takeSnapshot まで進んだこと。
-     OP/DMマスターは遅延読み込みのため起動時点では未取得が正しい（旧版バックアップでも同じ条件で判定できる） */
+     OPマスターは遅延読み込みのため起動時点では未取得が正しい（旧版バックアップでも同じ条件で判定できる） */
   for (let i = 0; i < 100; i++) {
     await new Promise(r => setTimeout(r, 50));
     try { if (ev("MASTER.singles.length") > 0 && ev("snaps.length") >= 3) break; } catch (e) {}
@@ -239,6 +243,15 @@ async function main() {
   const opItems = opPrices.items || opPrices;
   const opMaster = JSON.parse(fs.readFileSync(path.join(PKG, "data/onepiece-master.json"), "utf8"));
   const opUnpriced = opMaster.singles.find(s => !opItems[s.id]);
+  /* OP価格まわりの期待値はデータ連動にする（毎朝の自動更新で価格・採用件数が動くため、
+     固定値では検証しない。検証対象は「アプリがデータの値を正しく引いて表示する」配管） */
+  const opPricedCount = Object.values(opItems).filter(p => p && (p.buyback != null || p.sale != null)).length;
+  const opLuffyVal = opItems["op05-119"] && opItems["op05-119"].buyback;
+  const opAsofRaw = opPrices.updated_at || "2026-12-03";
+  const opAsofM = String(opAsofRaw).match(/^(\d{4})-(\d{2})-(\d{2})/);
+  const opAsofLabel = opAsofM ? (opAsofM[1] + "年" + Number(opAsofM[2]) + "月" + Number(opAsofM[3]) + "日") : String(opAsofRaw);
+  /* デュエマは撤去済みだが、マスターデータ（duel-master.json）は保持されている。
+     台帳フィクスチャのID・名前を決めるためだけに読み込む（アプリはもう取得しない） */
   const dmMaster = JSON.parse(fs.readFileSync(path.join(PKG, "data/duel-master.json"), "utf8"));
   const promoNumbers = ["P-081", "P-082", "P-110", ...Array.from({ length: 14 }, (_, i) => "P-" + (136 + i))];
 
@@ -249,9 +262,9 @@ async function main() {
   const yenF = n => "¥" + Math.round(n).toLocaleString("ja-JP");
 
   check("初期化: ポケカマスター読み込み完了", ev("MASTER.singles.length") === 24469);
-  check("遅延: 起動直後はOP/DMマスター未取得", ev("OP_MASTER.singles.length") === 0 && ev("DM_MASTER.singles.length") === 0);
-  check("遅延: 起動時にOP/DMマスターを取得していない", (sandbox.__fetchCounts["data/onepiece-master.json"] || 0) === 0 && (sandbox.__fetchCounts["data/duel-master.json"] || 0) === 0, JSON.stringify(sandbox.__fetchCounts));
-  check("遅延: OP価格は起動時に先読みされ、価格参照が効く", (sandbox.__fetchCounts["data/onepiece-prices.json"] || 0) === 1 && ev("priceOf({title:'onepiece', masterId:'op05-119', manual:''}).value") === 160000);
+  check("遅延: 起動直後はOPマスター未取得", ev("OP_MASTER.singles.length") === 0);
+  check("遅延: 起動時にOPマスター・DMデータを取得していない", (sandbox.__fetchCounts["data/onepiece-master.json"] || 0) === 0 && (sandbox.__fetchCounts["data/duel-master.json"] || 0) === 0 && (sandbox.__fetchCounts["data/duel-prices.json"] || 0) === 0, JSON.stringify(sandbox.__fetchCounts));
+  check("遅延: OP価格は起動時に先読みされ、価格参照が効く", (sandbox.__fetchCounts["data/onepiece-prices.json"] || 0) === 1 && ev("priceOf({title:'onepiece', masterId:'op05-119', manual:''}).value") === opLuffyVal);
   check("初期化: 当日スナップショットが記録される", ev("snaps.length") >= 3);
   const capNew = capturePokeka(app);
 
@@ -293,21 +306,12 @@ async function main() {
   check("遅延: OPタブ再選択ではマスターを再取得しない（使い回し）", (sandbox.__fetchCounts["data/onepiece-master.json"] || 0) === 1);
 
   /* 件数表示 */
-  check("OP件数表示: 5,274件・価格つき245件", doc.getElementById("op-count").textContent.includes("5,274件") && doc.getElementById("op-count").textContent.includes("価格つき 245件"), doc.getElementById("op-count").textContent);
-  check("監査6: OPタブに価格の取得日（2026年12月3日時点・自動更新は未組込）が出る", doc.getElementById("op-price-asof").textContent.includes("2026年12月3日") && doc.getElementById("op-price-asof").textContent.includes("自動更新にはまだ含まれていません"), doc.getElementById("op-price-asof").textContent);
-
-  /* 遅延読み込み: DMタブ初回オープン */
-  const dmOpenPromise = ev('selectTitle("duel")');
-  check("遅延: DMタブを開くと読み込み中表示が出る", doc.getElementById("dm-count").textContent.includes("読み込み中"), doc.getElementById("dm-count").textContent);
-  await dmOpenPromise;
-  check("遅延: DMタブ初回オープンでマスターが読み込まれる", ev("DM_MASTER.singles.length") === 24125 && (sandbox.__fetchCounts["data/duel-master.json"] || 0) === 1);
-  check("DM件数表示: 24,125件・385商品", doc.getElementById("dm-count").textContent.includes("24,125件") && doc.getElementById("dm-count").textContent.includes("385商品"), doc.getElementById("dm-count").textContent);
+  check("OP件数表示: 全件数・価格つき件数がデータと一致する", doc.getElementById("op-count").textContent.includes(opMaster.singles.length.toLocaleString("ja-JP") + "件") && doc.getElementById("op-count").textContent.includes("価格つき " + opPricedCount.toLocaleString("ja-JP") + "件"), doc.getElementById("op-count").textContent);
+  check("監査6: OPタブに価格の取得日が出て、updated_at の有無と文言（未組込の注記）が整合する", doc.getElementById("op-price-asof").textContent.includes(opAsofLabel) && (opPrices.updated_at ? !doc.getElementById("op-price-asof").textContent.includes("まだ含まれていません") : doc.getElementById("op-price-asof").textContent.includes("自動更新にはまだ含まれていません")), doc.getElementById("op-price-asof").textContent);
 
   /* タブ往復 */
-  ev('selectTitle("duel")');
-  check("タブ: デュエマで専用画面が出て共通navが隠れる", !doc.getElementById("title-duel").classList.contains("hidden") && doc.getElementById("main-nav").classList.contains("hidden"));
   ev('selectTitle("onepiece")');
-  check("タブ: ワンピで専用画面が出る", !doc.getElementById("title-onepiece").classList.contains("hidden") && doc.getElementById("title-duel").classList.contains("hidden"));
+  check("タブ: ワンピで専用画面が出て共通navが隠れる", !doc.getElementById("title-onepiece").classList.contains("hidden") && doc.getElementById("main-nav").classList.contains("hidden"));
   ev('selectTitle("pokeka")');
   check("タブ: ポケカに戻るとnavとホームが復元される", !doc.getElementById("main-nav").classList.contains("hidden") && !doc.getElementById("view-home").classList.contains("hidden"));
 
@@ -315,7 +319,7 @@ async function main() {
   doc.getElementById("op-search").value = "ルフィ";
   ev("renderOp()");
   let opHtml = doc.getElementById("op-results").innerHTML;
-  check("OP: ルフィ通常版に買取¥160,000が出る", opHtml.includes('data-op-add="op05-119"') && opHtml.includes("買取 ¥160,000"));
+  check("OP: ルフィ通常版に買取価格（データ値）が出る", opHtml.includes('data-op-add="op05-119"') && opHtml.includes("買取 " + yenF(opLuffyVal)));
   check("OP: 画像ありカードにサムネイルが出る", opHtml.includes('<img class="pk-thumb"'));
   doc.getElementById("op-search").value = "シャンクス";
   ev("renderOp()");
@@ -323,27 +327,7 @@ async function main() {
   const shanksRow = rowChunk(opHtml, 'data-op-add="op01-120"');
   check("OP: シャンクス通常版にスーパーパラレルの価格が漏れない", !!shanksRow && !shanksRow.includes("100,000") && !shanksRow.includes("90,000"), shanksRow.slice(0, 200));
   ev("opQty['op05-119'] = 2; opAdd('op05-119')");
-  check("OP: 追加した行は title=onepiece・単価¥160,000", ev("assets[assets.length-1].title") === "onepiece" && ev("priceOf(assets[assets.length-1]).value") === 160000);
-
-  /* デュエマ従来動作 */
-  const aliasHit = ev('dmSearchNames("鬼丸ピリオド")');
-  check("DM: 別名「鬼丸ピリオド」で正式名グループ（11刷り）がヒット", aliasHit.some(h => h.name === "偽りの希望 鬼丸「終斗」" && h.count === 11), JSON.stringify(aliasHit).slice(0, 200));
-  const oniNames = ev('dmSearchNames("鬼丸")');
-  check("DM: 「鬼丸」検索で別名グループが分かれて出る", oniNames.filter(h => h.name.includes("鬼丸")).length >= 2);
-  doc.getElementById("dm-search").value = "鬼丸ピリオド";
-  ev('dmState = {step:1, name:null, set:null}; renderDm()');
-  const nameBtn = doc.getElementById("dm-step").querySelectorAll("[data-dm-name]").find(b => b.dataset.dmName === "偽りの希望 鬼丸「終斗」");
-  if (nameBtn) nameBtn.click();
-  check("DM: 名前選択で収録商品一覧（step2）が出る", doc.getElementById("dm-step").innerHTML.includes("収録商品を選んでください"));
-  const setBtn = doc.getElementById("dm-step").querySelectorAll("[data-dm-set]")[0];
-  if (setBtn) setBtn.click();
-  const dmStep3 = doc.getElementById("dm-step").innerHTML;
-  check("DM: step3は価格準備中のみで金額が出ない", dmStep3.includes("価格準備中") && !dmStep3.includes("¥"));
-  check("DM: 5000VTは13刷り", ev('dmSearchNames("5000VT")').some(h => h.count === 13));
-  const dmAddBtn = doc.getElementById("dm-step").querySelectorAll("[data-dm-add]")[0];
-  const dmFirstId = dmAddBtn && dmAddBtn.dataset.dmAdd;
-  if (dmAddBtn) dmAddBtn.click();
-  check("DM: 台帳登録は公式ID・title=duelで行われる", !!dmFirstId && ev("assets[assets.length-1].masterId") === dmFirstId && ev("assets[assets.length-1].title") === "duel");
+  check("OP: 追加した行は title=onepiece・単価はデータ値", ev("assets[assets.length-1].title") === "onepiece" && ev("priceOf(assets[assets.length-1]).value") === opLuffyVal);
 
   /* バックアップ書き出し */
   ev("exportBackup()");
@@ -388,23 +372,22 @@ async function main() {
   check("監査2: ポケカのみ所持ではタイトル別内訳は空（従来表示のまま）", doc2.getElementById("title-breakdown").textContent === "", doc2.getElementById("title-breakdown").textContent);
   ev2(`assets = [
     {id:"b1", type:"single", title:"onepiece", masterId:${JSON.stringify(opUnpriced.id)}, name:"OP価格なし", number:"", rarity:"", condition:"美品", grade:"", cert:"", shrink:"", qty:1, buy:0, date:"", manual:""},
-    {id:"b2", type:"single", title:"duel", masterId:${JSON.stringify(dmMaster.singles[0].id)}, name:"DM価格準備中", number:"", rarity:"", condition:"美品", grade:"", cert:"", shrink:"", qty:1, buy:0, date:"", manual:""}
+    {id:"b2", type:"single", title:"duel", masterId:${JSON.stringify(dmMaster.singles[0].id)}, name:"DM価格行", number:"", rarity:"", condition:"美品", grade:"", cert:"", shrink:"", qty:1, buy:0, date:"", manual:""}
   ]; renderHome(); renderLedger();`);
   const bd = doc2.getElementById("title-breakdown").textContent;
   check("監査2: ホーム内訳にワンピース（価格なし1件）が出る", bd.includes("ワンピース ¥0（価格なし 1件）"), bd);
-  check("監査2: ホーム内訳にデュエマ（価格準備中1件）が出る", bd.includes("デュエマ ¥0（価格準備中 1件）"), bd);
+  check("撤去: ホーム内訳にデュエマ分は出ない", !bd.includes("デュエマ"), bd);
   const ledgerHtml2 = doc2.getElementById("ledger-list").innerHTML;
   const opRowL = itemChunk(ledgerHtml2, "OP価格なし");
-  const dmRowL = itemChunk(ledgerHtml2, "DM価格準備中");
+  const dmRowL = itemChunk(ledgerHtml2, "DM価格行");
   check("監査1/2: 台帳のOP行にワンピースタグと「価格なし」が出る", opRowL.includes("ワンピース") && opRowL.includes("価格なし"), opRowL.slice(0, 300));
-  check("監査1/2: 台帳のDM行にデュエマタグと「価格準備中」が出る", dmRowL.includes("デュエマ") && dmRowL.includes("価格準備中"), dmRowL.slice(0, 300));
+  check("撤去: 台帳一覧にデュエマ行は表示されない（データ自体は保持される）", dmRowL === "" && ev2("assets.some(a => a.id === 'b2' && a.title === 'duel')"), ledgerHtml2.slice(0, 300));
 
-  /* 遅延: ここまでのホーム内訳・台帳は、OP/DMマスター未読み込みのまま価格の先読みだけで出ている */
-  check("遅延: マスター未読み込みでも他タイトルの内訳・台帳が壊れない", ev2("OP_MASTER.singles.length") === 0 && ev2("DM_MASTER.singles.length") === 0);
+  /* 遅延: ここまでのホーム内訳・台帳は、OPマスター未読み込みのまま価格の先読みだけで出ている */
+  check("遅延: マスター未読み込みでも他タイトルの内訳・台帳が壊れない", ev2("OP_MASTER.singles.length") === 0);
   await ev2('selectTitle("onepiece")');
-  await ev2('selectTitle("duel")');
   await ev2('selectTitle("pokeka")');
-  check("遅延: 両タブを開くとマスターが揃う", ev2("OP_MASTER.singles.length") === 5274 && ev2("DM_MASTER.singles.length") === 24125);
+  check("遅延: OPタブを開くとマスターが読み込まれる", ev2("OP_MASTER.singles.length") === 5274);
 
   doc2.getElementById("op-search").value = opUnpriced.number;
   ev2("renderOp()");
@@ -426,28 +409,6 @@ async function main() {
   check("監査3: OP手入力で title=onepiece・masterId無し・手入力価格が効く",
     ev2("assets[assets.length-1].title") === "onepiece" && ev2("assets[assets.length-1].masterId") === null && ev2("priceOf(assets[assets.length-1]).value") === 5000
     && doc2.getElementById("op-m-msg").textContent.includes("追加しました"));
-  doc2.getElementById("dm-m-name").value = "手入力DMカード";
-  doc2.getElementById("dm-m-manual").value = "3000";
-  doc2.getElementById("dm-m-qty").value = "1";
-  doc2.getElementById("dm-m-add").click();
-  check("監査3: DM手入力で title=duel・手入力価格が効く",
-    ev2("assets[assets.length-1].title") === "duel" && ev2("priceOf(assets[assets.length-1]).value") === 3000);
-  doc2.getElementById("dm-m-name").value = "手入力DM価格なし";
-  doc2.getElementById("dm-m-manual").value = "";
-  doc2.getElementById("dm-m-add").click();
-  check("監査3: DM手入力（価格なし）は価格準備中のまま", ev2("priceOf(assets[assets.length-1]).src") === "価格準備中");
-
-  /* DM ??? / レアリティnull */
-  check("監査3: DMの「???」が名前検索から脱落しない", ev2('dmSearchNames("?")').some(h => h.name === "???"));
-  const qqSet = ev2('DM_MASTER.singles.find(s => s.name === "???" && s.id === "dmex08-022").set');
-  ev2(`dmState = {step:3, name:"???", set:${JSON.stringify(qqSet)}}; renderDm()`);
-  const qqHtml = doc2.getElementById("dm-step").innerHTML;
-  check("監査3: 「???」の刷り一覧で null/undefined と出ない", qqHtml.includes("???") && !qqHtml.includes("null") && !qqHtml.includes("undefined"), qqHtml.slice(0, 200));
-  const rnSet = ev2('DM_MASTER.singles.find(s => s.id === "dmex01-066").set');
-  ev2(`dmState = {step:3, name:"禁断 ～封印されしX～", set:${JSON.stringify(rnSet)}}; renderDm()`);
-  const rnHtml = doc2.getElementById("dm-step").innerHTML;
-  check("監査3: レアリティnullの刷りが一覧に出て null/undefined と出ない", rnHtml.includes('data-dm-add="dmex01-066"') && !rnHtml.includes("null") && !rnHtml.includes("undefined"), rnHtml.slice(0, 200));
-
   /* プロモ17件 */
   const promoSearchFail = [];
   const promoAddFail = [];
@@ -472,23 +433,6 @@ async function main() {
   ev2("renderOp()");
   const xssOp2 = doc2.getElementById("op-results").innerHTML;
   check("監査5: XSS OP検索結果で属性ブレイクアウトが効かない", !xssOp2.includes('"><svg') && xssOp2.includes("&quot;&gt;&lt;svg"), xssOp2.slice(0, 300));
-  const payloadName = "<script>alert(1)</script>";
-  ev2(`DM_MASTER.singles.push({id:"xss-dm-1", name:${JSON.stringify(payloadName)}, set:"通常セット", number:"1/1", rarity:"SR", image:null}); dmByName = null; dmState = {step:1, name:null, set:null};`);
-  doc2.getElementById("dm-search").value = "<script>";
-  ev2("renderDm()");
-  const xssDm1 = doc2.getElementById("dm-step").innerHTML;
-  check("監査5: XSS DM名前一覧でペイロードがエスケープされる", !xssDm1.includes("<script>alert") && xssDm1.includes("&lt;script&gt;"), xssDm1.slice(0, 300));
-  const payloadBtn = doc2.getElementById("dm-step").querySelectorAll("[data-dm-name]").find(b => b.dataset.dmName === payloadName);
-  if (payloadBtn) payloadBtn.click();
-  check("監査5: XSS DM名前ボタンは属性値を往復できてstep2に進める", !!payloadBtn && doc2.getElementById("dm-step").innerHTML.includes("収録商品を選んでください"));
-  const payloadSet = '"><img src=x onerror=alert(1)>';
-  ev2(`DM_MASTER.singles.push({id:"xss-dm-2", name:"XSSテスト", set:${JSON.stringify(payloadSet)}, number:"9/9", rarity:"SR", image:null}); dmBuild(); dmState = {step:2, name:"XSSテスト", set:null}; renderDm()`);
-  const xssDm2 = doc2.getElementById("dm-step").innerHTML;
-  const setBtn2 = doc2.getElementById("dm-step").querySelectorAll("[data-dm-set]").find(b => b.dataset.dmSet === payloadSet);
-  check("監査5: XSS DM収録商品一覧で属性ブレイクアウトが効かない", !xssDm2.includes('"><img src=x') && !!setBtn2, xssDm2.slice(0, 300));
-  if (setBtn2) setBtn2.click();
-  const xssDm3 = doc2.getElementById("dm-step").innerHTML;
-  check("監査5: XSS DM刷り一覧でもペイロードが漏れず価格準備中が出る", !xssDm3.includes('"><img src=x') && xssDm3.includes("価格準備中"), xssDm3.slice(0, 300));
   ev2(`assets.push({id:"xss-led", type:"single", title:"onepiece", masterId:null, name:"<img src=x onerror=alert(1)>", number:"", rarity:"", condition:"美品", grade:"", cert:"", shrink:"", qty:1, buy:0, date:"", manual:""}); renderLedger()`);
   const xssLed = doc2.getElementById("ledger-list").innerHTML;
   check("監査5: XSS 台帳一覧で名前ペイロードがエスケープされる", !xssLed.includes("<img src=x") && xssLed.includes("&lt;img"), xssLed.slice(0, 300));
@@ -529,8 +473,8 @@ async function main() {
   /* 数量変更：行IDで特定して変更し、他の手入力行に波及しない */
   ev2(`(()=>{ const r = assets.find(a => a.id === ${JSON.stringify(manRow2.id)}); r.qty = 7; store.set("assets", assets); renderLedger(); })()`);
   const ledAfterQty = doc2.getElementById("ledger-list").innerHTML;
-  check("必須1: 行IDで数量を変更するとその行だけ×7になり、DM手入力行は×1のまま",
-    itemChunk(ledAfterQty, "手入力OPカード2").includes("×7") && itemChunk(ledAfterQty, "手入力DMカード").includes("×1"),
+  check("必須1: 行IDで数量を変更するとその行だけ×7になり、他の行は×1のまま",
+    itemChunk(ledAfterQty, "手入力OPカード2").includes("×7") && itemChunk(ledAfterQty, "詳細フォーム行").includes("×1"),
     itemChunk(ledAfterQty, "手入力OPカード2").slice(0, 200));
   /* 推奨: 価格参照は（タイトル, ID）の組で引く。ポケカの状態別参考価格（cond）が他タイトルの行に漏れない */
   const condId = Object.keys(prices.items).find(k => { const c = prices.items[k] && prices.items[k].cond; return c && Object.values(c).some(v => v && v.p != null); });
@@ -578,15 +522,153 @@ async function main() {
   ];
   const app4 = await boot(TARGET, mixed);
   const ev4 = app4.ev, doc4 = app4.document;
-  const mixedTotal = pricedVal * 2 + 160000 + 6000;
-  check("遅延: 他タイトル所持でも起動時にマスターは読み込まれない", ev4("OP_MASTER.singles.length") === 0 && ev4("DM_MASTER.singles.length") === 0);
-  check("遅延: マスター未読み込みでも合計評価額が全タイトル分正しい", doc4.getElementById("total-value").textContent === yenF(mixedTotal), doc4.getElementById("total-value").textContent);
+  const mixedTotal = pricedVal * 2 + opLuffyVal + 6000;
+  check("遅延: 他タイトル所持でも起動時にマスターは読み込まれない", ev4("OP_MASTER.singles.length") === 0 && (app4.sandbox.__fetchCounts["data/duel-master.json"] || 0) === 0);
+  check("遅延: マスター未読み込みでも合計評価額が全タイトル分正しい（デュエマ手入力分も公開版どおり計上）", doc4.getElementById("total-value").textContent === yenF(mixedTotal), doc4.getElementById("total-value").textContent);
   const bd4 = doc4.getElementById("title-breakdown").textContent;
-  check("遅延: マスター未読み込みでもタイトル別内訳が正しい", bd4.includes("ワンピース " + yenF(160000)) && bd4.includes("デュエマ " + yenF(6000)), bd4);
+  check("遅延: マスター未読み込みでもタイトル別内訳が正しい（デュエマ分は内訳に出ない）", bd4.includes("ワンピース " + yenF(opLuffyVal)) && !bd4.includes("デュエマ"), bd4);
+  check("撤去: 台帳一覧にデュエマ行は出ない（データは保持される）", !doc4.getElementById("ledger-list").innerHTML.includes(dmMaster.singles[0].name) && ev4("assets.length") === 3, doc4.getElementById("ledger-list").innerHTML.slice(0, 200));
   const snapToday = ev4("snaps.find(s => s.date === todayStr())");
   check("遅延: 当日スナップショットに全タイトルの評価額が記録される",
-    !!snapToday && snapToday.total === mixedTotal && snapToday.items.fix1 === pricedVal * 2 && snapToday.items.mixop === 160000 && snapToday.items.mixdm === 6000,
+    !!snapToday && snapToday.total === mixedTotal && snapToday.items.fix1 === pricedVal * 2 && snapToday.items.mixop === opLuffyVal && snapToday.items.mixdm === 6000,
     JSON.stringify(snapToday).slice(0, 200));
+
+  /* ===== Phase 5: 抽選代行確認タブ（2026-12-04） =====
+     v1は端末内データ（pk_proxyMembers / pk_proxyFlags / pk_proxyStatus）で完結する。
+     状態変更は実アプリと同じ関数（proxyAddMember 等）経由で検証する */
+  const app5 = await boot(TARGET, pokekaFixture());
+  const ev5 = app5.ev, doc5 = app5.document;
+  check("代行: ナビに「抽選代行確認」タブと画面がある",
+    app5.html.includes('data-view="proxy"') && app5.html.includes("抽選代行確認") && app5.html.includes('id="view-proxy"'));
+  check("代行: 初期状態ではメンバーなし・対象抽選なしの案内が出る",
+    doc5.getElementById("proxy-member-list").innerHTML.includes("メンバーがまだいません")
+    && doc5.getElementById("proxy-list").innerHTML.includes("代理対象の抽選がありません"),
+    doc5.getElementById("proxy-list").innerHTML.slice(0, 120));
+  check("代行: 代理本人入力は今後対応予定と明記されている",
+    app5.html.includes("代理本人による入力機能は今後対応予定"));
+  /* メンバー追加は実ボタンクリック経由で */
+  doc5.getElementById("proxy-member-name").value = "兄";
+  doc5.getElementById("proxy-member-add").click();
+  check("代行: メンバー追加で保存され、一覧に出る",
+    ev5("proxyMembers.length") === 1 && ev5("proxyMembers[0].name") === "兄"
+    && JSON.parse(app5.localStorage.getItem("pk_proxyMembers"))[0].name === "兄"
+    && doc5.getElementById("proxy-member-list").innerHTML.includes("兄"),
+    ev5("JSON.stringify(proxyMembers)"));
+  check("代行: 空の表示名は追加できない／同名でも別IDで追加できる",
+    ev5('proxyAddMember(" ")') === null && ev5("proxyMembers.length") === 1
+    && !!ev5('proxyAddMember("兄")') && ev5("proxyMembers.length") === 2
+    && ev5("proxyMembers[0].id") !== ev5("proxyMembers[1].id"));
+  /* フラグを立てると対象一覧に出て、抽選ボード側のトグルも on になる */
+  const lot0id = ev5("LOTTERIES[0].id");
+  const lot0product = ev5("LOTTERIES[0].product");
+  ev5(`proxySetFlag(${JSON.stringify(lot0id)}, true); renderProxy();`);
+  check("代行: フラグを付けた抽選だけが対象一覧に出て、集計が0名で出る",
+    doc5.getElementById("proxy-list").innerHTML.includes(lot0product)
+    && doc5.getElementById("proxy-list").innerHTML.includes("応募済み 0名／当選 0名"),
+    doc5.getElementById("proxy-list").innerHTML.slice(0, 200));
+  ev5("renderLotteries()");
+  check("代行: 抽選ボードの「代理にも頼む」トグルが on 表示になる",
+    doc5.getElementById("lottery-list").innerHTML.includes('class="pill on" data-proxy-flag="' + lot0id + '"'),
+    doc5.getElementById("lottery-list").innerHTML.slice(0, 200));
+  /* ステータス記録と集計 */
+  const mem1 = ev5("proxyMembers[0].id");
+  const mem2 = ev5("proxyMembers[1].id");
+  ev5(`proxySetStatus(${JSON.stringify(lot0id)}, ${JSON.stringify(mem1)}, "当選"); proxySetStatus(${JSON.stringify(lot0id)}, ${JSON.stringify(mem2)}, "応募済み"); renderProxy();`);
+  check("代行: ステータスが保存され、集計（応募済み2名／当選1名）に反映される",
+    JSON.parse(app5.localStorage.getItem("pk_proxyStatus"))[lot0id][mem1] === "当選"
+    && doc5.getElementById("proxy-list").innerHTML.includes("応募済み 2名／当選 1名"),
+    doc5.getElementById("proxy-list").innerHTML.slice(0, 300));
+  ev5(`proxySetStatus(${JSON.stringify(lot0id)}, ${JSON.stringify(mem1)}, "未応募");`);
+  check("代行: 未応募に戻すと記録が消える（未応募は記録なしで表す）",
+    ev5(`proxyStatusOf(${JSON.stringify(lot0id)}, ${JSON.stringify(mem1)})`) === "未応募"
+    && !(mem1 in (JSON.parse(app5.localStorage.getItem("pk_proxyStatus"))[lot0id] || {})));
+  /* メンバー削除で、その人のステータス記録も消える */
+  ev5(`proxyDelMember(${JSON.stringify(mem2)});`);
+  check("代行: メンバー削除でその人のステータス記録も一緒に消える",
+    ev5("proxyMembers.length") === 1
+    && ev5(`proxyStatusOf(${JSON.stringify(lot0id)}, ${JSON.stringify(mem2)})`) === "未応募"
+    && !(lot0id in JSON.parse(app5.localStorage.getItem("pk_proxyStatus"))));
+  /* フラグを外すと対象一覧から消える */
+  ev5(`proxySetFlag(${JSON.stringify(lot0id)}, false); renderProxy();`);
+  check("代行: フラグを外すと対象一覧から消える",
+    doc5.getElementById("proxy-list").innerHTML.includes("代理対象の抽選がありません"));
+  /* XSS: メンバー名は表示名としてそのまま保存されるが、描画では必ずエスケープされる */
+  ev5(`proxyAddMember("<img src=x onerror=alert(1)>"); renderProxy();`);
+  const xssProxy = doc5.getElementById("proxy-member-list").innerHTML;
+  check("代行XSS: メンバー名ペイロードがエスケープされる",
+    !xssProxy.includes("<img src=x") && xssProxy.includes("&lt;img"), xssProxy.slice(0, 300));
+  /* バックアップ: 代行データも書き出し・読み込みの対象に含まれる */
+  ev5(`proxySetFlag(${JSON.stringify(lot0id)}, true); proxySetStatus(${JSON.stringify(lot0id)}, ${JSON.stringify(mem1)}, "応募済み"); exportBackup();`);
+  const payload5 = JSON.parse(app5.sandbox.__lastBlob.text);
+  check("代行バックアップ: 書き出しにメンバー・フラグ・応募状況が含まれる",
+    Array.isArray(payload5.data.proxyMembers) && payload5.data.proxyFlags[lot0id] === true
+    && payload5.data.proxyStatus[lot0id][mem1] === "応募済み",
+    JSON.stringify(Object.keys(payload5.data)));
+  const proxyGood = { app: "pokeka", version: 1, data: { assets: [], proxyMembers: [{ id: "pm1", name: "妹" }], proxyFlags: { [lot0id]: true }, proxyStatus: { [lot0id]: { pm1: "応募済み" } } } };
+  ev5(`importBackup({__text: ${JSON.stringify(JSON.stringify(proxyGood))}})`);
+  await sleep(30);
+  check("代行バックアップ: 代行データを含む読み込みが成功する",
+    app5.sandbox.__reloaded === true
+    && JSON.parse(app5.localStorage.getItem("pk_proxyMembers"))[0].name === "妹"
+    && JSON.parse(app5.localStorage.getItem("pk_proxyFlags"))[lot0id] === true
+    && JSON.parse(app5.localStorage.getItem("pk_proxyStatus"))[lot0id].pm1 === "応募済み");
+  const proxyMembersBefore = app5.localStorage.getItem("pk_proxyMembers");
+  ev5(`importBackup({__text: ${JSON.stringify(JSON.stringify({ data: { proxyStatus: { [lot0id]: { pm1: "優勝" } } } }))}})`);
+  await sleep(30);
+  check("代行バックアップ: 4値以外のステータスは取り込まない（無変更）",
+    doc5.getElementById("backup-msg").textContent.includes("読み込み失敗")
+    && app5.localStorage.getItem("pk_proxyMembers") === proxyMembersBefore);
+  ev5(`importBackup({__text: ${JSON.stringify(JSON.stringify({ data: { proxyFlags: { [lot0id]: false } } }))}})`);
+  await sleep(30);
+  check("代行バックアップ: true以外のフラグ値は取り込まない（無変更）",
+    doc5.getElementById("backup-msg").textContent.includes("読み込み失敗")
+    && app5.localStorage.getItem("pk_proxyMembers") === proxyMembersBefore);
+  ev5(`importBackup({__text: ${JSON.stringify(JSON.stringify({ data: { proxyMembers: [{ id: "pm9" }] } }))}})`);
+  await sleep(30);
+  check("代行バックアップ: nameの無いメンバーは取り込まない（無変更）",
+    doc5.getElementById("backup-msg").textContent.includes("読み込み失敗")
+    && app5.localStorage.getItem("pk_proxyMembers") === proxyMembersBefore);
+
+  /* ===== Phase 7: デュエマ撤去（2026-12-09、ユーザー決定） =====
+     タブ・専用画面・マスター読み込み・推定価格が撤去されていることと、
+     台帳データ（title=duel の行）が消えずに保持され、合計資産額が公開版と
+     変わらない（デュエマは手入力価格のみ評価）ことを確認する */
+  const targetHtml = fs.readFileSync(TARGET, "utf8");
+  check("撤去: タブ・専用画面がHTMLに無い", !targetHtml.includes('id="tab-duel"') && !targetHtml.includes('id="title-duel"') && !targetHtml.includes("デュエル・マスターズ"));
+  check("撤去: DMデータ（duel-master.json / duel-prices.json）を取得するコードが無い", !targetHtml.includes("duel-master.json") && !targetHtml.includes("duel-prices.json"));
+  const base7 = { type: "single", number: "", rarity: "", condition: "美品", grade: "", cert: "", shrink: "", date: "" };
+  const seed7 = [
+    { ...base7, id: "r1", masterId: pricedSingle.id, name: pricedSingle.name, qty: 1, buy: 0, manual: "" },
+    { ...base7, id: "r2", title: "duel", masterId: dmMaster.singles[0].id, name: "撤去確認DM手入力行", qty: 2, buy: 500, manual: "3000" },
+    { ...base7, id: "r3", title: "duel", masterId: null, name: "撤去確認DM価格なし行", qty: 1, buy: 0, manual: "" }
+  ];
+  const app7 = await boot(TARGET, seed7);
+  const ev7 = app7.ev, doc7 = app7.document;
+  check("撤去: 起動してもDMデータを一切取得しない",
+    (app7.sandbox.__fetchCounts["data/duel-master.json"] || 0) === 0 && (app7.sandbox.__fetchCounts["data/duel-prices.json"] || 0) === 0,
+    JSON.stringify(app7.sandbox.__fetchCounts));
+  check("撤去: DM関連のグローバル（DM_MASTER / DM_PRICES / loadDmMaster）が存在しない",
+    ev7("typeof DM_MASTER") === "undefined" && ev7("typeof DM_PRICES") === "undefined" && ev7("typeof loadDmMaster") === "undefined");
+  check("撤去: デュエマ行は台帳データとして保持される（行数・titleそのまま）",
+    ev7("assets.length") === 3 && ev7("assets.filter(a => a.title === 'duel').length") === 2);
+  check("撤去: デュエマ行の評価は手入力価格のみ（公開版と同じ。自動価格は引かない）",
+    ev7("priceOf(assets.find(a => a.id === 'r2')).value") === 3000 && ev7("priceOf(assets.find(a => a.id === 'r3')).value") === null);
+  check("撤去: 合計資産額は公開版と変わらない（デュエマ手入力分は従来どおり計上される）",
+    doc7.getElementById("total-value").textContent === yenF(pricedVal + 6000), doc7.getElementById("total-value").textContent);
+  check("撤去: ホーム内訳にデュエマ分は出ない（ワンピ所持が無ければ内訳自体が空）",
+    doc7.getElementById("title-breakdown").textContent === "");
+  check("撤去: 台帳一覧にデュエマ行は表示されず、ポケカ行だけが出る",
+    !doc7.getElementById("ledger-list").innerHTML.includes("撤去確認DM") && doc7.getElementById("ledger-list").innerHTML.includes(pricedSingle.name)
+    && doc7.getElementById("ledger-summary").textContent.startsWith("1件"), doc7.getElementById("ledger-summary").textContent);
+  ev7("exportBackup()");
+  const payload7 = JSON.parse(app7.sandbox.__lastBlob.text);
+  check("撤去: バックアップ書き出しにデュエマ行が保持される",
+    Array.isArray(payload7.data.assets) && payload7.data.assets.filter(a => a.title === "duel").length === 2);
+  const dmImport = { app: "pokeka", version: 1, data: { assets: [{ id: "impdm", type: "single", title: "duel", masterId: null, name: "取込DM行", qty: 1, buy: 0, manual: "1000" }] } };
+  ev7(`importBackup({__text: ${JSON.stringify(JSON.stringify(dmImport))}})`);
+  await sleep(30);
+  check("撤去: title=duel を含むバックアップも従来どおり読み込める（許可リストは変更なし）",
+    app7.sandbox.__reloaded === true && JSON.parse(app7.localStorage.getItem("pk_assets"))[0].title === "duel");
 
   /* ===== Phase 3: 修正前バックアップとのポケカ回帰比較 =====
      バックアップは開発環境（pokeka-system/work-backups/）にのみある。リポジトリ同梱の
