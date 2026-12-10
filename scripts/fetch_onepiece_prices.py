@@ -12,6 +12,24 @@ gameKey=one_piece_card_game の item を走査し、マスター
 - 同じ (型番, 版種別, 収録先) バケットに候補が複数あれば未照合。
 - 別版の価格を通常版に流用しない。通常版 item が無ければ未照合のまま。
 
+第2ティア「ショップ表記名パース層」（2026-12-10 追加。Claude 監査 2026-12-03 の
+設計どおり、完全一致とは別の取り外し可能な別ティアとして実装）:
+- 対象は完全一致ティアで未照合に終わった item のうち、店舗タイトル形式
+  （【パラレル】型番 名前 レアリティ／名前 (パラレル) [レアリティ] {型番} 等）のもの。
+- 装飾（【】・[]・{}・末尾括弧・独立トークン）から版種別・型番・収録先・
+  レアリティを取り出し、残った名前核がマスター名と完全一致する場合だけ照合する。
+- ガード（通常パラレルへの誤着地防止。ガードテストは
+  package/tests/test_onepiece_shop_tier.py）:
+  * スーパーパラレル/金パラレル/レッドパラレル/漫画系の語が装飾のどこかに
+    含まれれば、その item はどの形式でも通常パラレルに付けない（blocked）。
+  * 未知の装飾（商品名ブラケット、NOT FOR SALE 等）が残れば未照合。
+  * 型番ヒント（本文トークン・{}）が API の modelNumber と食い違えば未照合。
+  * レアリティヒントがあれば、マスター側レアリティと一致しなければ未照合。
+  * バケット（型番, 版種別, 収録先）が一意でない／同一バケットに価格の違う
+    item が複数あれば未照合。完全一致ティアが採用した対象は上書きしない。
+- 無効化は --no-shop-tier（または match(..., shop_tier=False)）。採用分は
+  レポートの tiers.shop_name と shop_tier_ids に分離記録する。
+
 出力 data/onepiece-prices.json:
   {"updated_at": "YYYY-MM-DD",
    "items": {"<masterId>": {"buyback": int|null, "flea": null, "psa": null, "sale": null}}}
@@ -198,7 +216,119 @@ def classify_mods(mods):
     return kinds[0], []
 
 
-def match(items, master):
+# ---------- ショップ表記名パース層（第2ティア） ----------
+
+SHOP_SERIES_RE = re.compile(r"^(OP|EB|ST|PRB)-?\d+$")
+SHOP_MODEL_RE = re.compile(r"^(OP|EB|ST|PRB)-?\d+-\d+$|^P-\d+$")
+SHOP_RARITY_TOKENS = {"L", "C", "UC", "R", "SR", "SEC", "P", "TR"}
+SHOP_KIND_WORDS = set(KIND_BY_MOD) | {"パラレル", "スーパーパラレル", "金パラレル",
+                                      "レッドパラレル", "漫画背景", "漫画絵", "SP", "sp"}
+
+
+def parse_shop_name(raw_name, model_number, series_code):
+    """店舗タイトル形式の item 名を分解する。
+
+    戻り値: dict(status, kind, base, printing, number, rarity, mods)
+      status: "ok"（照合候補）/ "blocked"（スーパー・金等の種別でマスターに無い）
+              / "unknown"（未知の装飾・表記ゆれが残り、付けない）
+    """
+    s = unicodedata.normalize("NFKC", raw_name or "").strip()
+    mods = []          # 版種別の語（classify_mods に渡す）
+    rarity = None
+    printing_hint = None
+    number_hint = None
+
+    def note_token(tok, allow_series=True):
+        """装飾トークン1つを分類する。分類できなければ False。"""
+        nonlocal rarity, printing_hint, number_hint
+        t = (tok or "").strip()
+        if not t:
+            return True
+        if t in STAMP_MODS:
+            return True
+        if t in SHOP_KIND_WORDS:
+            mods.append(t)
+            return True
+        if allow_series and SHOP_SERIES_RE.match(t):
+            printing_hint = t.replace("-", "").upper()
+            return True
+        if SHOP_MODEL_RE.match(t):
+            number_hint = t.upper()
+            return True
+        if t in SHOP_RARITY_TOKENS:
+            rarity = t
+            return True
+        return False
+
+    # {} トークン（型番、または 型番/収録先）
+    for b in re.findall(r"\{([^}]*)\}", s):
+        for part in b.split("/"):
+            part = part.strip()
+            if SHOP_SERIES_RE.match(part) and number_hint is not None:
+                printing_hint = part.replace("-", "").upper()
+            elif not note_token(part):
+                return {"status": "unknown", "mods": mods}
+    s = re.sub(r"\{[^}]*\}", " ", s)
+    # [] トークン（収録先コード or レアリティ or SP）
+    for b in re.findall(r"\[([^\]]*)\]", s):
+        if not note_token(b):
+            return {"status": "unknown", "mods": mods}
+    s = re.sub(r"\[[^\]]*\]", " ", s)
+    # 【】トークン（種別語 or レアリティ。商品名などの長文は未知扱い）
+    for b in re.findall(r"【([^】]*)】", s):
+        if not note_token(b):
+            return {"status": "unknown", "mods": mods}
+    s = re.sub(r"【[^】]*】", " ", s)
+    # 末尾の半角括弧修飾（既存パーサと同一規則）
+    base, tail_mods = parse_item_name(s)
+    for md in tail_mods:
+        if not note_token(md, allow_series=False):
+            return {"status": "unknown", "mods": mods}
+    # 本文トークン：型番・種別語・末尾レアリティを取り除き、名前核だけ残す
+    tokens = base.split()
+    kept = []
+    for i, tok in enumerate(tokens):
+        if SHOP_MODEL_RE.match(tok):
+            if number_hint is not None and number_hint != tok.upper():
+                return {"status": "unknown", "mods": mods}
+            number_hint = tok.upper()
+            continue
+        if tok in SHOP_KIND_WORDS:
+            mods.append(tok)
+            continue
+        kept.append(tok)
+    if kept and kept[-1] in SHOP_RARITY_TOKENS:
+        r = kept.pop()
+        if rarity is not None and rarity != r:
+            return {"status": "unknown", "mods": mods}
+        rarity = r
+    base_name = " ".join(kept).strip()
+    if not base_name:
+        return {"status": "unknown", "mods": mods}
+
+    kind, unknown = classify_mods(mods)
+    if unknown:
+        return {"status": "unknown", "mods": mods}
+    if kind in ("super-parallel", "gold-parallel", "red-parallel", "manga"):
+        # ガード：スーパー・金等はマスターに種別が無い。通常パラレルへは付けない
+        return {"status": "blocked", "kind": kind, "mods": mods}
+
+    # 型番の整合：ヒント（本文・{}）と API の modelNumber が食い違えば付けない。
+    # modelNumber が "OP03-078/OP07" 形式なら後半は収録先ヒントとして扱う
+    mn = (model_number or "").upper()
+    mn_num, _, mn_print = mn.partition("/")
+    if mn_print and SHOP_SERIES_RE.match(mn_print):
+        if printing_hint is not None and printing_hint != mn_print.replace("-", "").upper():
+            return {"status": "unknown", "mods": mods}
+        printing_hint = mn_print.replace("-", "").upper()
+    if number_hint is not None and number_hint != mn_num:
+        return {"status": "unknown", "mods": mods}
+    printing = printing_hint or (series_code or "").replace("-", "").upper()
+    return {"status": "ok", "kind": kind, "base": base_name, "printing": printing,
+            "number": mn_num, "rarity": rarity, "mods": mods}
+
+
+def match(items, master, shop_tier=True):
     singles = master["singles"]
     # master buckets: (card_key, kind, printing) -> [entries]
     buckets = {}
@@ -214,11 +344,14 @@ def match(items, master):
     report = {
         "items_total": len(items),
         "matched": 0,
-        "tiers": {"standard_exact": 0, "variant_parallel": 0, "variant_sp": 0},
+        "tiers": {"standard_exact": 0, "variant_parallel": 0, "variant_sp": 0, "shop_name": 0},
         "unmatched_reasons": {},
         "variant_blocked": 0,
         "examples": {},
         "modifier_tokens": {},
+        "shop_tier_ids": [],
+        "shop_blocked": 0,
+        "shop_conflicts": 0,
     }
 
     def unmatch(reason, item, extra=None):
@@ -229,6 +362,12 @@ def match(items, master):
                        "modelNumber": item.get("modelNumber"),
                        "price": item.get("highestPriceYen"), **(extra or {})})
 
+    # 完全一致ティアで落ちた item は理由を保留し、ショップ表記ティアの後に確定させる
+    pending = {}  # id(item) -> (reason, extra, blocked)
+
+    def fail(item, reason, extra=None, blocked=False):
+        pending[id(item)] = (reason, extra, blocked)
+
     for it in items:
         base, mods = parse_item_name(it.get("name"))
         for md in mods:
@@ -237,37 +376,34 @@ def match(items, master):
         number = it.get("modelNumber")
         printing = norm_code(it.get("seriesCode"))
         if unknown:
-            if mods:
-                report["variant_blocked"] += 1
-            unmatch("unknown_modifier", it, {"mods": mods})
+            fail(it, "unknown_modifier", {"mods": mods}, blocked=bool(mods))
             continue
         if kind in ("super-parallel", "gold-parallel", "red-parallel", "manga"):
-            report["variant_blocked"] += 1
-            unmatch("kind_not_in_master:" + kind, it, {"mods": mods})
+            fail(it, "kind_not_in_master:" + kind, {"mods": mods}, blocked=True)
             continue
         cands = buckets.get((number, kind, printing), [])
         if not cands:
-            if kind != "standard":
-                report["variant_blocked"] += 1
-            unmatch("no_master_entry", it, {"kind": kind, "printing": printing})
+            fail(it, "no_master_entry", {"kind": kind, "printing": printing},
+                 blocked=(kind != "standard"))
             continue
         if len(cands) > 1:
-            if kind != "standard":
-                report["variant_blocked"] += 1
-            unmatch("multiple_master_entries", it, {"kind": kind, "printing": printing,
-                                                     "entries": [c["id"] for c in cands]})
+            fail(it, "multiple_master_entries", {"kind": kind, "printing": printing,
+                                                  "entries": [c["id"] for c in cands]},
+                 blocked=(kind != "standard"))
             continue
         entry = cands[0]
         if norm_name(base) != norm_name(entry["name"]):
-            if kind != "standard":
-                report["variant_blocked"] += 1
-            unmatch("name_mismatch", it, {"base": base, "master_name": entry["name"]})
+            fail(it, "name_mismatch", {"base": base, "master_name": entry["name"]},
+                 blocked=(kind != "standard"))
             continue
         # 同一バケットに複数 item が来ていないかは後段で検証するため一旦保留リストへ
         it["_target"] = entry["id"]
         it["_kind"] = kind
+        it["_tier"] = "exact"
 
-    # バケット内の item 重複チェック（複数候補は未照合）
+    # バケット内の item 重複チェック（複数候補は未照合）。衝突した対象は
+    # ショップ表記ティアでも付けない（poisoned）
+    poisoned = set()
     by_target_bucket = defaultdict(list)
     for it in items:
         if "_target" in it:
@@ -278,18 +414,75 @@ def match(items, master):
                 if it["_kind"] != "standard":
                     report["variant_blocked"] += 1
                 unmatch("multiple_items_same_bucket", it, {"bucket": list(key)})
+                poisoned.add(it["_target"])
                 it.pop("_target", None)
+
+    # ---- 第2ティア：ショップ表記名パース層（完全一致で落ちた item のみ） ----
+    if shop_tier:
+        shop_by_target = defaultdict(list)
+        for it in items:
+            if "_target" in it or id(it) not in pending:
+                continue
+            parsed = parse_shop_name(it.get("name"), it.get("modelNumber"), it.get("seriesCode"))
+            if parsed["status"] == "blocked":
+                report["shop_blocked"] += 1
+                continue
+            if parsed["status"] != "ok":
+                continue
+            cands = buckets.get((parsed["number"], parsed["kind"], parsed["printing"]), [])
+            if len(cands) != 1:
+                continue
+            entry = cands[0]
+            if entry["id"] in poisoned:
+                continue
+            if norm_name(parsed["base"]) != norm_name(entry["name"]):
+                continue
+            if parsed.get("rarity") and entry.get("rarity") \
+                    and unicodedata.normalize("NFKC", str(entry["rarity"])) != parsed["rarity"]:
+                continue
+            shop_by_target[entry["id"]].append((it, parsed))
+        for tid, group in shop_by_target.items():
+            prices_seen = {g[0].get("highestPriceYen") for g in group}
+            if len(prices_seen) > 1:
+                report["shop_conflicts"] += len(group)
+                continue  # 価格が食い違う候補はどちらも付けない
+            it, parsed = group[0]
+            it["_target"] = tid
+            it["_kind"] = parsed["kind"]
+            it["_tier"] = "shop_name"
+            pending.pop(id(it), None)
+            for dup, _ in group[1:]:
+                pending.pop(id(dup), None)  # 同価格の重複は1件に集約
+
+    # 保留理由の確定（両ティアで未照合の item）
+    for it in items:
+        p = pending.pop(id(it), None)
+        if p is not None:
+            reason, extra, blocked = p
+            if blocked:
+                report["variant_blocked"] += 1
+            unmatch(reason, it, extra)
+
+    # 完全一致ティアを先に確定させる（同一対象に両ティアが来たら完全一致が優先。
+    # Claude 監査 2026-12-10 の指摘対応。shop 側は duplicate_target として記録する）
+    matched_items = []
     for it in items:
         tid = it.pop("_target", None)
         kind = it.pop("_kind", None)
-        if tid is None:
-            continue
+        tier = it.pop("_tier", "exact")
+        if tid is not None:
+            matched_items.append((tier, tid, kind, it))
+    matched_items.sort(key=lambda x: 0 if x[0] == "exact" else 1)
+    for tier, tid, kind, it in matched_items:
         if tid in prices:
             unmatch("duplicate_target", it)
             continue
         prices[tid] = {"buyback": it.get("highestPriceYen"), "flea": None, "psa": None, "sale": None}
         report["matched"] += 1
-        if kind == "standard":
+        if tier == "shop_name":
+            report["tiers"]["shop_name"] += 1
+            report["shop_tier_ids"].append(tid)
+        elif kind == "standard":
             report["tiers"]["standard_exact"] += 1
         elif kind == "parallel":
             report["tiers"]["variant_parallel"] += 1
@@ -331,7 +524,17 @@ def write_step_summary(lines):
         pass
 
 
-def main() -> int:
+def main(argv=None) -> int:
+    import argparse
+    ap = argparse.ArgumentParser(description="ワンピースカード価格の取得・照合")
+    ap.add_argument("--offline-items", metavar="PATH",
+                    help="API を叩かず、保存済み item 一覧（JSON 配列）で照合だけ行う")
+    ap.add_argument("--dry-run", action="store_true",
+                    help="価格ファイル・レポートを書き換えず、結果だけ表示する")
+    ap.add_argument("--no-shop-tier", action="store_true",
+                    help="第2ティア（ショップ表記名パース層）を無効化する")
+    args = ap.parse_args(argv)
+
     today = datetime.now(JST).strftime("%Y-%m-%d")
     if not MASTER_PATH.exists():
         raise SystemExit(f"マスターが見つかりません: {MASTER_PATH}")
@@ -342,20 +545,27 @@ def main() -> int:
     prev_items, prev_updated = load_previous()
     log(f"previous: {len(prev_items)} priced entries, updated_at={prev_updated}")
 
-    queries = build_queries(master)
-    log(f"queries: {len(queries)}")
-    deadline = time.monotonic() + TIME_BUDGET_SEC
-    try:
-        items, failed = collect(queries, deadline)
-    except Exception as e:  # noqa: BLE001
-        log(f"collect failed entirely: {e!r} -- keeping previous prices")
-        return 0
+    if args.offline_items:
+        raw = json.loads(Path(args.offline_items).read_text(encoding="utf-8"))
+        items = raw if isinstance(raw, list) else raw.get("items", [])
+        items = [dict(it) for it in items if it.get("gameKey") == "one_piece_card_game"]
+        failed = []
+        log(f"offline items: {len(items)}")
+    else:
+        queries = build_queries(master)
+        log(f"queries: {len(queries)}")
+        deadline = time.monotonic() + TIME_BUDGET_SEC
+        try:
+            items, failed = collect(queries, deadline)
+        except Exception as e:  # noqa: BLE001
+            log(f"collect failed entirely: {e!r} -- keeping previous prices")
+            return 0
 
     if not items:
         log("collected 0 items -- keeping previous prices, no write")
         return 0
 
-    new_prices, report = match(items, master)
+    new_prices, report = match(items, master, shop_tier=not args.no_shop_tier)
     if not new_prices:
         log("matched 0 entries -- keeping previous prices, no write")
         return 0
@@ -373,7 +583,6 @@ def main() -> int:
     if updated_at:
         out["updated_at"] = updated_at
     out["items"] = merged
-    atomic_write_json(PRICES_PATH, out)
 
     report["run"] = {
         "date": today,
@@ -385,14 +594,16 @@ def main() -> int:
         "updated_at_written": updated_at,
     }
     report["priced_entries"] = len(merged)
-    atomic_write_json(REPORT_PATH, report)
+    if not args.dry_run:
+        atomic_write_json(PRICES_PATH, out)
+        atomic_write_json(REPORT_PATH, report)
 
     summary = [
         "## One Piece prices",
-        f"- date: {today} ({'full' if full else 'partial'} run)",
+        f"- date: {today} ({'full' if full else 'partial'} run){' [dry-run]' if args.dry_run else ''}",
         f"- collected items: {len(items)}",
         f"- matched this run: {report['matched']} "
-        f"(standard {report['tiers']['standard_exact']} / parallel {report['tiers']['variant_parallel']} / sp {report['tiers']['variant_sp']})",
+        f"(standard {report['tiers']['standard_exact']} / parallel {report['tiers']['variant_parallel']} / sp {report['tiers']['variant_sp']} / shop_name {report['tiers']['shop_name']})",
         f"- priced entries in file: {len(merged)} (previous {len(prev_items)}, changed/new {changed})",
         f"- updated_at: {updated_at}",
     ]

@@ -194,6 +194,10 @@
         <input id="q-text" placeholder="名前・型番で検索">
         <select id="q-pl"><option value="">損益：すべて</option><option value="plus">含み益のみ</option><option value="minus">含み損のみ</option></select>
       </div>
+      <div class="grid2">
+        <select id="q-title"><option value="">タイトル：すべて</option><option value="pokeka">ポケカ</option><option value="onepiece">ワンピース</option></select>
+        <span></span>
+      </div>
       <div class="muted" id="ledger-summary"></div>
     </div>
     <div class="card"><div id="ledger-list"></div></div>
@@ -264,19 +268,49 @@
       <div class="muted" id="op-price-asof"></div>
     </div>
     <div class="card">
+      <div style="font-weight:700; margin-bottom:8px">写真から登録</div>
+      <div class="grid2">
+        <button class="btn sub" id="op-btn-camera">📷 撮影する</button>
+        <button class="btn sub" id="op-btn-library">🖼 写真フォルダ</button>
+      </div>
+      <input type="file" id="op-file-camera" accept="image/*" capture="environment" class="hidden">
+      <input type="file" id="op-file-library" accept="image/*" class="hidden">
+      <img id="op-photo-preview" class="photo-preview hidden" alt="">
+      <div id="op-ocr-status" class="muted"></div>
+      <div id="op-candidates"></div>
+    </div>
+    <div class="card">
       <div style="font-weight:700; margin-bottom:8px">カード検索</div>
       <input id="op-search" placeholder="名前・型番で検索">
       <div id="op-results"></div>
       <div class="muted" style="margin-top:8px">スーパーパラレル・金はマスター未対応。手入力してください</div>
     </div>
     <div class="card">
-      <details>
+      <div style="font-weight:700; margin-bottom:8px">商品（ボックス・デッキセット）</div>
+      <div class="muted" style="margin-bottom:8px">未開封ボックス／デッキセットはここから台帳に追加できます。バラパックのストックは各商品の＋／−で記録します（資産には含めません）。</div>
+      <div id="op-sets"></div>
+    </div>
+    <div class="card">
+      <details id="op-m-details">
       <summary class="muted" style="cursor:pointer">マスターに無いカードを手入力で登録</summary>
+      <label>種類</label>
+      <select id="op-m-type">
+        <option value="single">シングルカード</option>
+        <option value="box">未開封ボックス</option>
+        <option value="set">デッキセット等</option>
+      </select>
       <label>名前</label>
       <input id="op-m-name" placeholder="カード名">
+      <div id="op-m-picked" class="muted"></div>
       <div class="grid2">
         <div><label>型番</label><input id="op-m-number" placeholder="例 OP01-001"></div>
         <div><label>レアリティ</label><input id="op-m-rarity" placeholder="例 SR"></div>
+      </div>
+      <div class="grid2">
+        <div><label>シュリンク（ボックス）</label>
+          <select id="op-m-shrink"><option value="">—</option><option>有り</option><option>無し</option></select></div>
+        <div><label>状態</label>
+          <select id="op-m-condition"><option>美品</option><option>良品</option><option>傷あり</option><option>未開封</option></select></div>
       </div>
       <div class="grid2">
         <div><label>個数・枚数</label><input id="op-m-qty" type="number" min="1" value="1"></div>
@@ -301,6 +335,11 @@ let PRICES = {items:{}, updated_at:null};
 /* 他タイトル（タイトルキーで分ける。ポケカ側の変数・動作には触らない） */
 let OP_MASTER = {singles:[]};
 let OP_PRICES = {items:{}, updated_at:null};
+/* ワンピースの価格が付いていないマスター品は一律この金額で評価する（ユーザー決定 2026-12-10）。
+   固定値はアプリ側の表示・評価計算だけで付け、onepiece-prices.json には書かないため、
+   毎朝の価格取得（fetch_onepiece_prices.py のマージ）で消えたり実価格と競合したりしない。
+   実価格（買取・販売）が付いた item は実価格が優先され、手入力価格も固定値より優先される */
+const OP_FIXED_PRICE = 10;
 let LOTTERIES = [];
 let PRODUCTS = [];
 async function getJson(p, fb){ try{ const r = await fetch(p); if(!r.ok) throw 0; return await r.json(); }catch(e){ return fb; } }
@@ -365,6 +404,11 @@ function priceOf(a){
     if (p && p.buyback != null) return {value:p.buyback, src:"買取"};
     if (p && p.sale != null) return {value:p.sale, src:"販売価格"};
     if (a.manual != null && a.manual !== "") return {value:Number(a.manual), src:"手入力"};
+    /* 価格が付いていないマスター品は一律 ¥10（固定）で評価する。マスター外の手入力行は対象外。
+       対象はシングルカード行だけ：ボックス・デッキ（種類 box/set）の行には付けない
+       （Claude監査 2026-12-10。商品一覧経由の追加は masterId を持たないが、フォームで
+       種類を変えた場合など masterId 付きの box/set 行でも誤って付けないための限定） */
+    if (a.masterId && a.type !== "box" && a.type !== "set") return {value:OP_FIXED_PRICE, src:"固定¥10", fixed:true};
     return {value:null, src:"価格未取得"};
   }
   if (a.title === "duel"){
@@ -403,29 +447,37 @@ function condLine(masterId){
 }
 function assetValue(a){ const p = priceOf(a); return p.value == null ? null : p.value * (a.qty||1); }
 function totals(){
-  let val = 0, cost = 0, unknown = 0;
+  let val = 0, cost = 0, unknown = 0, fixedAdj = 0;
   for (const a of assets){
-    const v = assetValue(a);
-    cost += (a.buy||0) * (a.qty||1);
-    if (v == null) unknown++; else val += v;
+    const p = priceOf(a);
+    const v = p.value == null ? null : p.value * (a.qty||1);
+    const c = (a.buy||0) * (a.qty||1);
+    cost += c;
+    if (v == null) unknown++;
+    else { val += v; if (p.fixed) fixedAdj += v - c; }
   }
-  return {val, cost, pl: val - cost, unknown};
+  /* 損益（pl）は従来どおり「評価額合計 − 取得価格合計」を土台にしつつ、固定¥10の行の
+     寄与（評価¥10 − 取得価格）だけを取り除く（Claude監査 2026-12-10：取得価格のある
+     固定行で巨大な含み損に見えるのを防ぐ。資産合計への ¥10 計上はユーザー決定どおり維持）。
+     固定でない行（ポケカ含む）の損益計算は従来と完全に同じ */
+  return {val, cost, pl: val - cost - fixedAdj, unknown};
 }
 /* タイトル別の内訳（title 無し＝ポケカ）。価格なし件数をタイトルごとに正直に出すための集計 */
 function totalsByTitle(){
   const out = {};
   for (const key of ["pokeka","onepiece"]){
-    let val = 0, unknown = 0, count = 0, manual = 0, est = 0;
+    let val = 0, unknown = 0, count = 0, manual = 0, est = 0, fixed = 0;
     for (const a of assets){
       if ((a.title || "pokeka") !== key) continue;
       count++;
       if (!a.masterId) manual++;
       const po = priceOf(a);
       if (po.est) est++;
+      if (po.fixed) fixed++;
       const v = po.value == null ? null : po.value * (a.qty||1);
       if (v == null) unknown++; else val += v;
     }
-    out[key] = {val, unknown, count, manual, est};
+    out[key] = {val, unknown, count, manual, est, fixed};
   }
   return out;
 }
@@ -502,6 +554,7 @@ function renderHome(){
     const part = (label, x, word) => {
       const notes = [];
       if (x.unknown) notes.push(word + " " + x.unknown + "件");
+      if (x.fixed) notes.push("うち固定¥10 " + x.fixed + "件");
       if (x.manual) notes.push("うち手入力 " + x.manual + "件");
       return label + " " + yen(x.val) + (notes.length ? `（${notes.join("・")}）` : "");
     };
@@ -718,13 +771,15 @@ function filteredAssets(){
   const g = document.getElementById("q-grade").value;
   const q = document.getElementById("q-text").value.trim();
   const pl = document.getElementById("q-pl").value;
+  const tt = document.getElementById("q-title").value;
   return assets.filter(a=>{
     if (a.title === "duel") return false; /* デュエマ撤去に伴い台帳一覧には出さない（データ自体は保持する） */
+    if (tt && (a.title || "pokeka") !== tt) return false;
     if (t && a.type !== t) return false;
     if (g === "none" && a.grade) return false;
     if (g && g !== "none" && a.grade !== g) return false;
     if (q && !(a.name.includes(q) || (a.number||"").includes(q))) return false;
-    if (pl){ const v = assetValue(a); if (v == null) return false; const d = v - (a.buy||0)*(a.qty||1); if (pl === "plus" && d < 0) return false; if (pl === "minus" && d >= 0) return false; }
+    if (pl){ if (priceOf(a).fixed) return false; /* 固定¥10の行は損益なし扱いで絞り込み対象外（監査②） */ const v = assetValue(a); if (v == null) return false; const d = v - (a.buy||0)*(a.qty||1); if (pl === "plus" && d < 0) return false; if (pl === "minus" && d >= 0) return false; }
     return true;
   });
 }
@@ -735,7 +790,8 @@ function renderLedger(){
   document.getElementById("ledger-summary").textContent = `${list.length}件／合計評価額 ${yen(sum)}`;
   document.getElementById("ledger-list").innerHTML = list.length ? list.map(a=>{
     const p = priceOf(a), v = assetValue(a);
-    const d = v == null ? null : v - (a.buy||0)*(a.qty||1);
+    /* 固定¥10の行は損益を出さず「—（価格なし）」表示にする（監査②。評価額自体は ¥10 で出す） */
+    const d = (v == null || p.fixed) ? null : v - (a.buy||0)*(a.qty||1);
     return `<div class="item">
       <div class="row"><span class="grow" style="font-weight:700">${esc(a.name)}</span>
       <button class="pill" data-del="${esc(a.id)}">削除</button></div>
@@ -749,7 +805,7 @@ function renderLedger(){
       </div>
       <div class="muted">×${Number(a.qty)||1}／購入 ${yen((a.buy||0)*(a.qty||1))}${a.date ? "（"+esc(a.date)+"）" : ""}</div>
       <div class="row"><span class="grow">${v == null ? (a.title === "onepiece" ? "価格なし" : "価格未取得") : "評価 " + yen(v)}</span>
-      ${d == null ? "" : `<span class="${d>=0?"plus":"minus"}">${d>=0?"+":""}${yen(d)}</span>`}
+      ${p.fixed ? `<span class="muted">—（価格なし）</span>` : (d == null ? "" : `<span class="${d>=0?"plus":"minus"}">${d>=0?"+":""}${yen(d)}</span>`)}
       <span class="muted">${p.src}</span></div>
       ${!a.title && condLine(a.masterId) ? `<div class="muted">${condLine(a.masterId)}</div>` : ""}
     </div>`;
@@ -760,7 +816,7 @@ function renderLedger(){
     store.set("assets", assets); renderLedger(); renderHome();
   }));
 }
-["q-type","q-grade","q-pl"].forEach(id=> document.getElementById(id).addEventListener("change", renderLedger));
+["q-type","q-grade","q-pl","q-title"].forEach(id=> document.getElementById(id).addEventListener("change", renderLedger));
 document.getElementById("q-text").addEventListener("input", renderLedger);
 
 /* ============ 写真から登録（OCRで型番・JANを拾い候補提示） ============ */
@@ -779,13 +835,7 @@ function onPhoto(file){
       const res = await Tesseract.recognize(photoDataUrl, "eng+jpn");
       text = res.data.text || "";
     }catch(e){ st.textContent = "読み取りに失敗しました。検索・手入力で登録できます。"; return; }
-    const nums = text.match(/\d{2,3}\s?\/\s?\d{2,3}/g) || [];
-    const jans = text.match(/49\d{11}/g) || [];
-    const cands = masterAll().filter(m =>
-      (m.number && nums.some(n => n.replace(/\s/g,"") === m.number.replace(/\s/g,""))) ||
-      (m.jan && jans.includes(String(m.jan))) ||
-      (m.name && text.includes(m.name.slice(0,4)))
-    );
+    const cands = ocrPokekaCands(text);
     st.textContent = cands.length ? "候補が見つかりました。タップで確定してください。" : "候補が見つかりませんでした。検索・手入力で登録できます。";
     document.getElementById("candidates").innerHTML = cands.map(m =>
       `<button class="cand" data-cand="${esc(m.id)}">✔ ${esc(m.name)}${m.number ? "（"+esc(m.number)+"）" : ""}</button>`).join("");
@@ -810,6 +860,73 @@ document.getElementById("btn-camera").addEventListener("click", ()=> document.ge
 document.getElementById("btn-library").addEventListener("click", ()=> document.getElementById("file-library").click());
 document.getElementById("file-camera").addEventListener("change", e=> onPhoto(e.target.files[0]));
 document.getElementById("file-library").addEventListener("change", e=> onPhoto(e.target.files[0]));
+
+/* OCRテキスト→候補の照合（ポケカ）。型番（123/456 形式）・JAN・名前の先頭一致で探す */
+function ocrPokekaCands(text){
+  const nums = text.match(/\d{2,3}\s?\/\s?\d{2,3}/g) || [];
+  const jans = text.match(/49\d{11}/g) || [];
+  return masterAll().filter(m =>
+    (m.number && nums.some(n => n.replace(/\s/g,"") === m.number.replace(/\s/g,""))) ||
+    (m.jan && jans.includes(String(m.jan))) ||
+    (m.name && text.includes(m.name.slice(0,4)))
+  );
+}
+/* OCRテキスト→候補の照合（ワンピース）。型番は OP01-001 形式と P-081 形式の2種。
+   ワンピマスターに JAN は無いため、型番と名前の先頭一致で探す。候補母集団はワンピだけに分ける */
+function ocrOpCands(text){
+  const codes = text.toUpperCase().match(/[A-Z]{1,3}\d{2}-\d{3}|[A-Z]-\d{3}/g) || [];
+  return OP_MASTER.singles.filter(m =>
+    (m.number && codes.includes(String(m.number).toUpperCase())) ||
+    (m.name && text.includes(m.name.slice(0,4)))
+  );
+}
+/* ============ 写真から登録（ワンピース） ============
+   ポケカ版 onPhoto と同じ流れ：OCRで型番・名前を拾い、候補をタップで確定させる。
+   確定は既存の opPick（「選ぶ」）に渡し、手入力フォームへ反映してからユーザーが追加する */
+let opPhotoDataUrl = "";
+function onPhotoOp(file){
+  if (!file) return;
+  const rd = new FileReader();
+  rd.onload = async ()=>{
+    opPhotoDataUrl = rd.result;
+    const img = document.getElementById("op-photo-preview");
+    img.src = opPhotoDataUrl; img.classList.remove("hidden");
+    const st = document.getElementById("op-ocr-status");
+    st.textContent = "文字を読み取っています…（型番を探します）";
+    await loadOpMaster();
+    if (!OP_MASTER.singles.length){ st.textContent = "マスターを読み込めなかったため候補を探せませんでした。検索・手入力で登録できます。"; return; }
+    let text = "";
+    try{
+      const res = await Tesseract.recognize(opPhotoDataUrl, "eng+jpn");
+      text = res.data.text || "";
+    }catch(e){ st.textContent = "読み取りに失敗しました。検索・手入力で登録できます。"; return; }
+    const cands = ocrOpCands(text);
+    st.textContent = cands.length ? "候補が見つかりました。タップで確定してください。" : "候補が見つかりませんでした。検索・手入力で登録できます。";
+    const box = document.getElementById("op-candidates");
+    /* 同じ型番の別版（通常版／パラレル／SP）は自動で選ばず、画像・収録先・版種別つきで
+       すべて並べてユーザーがタップで選ぶ（Claude監査 2026-12-10）。初期選択済みにはしない */
+    box.innerHTML = cands.map(m => {
+      const vl = OP_VARIANT_LABEL[m.variant] || "通常版";
+      return `<button class="cand cand-img" data-op-cand="${esc(m.id)}">${m.image ? `<img class="pk-thumb" loading="lazy" src="${esc(m.image)}" alt="">` : `<span class="pk-thumb pk-thumb-none">画像<br>なし</span>`}<span>✔ ${esc(m.name)}${m.number ? "（" + esc(m.number) + "）" : ""}<br><span class="muted">${esc(m.set || "")} ／ ${vl}${m.rarity ? " ／ " + esc(m.rarity) : ""}</span></span></button>`;
+    }).join("");
+    box.querySelectorAll("img.pk-thumb").forEach(img => img.addEventListener("error", () => {
+      const s = document.createElement("span");
+      s.className = "pk-thumb pk-thumb-none"; s.innerHTML = "画像<br>なし";
+      img.replaceWith(s);
+    }));
+    box.querySelectorAll("[data-op-cand]").forEach(b=> b.addEventListener("click", ()=>{
+      const m = OP_MASTER.singles.find(x=>x.id === b.dataset.opCand); if (!m) return;
+      opPick(m.id);
+      box.innerHTML = "";
+      st.textContent = "フォームに反映しました。個数・購入価格を入れて「この内容で台帳に追加」を押してください。";
+    }));
+  };
+  rd.readAsDataURL(file);
+}
+document.getElementById("op-btn-camera").addEventListener("click", ()=> document.getElementById("op-file-camera").click());
+document.getElementById("op-btn-library").addEventListener("click", ()=> document.getElementById("op-file-library").click());
+document.getElementById("op-file-camera").addEventListener("change", e=> onPhotoOp(e.target.files[0]));
+document.getElementById("op-file-library").addEventListener("change", e=> onPhotoOp(e.target.files[0]));
 
 /* ============ 抽選 ============ */
 function fillAreas(){
@@ -1015,7 +1132,7 @@ function renderPacks(){
 
 /* ============ バックアップ（書き出し／読み込み） ============ */
 /* store の名前空間 "pk_" のキーをすべて対象にする（台帳・スナップショット・抽選状況・パック・地域設定・最終書き出し日・抽選代行のメンバー／フラグ／応募状況） */
-const BACKUP_KEYS = ["assets","snapshots","lottery","packs","myArea","backupLastExport","proxyMembers","proxyFlags","proxyStatus"];
+const BACKUP_KEYS = ["assets","snapshots","lottery","packs","opPacks","myArea","backupLastExport","proxyMembers","proxyFlags","proxyStatus"];
 function renderBackupInfo(){
   const el = document.getElementById("backup-last");
   const last = store.get("backupLastExport", "");
@@ -1075,7 +1192,7 @@ function importBackup(file){
       if (!BACKUP_KEYS.includes(k)) return fail("想定外の項目（" + k + "）が含まれています");
       const v = data[k];
       if ((k === "assets" || k === "snapshots") && !Array.isArray(v)) return fail("「" + k + "」の形式が正しくありません");
-      if ((k === "lottery" || k === "packs") && !isObj(v)) return fail("「" + k + "」の形式が正しくありません");
+      if ((k === "lottery" || k === "packs" || k === "opPacks") && !isObj(v)) return fail("「" + k + "」の形式が正しくありません");
       if ((k === "myArea" || k === "backupLastExport") && typeof v !== "string") return fail("「" + k + "」の形式が正しくありません");
       if (k === "proxyMembers" && !Array.isArray(v)) return fail("「" + k + "」の形式が正しくありません");
       if ((k === "proxyFlags" || k === "proxyStatus") && !isObj(v)) return fail("「" + k + "」の形式が正しくありません");
@@ -1172,7 +1289,7 @@ function opPriceLine(m){
   const p = OP_PRICES.items[m.id];
   if (p && p.buyback != null) return "買取 " + yen(p.buyback);
   if (p && p.sale != null) return "販売 " + yen(p.sale);
-  return "価格なし"; // 未照合のカードは価格なしと明示する（他版の価格は流用しない）
+  return "固定¥10"; // 実価格が無いマスター品は一律¥10で評価する（ユーザー決定 2026-12-10。他版の実価格は流用しない）
 }
 /* OP価格の取得日表示：onepiece-prices.json の updated_at（毎朝の自動更新で書かれる）を優先し、
    updated_at が無い場合だけドライラン取得日（2026-12-03）にフォールバックして未組込である旨を添える */
@@ -1198,9 +1315,12 @@ function opSearch(q){
     else if (e.nn.includes(nq)) tier = 1;         // 名前部分一致
     else if (nqn && e.nnum.includes(nqn)) tier = 2; // 型番一致
     if (tier < 0) continue;
-    hits.push({m: e.m, tier, img: e.m.image ? 1 : 0});
+    const p = OP_PRICES.items[e.m.id];
+    const bv = p ? (p.buyback ?? p.sale ?? null) : null;
+    hits.push({m: e.m, tier, img: e.m.image ? 1 : 0, bv});
   }
-  hits.sort((a, b) => a.tier - b.tier || b.img - a.img);
+  // ポケカのピッカーと同じ並び：関連度 → 画像あり → 価格あり（高価格）
+  hits.sort((a, b) => a.tier - b.tier || b.img - a.img || (b.bv ?? -1) - (a.bv ?? -1));
   return hits;
 }
 function renderOp(){
@@ -1228,6 +1348,7 @@ function renderOp(){
           <div class="muted">${esc(m.set || "")}${m.number ? " ／ " + esc(m.number) : ""}${m.rarity ? " ／ " + esc(m.rarity) : ""}${vl ? " ／ " + vl : ""}</div>
           ${pl ? `<div class="muted">${pl}</div>` : ""}
           <div class="pk-actions">
+            <button data-op-pick="${esc(m.id)}">選ぶ</button>
             <button class="pk-add" data-op-add="${esc(m.id)}">台帳に追加</button>
           </div>
         </div>
@@ -1246,12 +1367,26 @@ function renderOp(){
     const id = b.dataset.opDec; opQty[id] = Math.max(1, (opQty[id] || 1) - 1);
     b.closest(".pk-row").querySelector(".pk-qty").textContent = opQty[id];
   }));
+  box.querySelectorAll("[data-op-pick]").forEach(b => b.addEventListener("click", () => opPick(b.dataset.opPick)));
   box.querySelectorAll("[data-op-add]").forEach(b => b.addEventListener("click", () => opAdd(b.dataset.opAdd, b)));
   box.querySelectorAll("img.pk-thumb").forEach(img => img.addEventListener("error", () => {
     const d = document.createElement("div");
     d.className = "pk-thumb pk-thumb-none"; d.innerHTML = "画像<br>なし";
     img.replaceWith(d);
   }));
+}
+/* ポケカの pkPick と同じ「選ぶ」：検索結果から手入力フォームへ反映し、個数・購入価格などを入れて登録する経路 */
+function opPick(id){
+  const m = OP_MASTER.singles.find(x => x.id === id); if (!m) return;
+  opPickedMasterId = id;
+  document.getElementById("op-m-type").value = "single";
+  document.getElementById("op-m-name").value = m.name || "";
+  document.getElementById("op-m-number").value = m.number || "";
+  document.getElementById("op-m-rarity").value = m.rarity || "";
+  document.getElementById("op-m-picked").textContent =
+    `選択中： ${m.name}${m.number ? "（" + m.number + "）" : ""} — 個数・購入価格・現在価格（手入力）を入れて「この内容で台帳に追加」を押してください`;
+  document.getElementById("op-m-details").open = true;
+  document.getElementById("op-m-picked").scrollIntoView({behavior:"smooth", block:"nearest"});
 }
 function opAdd(id, btn){
   const m = OP_MASTER.singles.find(x => x.id === id); if (!m) return;
@@ -1283,22 +1418,25 @@ document.getElementById("op-search").addEventListener("input", () => {
 
 /* ============ マスターに無いカードの手入力登録（他タイトル共通） ============ */
 /* 手入力行は masterId を持たず、title でタイトルを区別する。価格は手入力値があればそれを使い、無ければ価格なしになる */
-function manualAddTitle(titleKey, prefix){
+function manualAddTitle(titleKey, prefix, pickedMasterId){
   const msg = document.getElementById(prefix + "-msg");
   const name = document.getElementById(prefix + "-name").value.trim();
   if (!name){ msg.textContent = "名前を入れてください"; return; }
+  const typeEl = document.getElementById(prefix + "-type");
+  const shrinkEl = document.getElementById(prefix + "-shrink");
+  const condEl = document.getElementById(prefix + "-condition");
   assets.push({
     id: "a" + Date.now() + "_" + (pkSeq++),
-    type: "single",
+    type: typeEl ? typeEl.value : "single",
     title: titleKey,
-    masterId: null,
+    masterId: pickedMasterId || null,
     name,
     number: document.getElementById(prefix + "-number").value.trim(),
     rarity: document.getElementById(prefix + "-rarity").value.trim(),
-    condition: "美品",
+    condition: condEl ? condEl.value : "美品",
     grade: "",
     cert: "",
-    shrink: "",
+    shrink: shrinkEl ? shrinkEl.value : "",
     qty: Math.max(1, Number(document.getElementById(prefix + "-qty").value) || 1),
     buy: Number(document.getElementById(prefix + "-buy").value) || 0,
     date: "",
@@ -1307,7 +1445,74 @@ function manualAddTitle(titleKey, prefix){
   store.set("assets", assets); takeSnapshot(); renderLedger(); renderHome();
   msg.textContent = "台帳に追加しました：" + name;
 }
-document.getElementById("op-m-add").addEventListener("click", ()=> manualAddTitle("onepiece", "op-m"));
+let opPickedMasterId = null;   // 「選ぶ」で選んだカード（名前を変えたら手入力として扱うためクリアする）
+document.getElementById("op-m-name").addEventListener("input", ()=>{ opPickedMasterId = null; });
+document.getElementById("op-m-add").addEventListener("click", ()=>{
+  manualAddTitle("onepiece", "op-m", opPickedMasterId);
+  opPickedMasterId = null;
+  document.getElementById("op-m-picked").textContent = "";
+});
+
+/* ============ ワンピース商品（ボックス・デッキ）とバラパック ============ */
+/* ポケカ側は master の boxes/packs が台帳の種類とバラパック画面を担う。ワンピは master に
+   boxes/packs 配列が無く sets（64商品）だけのため、商品一覧を sets から組み立て、
+   バラパックのストックは専用キー opPacks に記録する（ポケカの packs とは混ぜない） */
+let opPackCnt = store.get("opPacks", {});
+function opSetType(s){
+  return /^st/i.test(s.id || "") ? "set" : "box";
+}
+function renderOpSets(){
+  const box = document.getElementById("op-sets");
+  if (!box) return;
+  if (!OP_MASTER.sets || !OP_MASTER.sets.length){
+    box.innerHTML = "<div class='muted'>マスターを読み込むと商品一覧が出ます</div>";
+    return;
+  }
+  const countBySet = {};
+  for (const s of OP_MASTER.singles) countBySet[s.set] = (countBySet[s.set] || 0) + 1;
+  box.innerHTML = OP_MASTER.sets.map(s => {
+    const c = Number(opPackCnt[s.id]) || 0;
+    const n = countBySet[s.name] || 0;
+    return `<div class="item row">
+      <span class="grow"><span style="font-weight:700">${esc(s.name)}</span>
+      <span class="muted">収録 ${n}件／バラパック ${c}個</span></span>
+      <button class="count-btn" data-opset-dec="${esc(s.id)}" aria-label="減らす">−</button>
+      <button class="count-btn" data-opset-inc="${esc(s.id)}" aria-label="増やす">＋</button>
+      <button class="btn small" data-opset-add="${esc(s.id)}" style="flex:none">台帳に追加</button>
+    </div>`;
+  }).join("");
+  box.querySelectorAll("[data-opset-inc]").forEach(b => b.addEventListener("click", () => {
+    const id = b.dataset.opsetInc; opPackCnt[id] = Math.max(0, (opPackCnt[id] || 0) + 1);
+    store.set("opPacks", opPackCnt); renderOpSets();
+  }));
+  box.querySelectorAll("[data-opset-dec]").forEach(b => b.addEventListener("click", () => {
+    const id = b.dataset.opsetDec; opPackCnt[id] = Math.max(0, (opPackCnt[id] || 0) - 1);
+    store.set("opPacks", opPackCnt); renderOpSets();
+  }));
+  box.querySelectorAll("[data-opset-add]").forEach(b => b.addEventListener("click", () => opSetAdd(b.dataset.opsetAdd, b)));
+}
+function opSetAdd(setId, btn){
+  const s = (OP_MASTER.sets || []).find(x => x.id === setId); if (!s) return;
+  assets.push({
+    id: "a" + Date.now() + "_" + (pkSeq++),
+    type: opSetType(s),
+    title: "onepiece",
+    masterId: null,
+    name: s.name || "",
+    number: (s.id || "").toUpperCase(),
+    rarity: "",
+    condition: "未開封",
+    grade: "",
+    cert: "",
+    shrink: "",
+    qty: 1,
+    buy: 0,
+    date: "",
+    manual: ""
+  });
+  store.set("assets", assets); takeSnapshot(); renderLedger(); renderHome();
+  if (btn){ const t = btn.textContent; btn.textContent = "追加しました ✓"; setTimeout(() => { btn.textContent = t; }, 1500); }
+}
 
 /* ============ 他タイトル共通の初期表示 ============ */
 function initTitles(){
@@ -1317,12 +1522,13 @@ function initTitles(){
   if (op){
     if (OP_MASTER.singles.length){
       const priced = OP_MASTER.singles.filter(s => { const p = OP_PRICES.items[s.id]; return p && (p.buyback != null || p.sale != null); }).length;
-      op.textContent = OP_MASTER.singles.length.toLocaleString("ja-JP") + "件のカード（価格つき " + priced.toLocaleString("ja-JP") + "件・価格なし " + (OP_MASTER.singles.length - priced).toLocaleString("ja-JP") + "件）";
+      op.textContent = OP_MASTER.singles.length.toLocaleString("ja-JP") + "件のカード（価格つき " + priced.toLocaleString("ja-JP") + "件・固定¥10 " + (OP_MASTER.singles.length - priced).toLocaleString("ja-JP") + "件）";
     }
     else if (opMasterPromise) op.textContent = "マスターを読み込み中…";
     else if (opMasterFailed) op.textContent = "マスターを読み込めませんでした";
     else op.textContent = "マスターはタブを開いたときに読み込みます";
   }
+  renderOpSets();
 }
 </script>
 </body>

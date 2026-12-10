@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-08",
+ "updated_at": "2026-12-10",
  "items": {
   "op01-094": {
    "buyback": 105000,
@@ -14,7 +14,7 @@
    "sale": null
   },
   "op01-060~op01~parallel~art-a": {
-   "buyback": 4000,
+   "buyback": 3500,
    "flea": null,
    "psa": null,
    "sale": null
@@ -50,7 +50,7 @@
    "sale": null
   },
   "op01-102~op01~parallel~art-a": {
-   "buyback": 250,
+   "buyback": 200,
    "flea": null,
    "psa": null,
    "sale": null
@@ -158,7 +158,7 @@
    "sale": null
   },
   "op02-120": {
-   "buyback": 200,
+   "buyback": 150,
    "flea": null,
    "psa": null,
    "sale": null
@@ -206,7 +206,7 @@
    "sale": null
   },
   "op03-001~op03~parallel~art-a": {
-   "buyback": 4000,
+   "buyback": 3000,
    "flea": null,
    "psa": null,
    "sale": null
@@ -482,7 +482,7 @@
    "sale": null
   },
   "op10-119": {
-   "buyback": 100,
+   "buyback": 70,
    "flea": null,
    "psa": null,
    "sale": null
@@ -656,7 +656,7 @@
    "sale": null
   },
   "op13-096": {
-   "buyback": 10,
+   "buyback": 50,
    "flea": null,
    "psa": null,
    "sale": null
@@ -686,7 +686,7 @@
    "sale": null
   },
   "op14-013~op14~parallel~art-a": {
-   "buyback": 700,
+   "buyback": 900,
    "flea": null,
    "psa": null,
    "sale": null
@@ -698,13 +698,13 @@
    "sale": null
   },
   "op14-108": {
-   "buyback": 20,
+   "buyback": 30,
    "flea": null,
    "psa": null,
    "sale": null
   },
   "op14-013": {
-   "buyback": 20,
+   "buyback": 200,
    "flea": null,
    "psa": null,
    "sale": null
@@ -992,7 +992,7 @@
    "sale": null
   },
   "eb05-016~eb05~parallel~art-a": {
-   "buyback": 12000,
+   "buyback": 15000,
    "flea": null,
    "psa": null,
    "sale": null
@@ -1004,7 +1004,7 @@
    "sale": null
   },
   "eb05-046": {
-   "buyback": 100,
+   "buyback": 20,
    "flea": null,
    "psa": null,
    "sale": null
@@ -1034,7 +1034,7 @@
    "sale": null
   },
   "st08-001": {
-   "buyback": 30,
+   "buyback": 20,
    "flea": null,
    "psa": null,
    "sale": null
@@ -1304,7 +1304,7 @@
    "sale": null
   },
   "st30-012": {
-   "buyback": 100,
+   "buyback": 70,
    "flea": null,
    "psa": null,
    "sale": null
@@ -1532,7 +1532,7 @@
    "sale": null
   },
   "eb05-028": {
-   "buyback": 10,
+   "buyback": 5,
    "flea": null,
    "psa": null,
    "sale": null
@@ -1543,32 +1543,14 @@
    "psa": null,
    "sale": null
   },
-  "op06-043": {
-   "buyback": 50,
+  "op01-003~op01~parallel~art-a": {
+   "buyback": 20000,
    "flea": null,
    "psa": null,
    "sale": null
   },
-  "op06-059": {
-   "buyback": 2,
-   "flea": null,
-   "psa": null,
-   "sale": null
-  },
-  "op13-016": {
-   "buyback": 5,
-   "flea": null,
-   "psa": null,
-   "sale": null
-  },
-  "op18-065": {
-   "buyback": 30,
-   "flea": null,
-   "psa": null,
-   "sale": null
-  },
-  "st18-003": {
-   "buyback": 3,
+  "op01-016~op05~sp~art-a": {
+   "buyback": 18000,
    "flea": null,
    "psa": null,
    "sale": null
@@ -1579,8 +1561,44 @@
    "psa": null,
    "sale": null
   },
+  "op01-002~op01~parallel~art-a": {
+   "buyback": 6500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op01-078~op01~parallel~art-a": {
+   "buyback": 3000,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op01-121~op01~parallel~art-a": {
+   "buyback": 2200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
   "op01-061~op01~parallel~art-a": {
    "buyback": 2000,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op01-031~op01~parallel~art-a": {
+   "buyback": 1200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op01-013~op01~parallel~art-a": {
+   "buyback": 1100,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op01-094~op01~parallel~art-a": {
+   "buyback": 600,
    "flea": null,
    "psa": null,
    "sale": null
@@ -1597,8 +1615,98 @@
    "psa": null,
    "sale": null
   },
+  "op01-093~op01~parallel~art-a": {
+   "buyback": 400,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op01-096~op01~parallel~art-a": {
+   "buyback": 350,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op01-040~op01~parallel~art-a": {
+   "buyback": 350,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op01-097~op01~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op01-067~op01~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op01-077~op01~parallel~art-a": {
+   "buyback": 250,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op01-064~op01~parallel~art-a": {
+   "buyback": 70,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op01-109~op01~parallel~art-a": {
+   "buyback": 70,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op01-034~op01~parallel~art-a": {
+   "buyback": 50,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
   "op01-003": {
    "buyback": 10,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op01-008~op01~parallel~art-a": {
+   "buyback": 10,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op01-024": {
+   "buyback": 10,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op01-048~op01~parallel~art-a": {
+   "buyback": 10,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op01-017": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op01-091": {
+   "buyback": 2,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op01-062": {
+   "buyback": 2,
    "flea": null,
    "psa": null,
    "sale": null
@@ -1633,8 +1741,116 @@
    "psa": null,
    "sale": null
   },
+  "op02-073~op02~parallel~art-a": {
+   "buyback": 400,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op02-051~op02~parallel~art-a": {
+   "buyback": 350,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op02-058~op02~parallel~art-a": {
+   "buyback": 350,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op02-114~op02~parallel~art-a": {
+   "buyback": 350,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op02-115~op02~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op02-017~op02~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op02-030~op02~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op02-099~op02~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op02-018~op02~parallel~art-a": {
+   "buyback": 250,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op02-105~op02~parallel~art-a": {
+   "buyback": 100,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op02-108~op02~parallel~art-a": {
+   "buyback": 100,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op02-031~op02~parallel~art-a": {
+   "buyback": 70,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op02-036": {
+   "buyback": 70,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op02-121": {
+   "buyback": 70,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op02-085": {
+   "buyback": 10,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op02-086~op02~parallel~art-a": {
+   "buyback": 10,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
   "op02-009~op02~parallel~art-a": {
    "buyback": 10,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op02-007": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op02-104": {
+   "buyback": 1,
    "flea": null,
    "psa": null,
    "sale": null
@@ -1645,14 +1861,98 @@
    "psa": null,
    "sale": null
   },
+  "op03-078~op07~sp~art-a": {
+   "buyback": 2000,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op03-022~op03~parallel~art-a": {
+   "buyback": 1200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op03-077~op03~parallel~art-a": {
+   "buyback": 1200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op03-112~op03~parallel~art-a": {
+   "buyback": 600,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
   "op03-058~op03~parallel~art-a": {
    "buyback": 600,
    "flea": null,
    "psa": null,
    "sale": null
   },
+  "op03-081~op03~parallel~art-a": {
+   "buyback": 600,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op03-018~op03~parallel~art-a": {
+   "buyback": 450,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op03-092~op03~parallel~art-a": {
+   "buyback": 400,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op03-041~op03~parallel~art-a": {
+   "buyback": 400,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op03-013~op03~parallel~art-a": {
+   "buyback": 350,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
   "op03-114~op03~parallel~art-a": {
    "buyback": 350,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op03-078~op03~parallel~art-a": {
+   "buyback": 350,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op03-047~op03~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op03-122": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op03-086~op03~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op03-080~op03~parallel~art-a": {
+   "buyback": 250,
    "flea": null,
    "psa": null,
    "sale": null
@@ -1669,8 +1969,80 @@
    "psa": null,
    "sale": null
   },
+  "op03-024~op03~parallel~art-a": {
+   "buyback": 250,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
   "op03-108~op03~parallel~art-a": {
    "buyback": 200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op03-123": {
+   "buyback": 100,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op03-013": {
+   "buyback": 10,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op03-026": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op03-080": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op03-078": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op04-001~op04~parallel~art-a": {
+   "buyback": 4800,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op04-019~op04~parallel~art-a": {
+   "buyback": 2000,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op04-058~op04~parallel~art-a": {
+   "buyback": 2000,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op04-118~op04~parallel~art-a": {
+   "buyback": 1100,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op04-064~op04~parallel~art-a": {
+   "buyback": 900,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op04-112~op04~parallel~art-a": {
+   "buyback": 700,
    "flea": null,
    "psa": null,
    "sale": null
@@ -1687,8 +2059,80 @@
    "psa": null,
    "sale": null
   },
+  "op04-072~op04~parallel~art-a": {
+   "buyback": 350,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op04-082~op04~parallel~art-a": {
+   "buyback": 350,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op04-100~op04~parallel~art-a": {
+   "buyback": 350,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op04-119~op04~parallel~art-a": {
+   "buyback": 350,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op04-013~op04~parallel~art-a": {
+   "buyback": 350,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op04-024~op04~parallel~art-a": {
+   "buyback": 350,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op04-044~op04~parallel~art-a": {
+   "buyback": 350,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op04-028~op04~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op04-060~op04~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
   "op04-031~op04~parallel~art-a": {
    "buyback": 250,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op04-030~op04~parallel~art-a": {
+   "buyback": 250,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op04-118": {
+   "buyback": 250,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op04-119": {
+   "buyback": 150,
    "flea": null,
    "psa": null,
    "sale": null
@@ -1699,14 +2143,320 @@
    "psa": null,
    "sale": null
   },
+  "op04-002": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op05-074~op07~sp~art-a": {
+   "buyback": 3500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op05-098~op05~parallel~art-a": {
+   "buyback": 900,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op05-001~op05~parallel~art-a": {
+   "buyback": 800,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op05-002~op05~parallel~art-a": {
+   "buyback": 700,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op05-041~op05~parallel~art-a": {
+   "buyback": 600,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op05-067~op05~parallel~art-a": {
+   "buyback": 500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op05-022~op05~parallel~art-a": {
+   "buyback": 500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op05-118~op05~parallel~art-a": {
+   "buyback": 450,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op05-051~op05~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op05-091~op05~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op05-007~op05~parallel~art-a": {
+   "buyback": 250,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op05-093~op05~parallel~art-a": {
+   "buyback": 250,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op05-032~op05~parallel~art-a": {
+   "buyback": 250,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op05-055~op05~parallel~art-a": {
+   "buyback": 250,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op05-015~op05~parallel~art-a": {
+   "buyback": 250,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op05-034~op05~parallel~art-a": {
+   "buyback": 250,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op05-006~op05~parallel~art-a": {
+   "buyback": 250,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op05-102~op05~parallel~art-a": {
+   "buyback": 250,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op05-043~op05~parallel~art-a": {
+   "buyback": 200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op05-088~op05~parallel~art-a": {
+   "buyback": 150,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
   "op05-094": {
    "buyback": 5,
    "flea": null,
    "psa": null,
    "sale": null
   },
+  "op05-118": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op05-099": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op06-101~op07~sp~art-a": {
+   "buyback": 25000,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op06-001~op06~parallel~art-a": {
+   "buyback": 2400,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op06-022~op06~parallel~art-a": {
+   "buyback": 2400,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op06-042~op06~parallel~art-a": {
+   "buyback": 2200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op06-021~op06~parallel~art-a": {
+   "buyback": 2000,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op06-093~op06~parallel~art-a": {
+   "buyback": 1200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op06-007~op06~parallel~art-a": {
+   "buyback": 1200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op06-119~op06~parallel~art-a": {
+   "buyback": 1000,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op06-069~op06~parallel~art-a": {
+   "buyback": 900,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op06-086~op06~parallel~art-a": {
+   "buyback": 700,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
   "op06-013~op06~parallel~art-a": {
    "buyback": 500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op06-106~op06~parallel~art-a": {
+   "buyback": 400,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op06-081~op06~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op06-061~op06~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op06-043~op06~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op06-107~op06~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op06-020~op06~parallel~art-a": {
+   "buyback": 250,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op06-009~op06~parallel~art-a": {
+   "buyback": 250,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op06-035~op06~parallel~art-a": {
+   "buyback": 250,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op06-025~op06~parallel~art-a": {
+   "buyback": 250,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op06-062~op06~parallel~art-a": {
+   "buyback": 250,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op06-050~op06~parallel~art-a": {
+   "buyback": 250,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op06-119": {
+   "buyback": 150,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op06-058": {
+   "buyback": 100,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op06-043": {
+   "buyback": 50,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op06-093": {
+   "buyback": 20,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op06-115": {
+   "buyback": 10,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op06-050": {
+   "buyback": 10,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op06-033": {
+   "buyback": 10,
    "flea": null,
    "psa": null,
    "sale": null
@@ -1723,7 +2473,127 @@
    "psa": null,
    "sale": null
   },
+  "op06-059": {
+   "buyback": 2,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op07-038~op07~parallel~art-a": {
+   "buyback": 5800,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op07-019~op07~parallel~art-a": {
+   "buyback": 1500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op07-097~op07~parallel~art-a": {
+   "buyback": 1200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op07-001~op07~parallel~art-a": {
+   "buyback": 900,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op07-085~op07~parallel~art-a": {
+   "buyback": 800,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op07-119~op07~parallel~art-a": {
+   "buyback": 800,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op07-059~op07~parallel~art-a": {
+   "buyback": 600,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op07-005~op07~parallel~art-a": {
+   "buyback": 500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op07-079~op07~parallel~art-a": {
+   "buyback": 500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op07-064~op07~parallel~art-a": {
+   "buyback": 400,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op07-026~op07~parallel~art-a": {
+   "buyback": 400,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op07-045~op07~parallel~art-a": {
+   "buyback": 350,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op07-072~op07~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op07-015~op07~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op07-111~op07~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op07-118~op07~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op07-046~op07~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op07-029~op07~parallel~art-a": {
+   "buyback": 250,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
   "op07-107~op07~parallel~art-a": {
+   "buyback": 100,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op07-085": {
    "buyback": 100,
    "flea": null,
    "psa": null,
@@ -1735,8 +2605,38 @@
    "psa": null,
    "sale": null
   },
+  "op07-119": {
+   "buyback": 70,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op07-022": {
+   "buyback": 30,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
   "op07-077": {
    "buyback": 10,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op07-072": {
+   "buyback": 10,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op07-045": {
+   "buyback": 10,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op07-111": {
+   "buyback": 5,
    "flea": null,
    "psa": null,
    "sale": null
@@ -1747,8 +2647,326 @@
    "psa": null,
    "sale": null
   },
+  "op07-109": {
+   "buyback": 1,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
   "op08-058~op08~parallel~art-a": {
    "buyback": 2200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op08-001~op08~parallel~art-a": {
+   "buyback": 2000,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op08-106~op08~parallel~art-a": {
+   "buyback": 900,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op08-007~op08~parallel~art-a": {
+   "buyback": 800,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op08-021~op08~parallel~art-a": {
+   "buyback": 700,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op08-098~op08~parallel~art-a": {
+   "buyback": 500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op08-052~op08~parallel~art-a": {
+   "buyback": 500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op08-057~op08~parallel~art-a": {
+   "buyback": 500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op08-119~op08~parallel~art-a": {
+   "buyback": 500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op08-067~op08~parallel~art-a": {
+   "buyback": 500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op08-002~op08~parallel~art-a": {
+   "buyback": 500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op08-023~op08~parallel~art-a": {
+   "buyback": 400,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op08-074~op08~parallel~art-a": {
+   "buyback": 400,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op08-079~op08~parallel~art-a": {
+   "buyback": 350,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op08-030~op08~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op08-043~op08~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op08-105~op08~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op08-080~op08~parallel~art-a": {
+   "buyback": 250,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op08-084~op08~parallel~art-a": {
+   "buyback": 250,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op08-069~op08~parallel~art-a": {
+   "buyback": 250,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op08-110~op08~parallel~art-a": {
+   "buyback": 150,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op08-119": {
+   "buyback": 150,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op08-118": {
+   "buyback": 150,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op08-015~op08~parallel~art-a": {
+   "buyback": 100,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op08-051": {
+   "buyback": 30,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op08-007": {
+   "buyback": 30,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op08-069": {
+   "buyback": 10,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op08-043": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op08-112": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op08-057": {
+   "buyback": 2,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op09-061~op09~parallel~art-a": {
+   "buyback": 3000,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op09-001~op09~parallel~art-a": {
+   "buyback": 1800,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op09-042~op09~parallel~art-a": {
+   "buyback": 1800,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op09-062~op09~parallel~art-a": {
+   "buyback": 1200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op09-081~op09~parallel~art-a": {
+   "buyback": 1200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op09-048~op09~parallel~art-a": {
+   "buyback": 600,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op09-107~op09~parallel~art-a": {
+   "buyback": 500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op09-022~op09~parallel~art-a": {
+   "buyback": 500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op09-050~op09~parallel~art-a": {
+   "buyback": 350,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op09-046~op09~parallel~art-a": {
+   "buyback": 350,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op09-037~op09~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op09-034~op09~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op09-065~op09~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op09-069~op09~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op09-103~op09~parallel~art-a": {
+   "buyback": 250,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op09-118": {
+   "buyback": 250,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op09-072~op09~parallel~art-a": {
+   "buyback": 250,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op09-023~op09~parallel~art-a": {
+   "buyback": 200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op09-119": {
+   "buyback": 200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op09-009~op09~parallel~art-a": {
+   "buyback": 150,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op09-048": {
+   "buyback": 100,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op09-078": {
+   "buyback": 10,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op09-004": {
+   "buyback": 5,
    "flea": null,
    "psa": null,
    "sale": null
@@ -1759,13 +2977,199 @@
    "psa": null,
    "sale": null
   },
+  "op10-118~op10~parallel~art-a": {
+   "buyback": 1800,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op10-003~op10~parallel~art-a": {
+   "buyback": 1100,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op10-022~op10~parallel~art-a": {
+   "buyback": 1000,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op10-042~op10~parallel~art-a": {
+   "buyback": 800,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op10-002~op10~parallel~art-a": {
+   "buyback": 700,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op10-099~op10~parallel~art-a": {
+   "buyback": 700,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op10-001~op10~parallel~art-a": {
+   "buyback": 700,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op10-071~op10~parallel~art-a": {
+   "buyback": 600,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op10-072~op10~parallel~art-a": {
+   "buyback": 600,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op10-067~op10~parallel~art-a": {
+   "buyback": 600,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op10-082~op10~parallel~art-a": {
+   "buyback": 500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op10-005~op10~parallel~art-a": {
+   "buyback": 450,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op10-030~op10~parallel~art-a": {
+   "buyback": 450,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op10-058~op10~parallel~art-a": {
+   "buyback": 450,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
   "op10-111~op10~parallel~art-a": {
    "buyback": 400,
    "flea": null,
    "psa": null,
    "sale": null
   },
+  "op10-016~op10~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op10-112~op10~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op10-090~op10~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op10-045~op10~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op10-037~op10~parallel~art-a": {
+   "buyback": 250,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op10-032~op10~parallel~art-a": {
+   "buyback": 250,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op10-005": {
+   "buyback": 100,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op10-082": {
+   "buyback": 30,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op10-030": {
+   "buyback": 20,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op10-111": {
+   "buyback": 10,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op10-016": {
+   "buyback": 10,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op10-019": {
+   "buyback": 10,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op10-049": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op10-060": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op10-072": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op10-071": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
   "op10-065": {
+   "buyback": 2,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op10-092": {
    "buyback": 2,
    "flea": null,
    "psa": null,
@@ -1783,8 +3187,146 @@
    "psa": null,
    "sale": null
   },
+  "op10-112": {
+   "buyback": 1,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op11-080~op11~parallel~art-a": {
+   "buyback": 25000,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op11-114~op11~parallel~art-a": {
+   "buyback": 5000,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op11-018~op11~parallel~art-a": {
+   "buyback": 3500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op11-041~op11~parallel~art-a": {
+   "buyback": 3200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op11-040~op11~parallel~art-a": {
+   "buyback": 2800,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op11-106~op11~parallel~art-a": {
+   "buyback": 1800,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op11-054~op11~parallel~art-a": {
+   "buyback": 1800,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op11-001~op11~parallel~art-a": {
+   "buyback": 1100,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op11-062~op11~parallel~art-a": {
+   "buyback": 1000,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op11-021~op11~parallel~art-a": {
+   "buyback": 500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
   "op11-119~op11~parallel~art-a": {
    "buyback": 500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op11-067~op11~parallel~art-a": {
+   "buyback": 500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op11-070~op11~parallel~art-a": {
+   "buyback": 400,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op11-051~op11~parallel~art-a": {
+   "buyback": 350,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op11-031~op11~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op11-092~op11~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op11-118": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op11-004~op11~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op11-047~op11~parallel~art-a": {
+   "buyback": 250,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op11-101~op11~parallel~art-a": {
+   "buyback": 200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op11-095~op11~parallel~art-a": {
+   "buyback": 200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op11-010~op11~parallel~art-a": {
+   "buyback": 200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op11-054": {
+   "buyback": 150,
    "flea": null,
    "psa": null,
    "sale": null
@@ -1795,8 +3337,44 @@
    "psa": null,
    "sale": null
   },
+  "op11-023~op11~parallel~art-a": {
+   "buyback": 100,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op11-067": {
+   "buyback": 100,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op11-106": {
+   "buyback": 70,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op11-119": {
+   "buyback": 70,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
   "op11-008~op11~parallel~art-a": {
    "buyback": 50,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op11-070": {
+   "buyback": 10,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op12-037~op12~parallel~art-a": {
+   "buyback": 18000,
    "flea": null,
    "psa": null,
    "sale": null
@@ -1807,14 +3385,506 @@
    "psa": null,
    "sale": null
   },
+  "op12-020~op12~parallel~art-a": {
+   "buyback": 3500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op12-001~op12~parallel~art-a": {
+   "buyback": 1500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op12-081~op12~parallel~art-a": {
+   "buyback": 1500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op12-041~op12~parallel~art-a": {
+   "buyback": 1500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op12-063~op12~parallel~art-a": {
+   "buyback": 1300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op12-061~op12~parallel~art-a": {
+   "buyback": 1300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op12-040~op12~parallel~art-a": {
+   "buyback": 1100,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op12-087~op12~parallel~art-a": {
+   "buyback": 1000,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op12-014~op12~parallel~art-a": {
+   "buyback": 1000,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
   "op12-015~op12~parallel~art-a": {
    "buyback": 900,
    "flea": null,
    "psa": null,
    "sale": null
   },
+  "op12-119~op12~parallel~art-a": {
+   "buyback": 900,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op12-102~op12~parallel~art-a": {
+   "buyback": 800,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op12-043~op12~parallel~art-a": {
+   "buyback": 700,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op12-108~op12~parallel~art-a": {
+   "buyback": 500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
   "op12-030~op12~parallel~art-a": {
    "buyback": 500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op12-070~op12~parallel~art-a": {
+   "buyback": 450,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op12-119": {
+   "buyback": 400,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op12-056~op12~parallel~art-a": {
+   "buyback": 350,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op12-118": {
+   "buyback": 350,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op12-086~op12~parallel~art-a": {
+   "buyback": 350,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op12-008~op12~parallel~art-a": {
+   "buyback": 350,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op12-094~op12~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op12-073~op12~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op12-031~op12~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op12-112": {
+   "buyback": 200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op12-063": {
+   "buyback": 150,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op12-015": {
+   "buyback": 100,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op12-102": {
+   "buyback": 100,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op12-014": {
+   "buyback": 70,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op12-018": {
+   "buyback": 50,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op12-071": {
+   "buyback": 30,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op12-030": {
+   "buyback": 20,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op12-094": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op12-056": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op13-076~op13~parallel~art-a": {
+   "buyback": 2000,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op13-001~op13~parallel~art-a": {
+   "buyback": 1300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op13-079~op13~parallel~art-a": {
+   "buyback": 1100,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op13-002~op13~parallel~art-a": {
+   "buyback": 1000,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op13-007~op13~parallel~art-a": {
+   "buyback": 900,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op13-113~op13~parallel~art-a": {
+   "buyback": 800,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op13-100~op13~parallel~art-a": {
+   "buyback": 700,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op13-003~op13~parallel~art-a": {
+   "buyback": 700,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op13-004~op13~parallel~art-a": {
+   "buyback": 700,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op13-051~op13~parallel~art-a": {
+   "buyback": 500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op13-082~op13~parallel~art-a": {
+   "buyback": 450,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op13-027~op13~parallel~art-a": {
+   "buyback": 400,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op13-110~op13~parallel~art-a": {
+   "buyback": 400,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op13-054~op13~parallel~art-a": {
+   "buyback": 400,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op13-114~op13~parallel~art-a": {
+   "buyback": 350,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op13-064~op13~parallel~art-a": {
+   "buyback": 350,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op13-108~op13~parallel~art-a": {
+   "buyback": 350,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op13-028~op13~parallel~art-a": {
+   "buyback": 350,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op13-042~op13~parallel~art-a": {
+   "buyback": 350,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op13-065~op13~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op13-023~op13~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op13-066~op13~parallel~art-a": {
+   "buyback": 250,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op13-120": {
+   "buyback": 150,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op13-089": {
+   "buyback": 50,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op13-091": {
+   "buyback": 30,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op13-031": {
+   "buyback": 10,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op13-016": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op13-007": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op14-031~op14~parallel~art-a": {
+   "buyback": 3200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op14-001~op14~parallel~art-a": {
+   "buyback": 3000,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op14-120~op14~parallel~art-a": {
+   "buyback": 2200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op14-104~op14~parallel~art-a": {
+   "buyback": 2000,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op14-084~op14~parallel~art-a": {
+   "buyback": 1800,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op14-079~op14~parallel~art-a": {
+   "buyback": 1600,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op14-060~op14~parallel~art-a": {
+   "buyback": 1500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op14-020~op14~parallel~art-a": {
+   "buyback": 1500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op14-111~op14~parallel~art-a": {
+   "buyback": 1300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op14-009~op14~parallel~art-a": {
+   "buyback": 1100,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op14-080~op14~parallel~art-a": {
+   "buyback": 1000,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op14-091~op14~parallel~art-a": {
+   "buyback": 900,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op14-069~op14~parallel~art-a": {
+   "buyback": 800,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op14-120": {
+   "buyback": 800,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op14-015~op14~parallel~art-a": {
+   "buyback": 700,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op14-040~op14~parallel~art-a": {
+   "buyback": 700,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op14-027~op14~parallel~art-a": {
+   "buyback": 500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op14-033~op14~parallel~art-a": {
+   "buyback": 500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op14-061~op14~parallel~art-a": {
+   "buyback": 450,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op14-042~op14~parallel~art-a": {
+   "buyback": 400,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op14-090~op14~parallel~art-a": {
+   "buyback": 400,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op14-049~op14~parallel~art-a": {
+   "buyback": 350,
    "flea": null,
    "psa": null,
    "sale": null
@@ -1831,7 +3901,31 @@
    "psa": null,
    "sale": null
   },
+  "op14-119": {
+   "buyback": 150,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op14-033": {
+   "buyback": 70,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
   "op14-112": {
+   "buyback": 30,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op14-009": {
+   "buyback": 30,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op14-049": {
    "buyback": 30,
    "flea": null,
    "psa": null,
@@ -1843,8 +3937,158 @@
    "psa": null,
    "sale": null
   },
+  "op14-091": {
+   "buyback": 10,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op14-069": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op15-086~op15~parallel~art-a": {
+   "buyback": 9000,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op15-077~op15~parallel~art-a": {
+   "buyback": 9000,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op15-116~op15~parallel~art-a": {
+   "buyback": 4600,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op15-078~op15~parallel~art-a": {
+   "buyback": 4000,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op15-098~op15~parallel~art-a": {
+   "buyback": 2500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op15-058~op15~parallel~art-a": {
+   "buyback": 2300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op15-022~op15~parallel~art-a": {
+   "buyback": 1800,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op15-119~op15~parallel~art-a": {
+   "buyback": 1500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op15-002~op15~parallel~art-a": {
+   "buyback": 1400,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op15-092~op15~parallel~art-a": {
+   "buyback": 1200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op15-113~op15~parallel~art-a": {
+   "buyback": 1000,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op15-053~op15~parallel~art-a": {
+   "buyback": 800,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op15-032~op15~parallel~art-a": {
+   "buyback": 800,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op15-001~op15~parallel~art-a": {
+   "buyback": 500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op15-109~op15~parallel~art-a": {
+   "buyback": 450,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op15-046~op15~parallel~art-a": {
+   "buyback": 450,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
   "op15-061~op15~parallel~art-a": {
    "buyback": 400,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op15-118": {
+   "buyback": 400,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op15-114~op15~parallel~art-a": {
+   "buyback": 350,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op15-003~op15~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op15-119": {
+   "buyback": 250,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op15-025~op15~parallel~art-a": {
+   "buyback": 200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op15-060~op15~parallel~art-a": {
+   "buyback": 200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op15-113": {
+   "buyback": 150,
    "flea": null,
    "psa": null,
    "sale": null
@@ -1855,8 +4099,314 @@
    "psa": null,
    "sale": null
   },
+  "op15-047~op15~parallel~art-a": {
+   "buyback": 100,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op15-092": {
+   "buyback": 50,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op15-032": {
+   "buyback": 20,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op15-088": {
+   "buyback": 20,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
   "op15-023": {
    "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op15-086": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op15-046": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op15-053": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op16-116~op16~parallel~art-a": {
+   "buyback": 9000,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op16-119~op16~parallel~art-a": {
+   "buyback": 3600,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op16-022~op16~parallel~art-a": {
+   "buyback": 3200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op16-056~op16~parallel~art-a": {
+   "buyback": 3000,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op16-015~op16~parallel~art-a": {
+   "buyback": 2600,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op16-079~op16~parallel~art-a": {
+   "buyback": 2600,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op16-119": {
+   "buyback": 2200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op16-032~op16~parallel~art-a": {
+   "buyback": 2000,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op16-118~op16~parallel~art-a": {
+   "buyback": 1300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op16-098~op16~parallel~art-a": {
+   "buyback": 1300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op16-080~op16~parallel~art-a": {
+   "buyback": 800,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op16-085~op16~parallel~art-a": {
+   "buyback": 800,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op16-003~op16~parallel~art-a": {
+   "buyback": 700,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op16-041~op16~parallel~art-a": {
+   "buyback": 600,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op16-055~op16~parallel~art-a": {
+   "buyback": 500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op16-021~op16~parallel~art-a": {
+   "buyback": 500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op16-034~op16~parallel~art-a": {
+   "buyback": 500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op16-060~op16~parallel~art-a": {
+   "buyback": 500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op16-014~op16~parallel~art-a": {
+   "buyback": 450,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op16-082~op16~parallel~art-a": {
+   "buyback": 400,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op16-118": {
+   "buyback": 350,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op16-108~op16~parallel~art-a": {
+   "buyback": 350,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op16-048~op16~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op16-026~op16~parallel~art-a": {
+   "buyback": 200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op16-003": {
+   "buyback": 70,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op16-015": {
+   "buyback": 30,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op16-042": {
+   "buyback": 20,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op16-098": {
+   "buyback": 20,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op16-108": {
+   "buyback": 20,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op16-048": {
+   "buyback": 10,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op16-021": {
+   "buyback": 10,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op16-097": {
+   "buyback": 10,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op16-096": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op16-065": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op16-082": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op16-026": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op16-095": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op16-085": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op16-084": {
+   "buyback": 2,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op17-037~op17~parallel~art-a": {
+   "buyback": 2800,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op17-039~op17~parallel~art-a": {
+   "buyback": 1200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op17-046~op17~parallel~art-a": {
+   "buyback": 1100,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op17-114~op17~parallel~art-a": {
+   "buyback": 1000,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op17-093~op17~parallel~art-a": {
+   "buyback": 900,
    "flea": null,
    "psa": null,
    "sale": null
@@ -1867,8 +4417,272 @@
    "psa": null,
    "sale": null
   },
+  "op17-048~op17~parallel~art-a": {
+   "buyback": 600,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op17-049~op17~parallel~art-a": {
+   "buyback": 600,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op17-020~op17~parallel~art-a": {
+   "buyback": 500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op17-054~op17~parallel~art-a": {
+   "buyback": 450,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op17-087~op17~parallel~art-a": {
+   "buyback": 450,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op17-058~op17~parallel~art-a": {
+   "buyback": 400,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op17-001~op17~parallel~art-a": {
+   "buyback": 400,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op17-058": {
+   "buyback": 400,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op17-119": {
+   "buyback": 350,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op17-061~op17~parallel~art-a": {
+   "buyback": 350,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op17-063~op17~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op17-099~op17~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op17-031~op17~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op17-080~op17~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op17-118": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op17-027~op17~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op17-022": {
+   "buyback": 150,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op17-109": {
+   "buyback": 70,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op17-046": {
+   "buyback": 30,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op17-112": {
+   "buyback": 10,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
   "op17-080": {
    "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op17-114": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op17-062": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op17-048": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op17-005": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op17-063": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op17-093": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op18-096~op18~parallel~art-a": {
+   "buyback": 11000,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op18-084~op18~sp~art-a": {
+   "buyback": 8000,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op18-022~op18~parallel~art-a": {
+   "buyback": 3300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op18-021~op18~parallel~art-a": {
+   "buyback": 2500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op18-118~op18~parallel~art-a": {
+   "buyback": 2000,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op18-041~op18~parallel~art-a": {
+   "buyback": 1500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op18-083~op18~parallel~art-a": {
+   "buyback": 1500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op18-034~op18~parallel~art-a": {
+   "buyback": 1500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op18-088~op18~parallel~art-a": {
+   "buyback": 1400,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op18-119": {
+   "buyback": 1300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op18-100~op18~parallel~art-a": {
+   "buyback": 1000,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op18-113~op18~parallel~art-a": {
+   "buyback": 1000,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op18-061~op18~parallel~art-a": {
+   "buyback": 1000,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op18-001~op18~parallel~art-a": {
+   "buyback": 900,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op18-118": {
+   "buyback": 800,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op18-099~op18~parallel~art-a": {
+   "buyback": 800,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op18-079~op18~parallel~art-a": {
+   "buyback": 700,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op18-011~op18~parallel~art-a": {
+   "buyback": 600,
    "flea": null,
    "psa": null,
    "sale": null
@@ -1881,6 +4695,66 @@
   },
   "op18-046~op18~parallel~art-a": {
    "buyback": 500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op18-004~op18~parallel~art-a": {
+   "buyback": 400,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op18-048~op18~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op18-029~op18~parallel~art-a": {
+   "buyback": 200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op18-031": {
+   "buyback": 150,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op18-034": {
+   "buyback": 100,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op18-011": {
+   "buyback": 30,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op18-061": {
+   "buyback": 30,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op18-065": {
+   "buyback": 20,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op18-059": {
+   "buyback": 10,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op18-046": {
+   "buyback": 10,
    "flea": null,
    "psa": null,
    "sale": null
@@ -1903,8 +4777,134 @@
    "psa": null,
    "sale": null
   },
+  "eb01-061~eb01~parallel~art-a": {
+   "buyback": 1300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb01-001~eb01~parallel~art-a": {
+   "buyback": 900,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb01-048~eb01~parallel~art-a": {
+   "buyback": 700,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb01-027~eb01~parallel~art-a": {
+   "buyback": 500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb01-046~eb01~parallel~art-a": {
+   "buyback": 450,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb01-040~eb01~parallel~art-a": {
+   "buyback": 400,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb01-031~eb01~parallel~art-a": {
+   "buyback": 350,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb01-021~eb01~parallel~art-a": {
+   "buyback": 350,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb01-013~eb01~parallel~art-a": {
+   "buyback": 350,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb01-003~eb01~parallel~art-a": {
+   "buyback": 250,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb01-057~eb01~parallel~art-a": {
+   "buyback": 250,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb01-012~eb01~parallel~art-a": {
+   "buyback": 200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb01-034~eb01~parallel~art-a": {
+   "buyback": 200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb01-022~eb01~parallel~art-a": {
+   "buyback": 150,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb01-049~eb01~parallel~art-a": {
+   "buyback": 70,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb01-059": {
+   "buyback": 70,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb01-061": {
+   "buyback": 50,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb01-028": {
+   "buyback": 20,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
   "eb01-034": {
    "buyback": 20,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb01-022": {
+   "buyback": 10,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb01-003": {
+   "buyback": 10,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb01-013": {
+   "buyback": 10,
    "flea": null,
    "psa": null,
    "sale": null
@@ -1915,8 +4915,104 @@
    "psa": null,
    "sale": null
   },
+  "eb01-052": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb02-010~eb02~parallel~art-a": {
+   "buyback": 35000,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb02-017~eb02~parallel~art-a": {
+   "buyback": 3400,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb02-035~eb02~parallel~art-a": {
+   "buyback": 1700,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb02-003~eb02~parallel~art-a": {
+   "buyback": 1000,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb02-026~eb02~parallel~art-a": {
+   "buyback": 900,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb02-006~eb02~parallel~art-a": {
+   "buyback": 800,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb02-052~eb02~parallel~art-a": {
+   "buyback": 700,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb02-035": {
+   "buyback": 600,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb02-036~eb02~parallel~art-a": {
+   "buyback": 600,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
   "eb02-017": {
+   "buyback": 500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb02-045~eb02~parallel~art-a": {
+   "buyback": 450,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb02-054~eb02~parallel~art-a": {
+   "buyback": 400,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb02-048~eb02~parallel~art-a": {
    "buyback": 350,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb02-056~eb02~parallel~art-a": {
+   "buyback": 250,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb02-044~eb02~parallel~art-a": {
+   "buyback": 250,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb02-015~eb02~parallel~art-a": {
+   "buyback": 200,
    "flea": null,
    "psa": null,
    "sale": null
@@ -1927,8 +5023,164 @@
    "psa": null,
    "sale": null
   },
-  "eb03-001~eb03~parallel~art-a": {
+  "eb02-026": {
+   "buyback": 150,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb02-006": {
+   "buyback": 100,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb02-052": {
+   "buyback": 100,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb02-020": {
+   "buyback": 30,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb02-031": {
+   "buyback": 30,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb02-058": {
+   "buyback": 10,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb02-056": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb02-044": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb03-062~eb03~parallel~art-a": {
    "buyback": 400,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb03-057~eb03~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb03-001~eb03~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb03-008~eb03~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb03-053": {
+   "buyback": 250,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb03-034~eb03~parallel~art-a": {
+   "buyback": 250,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb03-061": {
+   "buyback": 200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb03-013~eb03~parallel~art-a": {
+   "buyback": 150,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb03-062": {
+   "buyback": 150,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb03-024": {
+   "buyback": 100,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb03-055": {
+   "buyback": 70,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb04-007~eb04~parallel~art-a": {
+   "buyback": 5200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb04-061~eb04~parallel~art-a": {
+   "buyback": 2500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb04-031~eb04~parallel~art-a": {
+   "buyback": 2200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb04-025~eb04~parallel~art-a": {
+   "buyback": 1800,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb04-002~eb04~parallel~art-a": {
+   "buyback": 1700,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb04-018~eb04~parallel~art-a": {
+   "buyback": 1600,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb04-038~eb04~parallel~art-a": {
+   "buyback": 1500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb04-061": {
+   "buyback": 1000,
    "flea": null,
    "psa": null,
    "sale": null
@@ -1939,8 +5191,170 @@
    "psa": null,
    "sale": null
   },
+  "eb04-013~eb04~parallel~art-a": {
+   "buyback": 400,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb04-022~eb04~parallel~art-a": {
+   "buyback": 400,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb04-052~eb04~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb04-025": {
+   "buyback": 250,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb04-012~eb04~parallel~art-a": {
+   "buyback": 250,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
   "eb04-018": {
    "buyback": 200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb04-031": {
+   "buyback": 150,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb04-036~eb04~parallel~art-a": {
+   "buyback": 150,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb04-032": {
+   "buyback": 150,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb04-002": {
+   "buyback": 70,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb04-048": {
+   "buyback": 70,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb04-038": {
+   "buyback": 50,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb04-059": {
+   "buyback": 30,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb04-044": {
+   "buyback": 10,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb04-022": {
+   "buyback": 10,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb05-028~eb05~parallel~art-a": {
+   "buyback": 2400,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb05-061~eb05~parallel~art-a": {
+   "buyback": 1100,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb05-046~eb05~parallel~art-a": {
+   "buyback": 1000,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb05-021~eb05~parallel~art-a": {
+   "buyback": 1000,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb05-052~eb05~parallel~art-a": {
+   "buyback": 800,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb05-057~eb05~parallel~art-a": {
+   "buyback": 800,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb05-001~eb05~parallel~art-a": {
+   "buyback": 700,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb05-037~eb05~parallel~art-a": {
+   "buyback": 600,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb05-018~eb05~parallel~art-a": {
+   "buyback": 600,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb05-021": {
+   "buyback": 600,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb05-034~eb05~parallel~art-a": {
+   "buyback": 500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb05-061": {
+   "buyback": 500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb05-004~eb05~parallel~art-a": {
+   "buyback": 300,
    "flea": null,
    "psa": null,
    "sale": null
@@ -1951,8 +5365,110 @@
    "psa": null,
    "sale": null
   },
+  "eb05-001": {
+   "buyback": 100,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb05-016": {
+   "buyback": 70,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb05-052": {
+   "buyback": 70,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb05-055": {
+   "buyback": 30,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb05-047": {
+   "buyback": 20,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb05-014": {
+   "buyback": 10,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "eb05-033": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
   "eb05-006": {
    "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st01-012": {
+   "buyback": 30,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st01-013": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st02-009": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st03-017": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st03-009": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st03-007": {
+   "buyback": 1,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st04-001": {
+   "buyback": 50,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st05-001": {
+   "buyback": 30,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st06-015": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st08-002": {
+   "buyback": 20,
    "flea": null,
    "psa": null,
    "sale": null
@@ -1963,13 +5479,127 @@
    "psa": null,
    "sale": null
   },
+  "st10-002": {
+   "buyback": 100,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st10-006": {
+   "buyback": 70,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st12-003": {
+   "buyback": 100,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st13-016~st13~parallel~art-a": {
+   "buyback": 1500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st13-015~st13~parallel~art-a": {
+   "buyback": 1500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
   "st13-001~st13~parallel~art-a": {
    "buyback": 1400,
    "flea": null,
    "psa": null,
    "sale": null
   },
+  "st13-014~st13~parallel~art-a": {
+   "buyback": 1200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st13-011~st13~parallel~art-a": {
+   "buyback": 1200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st13-013~st13~parallel~art-a": {
+   "buyback": 900,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st13-010~st13~parallel~art-a": {
+   "buyback": 800,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st13-009~st13~parallel~art-a": {
+   "buyback": 700,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st13-007~st13~parallel~art-a": {
+   "buyback": 700,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st13-008~st13~parallel~art-a": {
+   "buyback": 700,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st13-004~st13~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st13-012~st13~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st13-005~st13~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st13-015": {
+   "buyback": 70,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
   "st13-001": {
+   "buyback": 10,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st13-013": {
+   "buyback": 10,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st13-011": {
+   "buyback": 10,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st14-006": {
    "buyback": 10,
    "flea": null,
    "psa": null,
@@ -1981,8 +5611,98 @@
    "psa": null,
    "sale": null
   },
+  "st15-005": {
+   "buyback": 10,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
   "st16-001": {
    "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st18-004": {
+   "buyback": 200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st18-005": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st18-003": {
+   "buyback": 2,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st19-004": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st20-001": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st21-015~st21~parallel~art-a": {
+   "buyback": 2800,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st21-014~st21~parallel~art-a": {
+   "buyback": 2500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st21-009~st21~parallel~art-a": {
+   "buyback": 1400,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st21-008~st21~parallel~art-a": {
+   "buyback": 1200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st21-003~st21~parallel~art-a": {
+   "buyback": 1200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st21-010~st21~parallel~art-a": {
+   "buyback": 1100,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st21-004~st21~parallel~art-a": {
+   "buyback": 1000,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st21-006~st21~parallel~art-a": {
+   "buyback": 500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st21-012~st21~parallel~art-a": {
+   "buyback": 400,
    "flea": null,
    "psa": null,
    "sale": null
@@ -1993,8 +5713,182 @@
    "psa": null,
    "sale": null
   },
+  "st21-017": {
+   "buyback": 250,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st21-013~st21~parallel~art-a": {
+   "buyback": 200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st21-007~st21~parallel~art-a": {
+   "buyback": 200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st21-005~st21~parallel~art-a": {
+   "buyback": 200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st21-001": {
+   "buyback": 200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st21-011~st21~parallel~art-a": {
+   "buyback": 100,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st21-015": {
+   "buyback": 30,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st22-002~st22~parallel~art-a": {
+   "buyback": 1000,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st22-010~st22~parallel~art-a": {
+   "buyback": 600,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st22-005~st22~parallel~art-a": {
+   "buyback": 500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st22-012~st22~parallel~art-a": {
+   "buyback": 500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st22-011~st22~parallel~art-a": {
+   "buyback": 450,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st22-003~st22~parallel~art-a": {
+   "buyback": 450,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st22-009~st22~parallel~art-a": {
+   "buyback": 450,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st22-006~st22~parallel~art-a": {
+   "buyback": 350,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st22-007~st22~parallel~art-a": {
+   "buyback": 250,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st22-008~st22~parallel~art-a": {
+   "buyback": 250,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st22-013~st22~parallel~art-a": {
+   "buyback": 250,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st22-001": {
+   "buyback": 200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st22-014~st22~parallel~art-a": {
+   "buyback": 200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st22-004~st22~parallel~art-a": {
+   "buyback": 70,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st22-005": {
+   "buyback": 10,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
   "st23-001": {
    "buyback": 150,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st23-002": {
+   "buyback": 50,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st29-001~st29~parallel~art-a": {
+   "buyback": 8000,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st29-008~st29~parallel~art-a": {
+   "buyback": 3200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st29-009~st29~parallel~art-a": {
+   "buyback": 2800,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st29-007~st29~parallel~art-a": {
+   "buyback": 1100,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st29-004~st29~parallel~art-a": {
+   "buyback": 700,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st29-006~st29~parallel~art-a": {
+   "buyback": 400,
    "flea": null,
    "psa": null,
    "sale": null
@@ -2005,20 +5899,212 @@
    "psa": null,
    "sale": null
   },
-  "op10-092": {
-   "buyback": 2,
+  "st29-011~st29~parallel~art-a": {
+   "buyback": 350,
    "flea": null,
    "psa": null,
    "sale": null
   },
-  "op16-084": {
-   "buyback": 2,
+  "st29-003~st29~parallel~art-a": {
+   "buyback": 350,
    "flea": null,
    "psa": null,
    "sale": null
   },
-  "eb02-035": {
+  "st29-010~st29~parallel~art-a": {
+   "buyback": 350,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st29-002~st29~parallel~art-a": {
+   "buyback": 350,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st29-005~st29~parallel~art-a": {
    "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st29-014": {
+   "buyback": 20,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st29-009": {
+   "buyback": 10,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st30-014~st30~parallel~art-a": {
+   "buyback": 1500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st30-016~st30~parallel~art-a": {
+   "buyback": 1200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st30-007~st30~parallel~art-a": {
+   "buyback": 700,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st30-010~st30~parallel~art-a": {
+   "buyback": 450,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st30-001": {
+   "buyback": 400,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st30-011~st30~parallel~art-a": {
+   "buyback": 400,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st30-002~st30~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st30-017~st30~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st30-013~st30~parallel~art-a": {
+   "buyback": 300,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st30-006~st30~parallel~art-a": {
+   "buyback": 250,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st30-008~st30~parallel~art-a": {
+   "buyback": 250,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st30-009~st30~parallel~art-a": {
+   "buyback": 200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st30-003~st30~parallel~art-a": {
+   "buyback": 200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st30-015~st30~parallel~art-a": {
+   "buyback": 200,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st30-005~st30~parallel~art-a": {
+   "buyback": 50,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st30-014": {
+   "buyback": 30,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st30-016": {
+   "buyback": 10,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st34-003": {
+   "buyback": 10,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "prb01-001~prb01~parallel~art-a": {
+   "buyback": 1500,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "prb02-005": {
+   "buyback": 150,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "prb02-001": {
+   "buyback": 100,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "prb02-006": {
+   "buyback": 70,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "prb02-013": {
+   "buyback": 50,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "prb02-008": {
+   "buyback": 20,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "prb02-009": {
+   "buyback": 10,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "prb02-002": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "prb02-010": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "prb02-014": {
+   "buyback": 5,
    "flea": null,
    "psa": null,
    "sale": null

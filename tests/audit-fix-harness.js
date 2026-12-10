@@ -2,6 +2,10 @@
  * 使い方: node harness/audit-fix-harness.js [対象index.html]
  * - 対象ファイルに対して全チェック（従来相当＋監査修正ラウンド1・2＋遅延読み込みの新規チェック）を実行する
  * - 2026-12-04: 抽選代行確認タブ（Phase 5）のチェックを追加
+ * - 2026-12-10: ワンピ ¥10固定＋OCR写真登録のワンピ対応（Phase 8）を追加
+ * - 2026-12-10: Claude監査（追補バッチ）必須5件の確認（Phase 9）を追加：
+ *   固定¥10のシングル限定／損益からの除外／価格順ソートでの価格なし扱い／
+ *   OCRの端末内処理の静的確認／OCR候補の別版併記と非自動選択
  * - 2026-12-09: デュエマ機能を撤去（ユーザー決定）。DM推定価格（旧Phase 6）のチェックは削除し、
  *   撤去の確認と台帳データ保持のチェック（Phase 7）に置き換えた。DM関連の旧チェック
  *   （タブ・検索・手入力・XSS等）も撤去前提に合わせて削除・変更した
@@ -306,7 +310,7 @@ async function main() {
   check("遅延: OPタブ再選択ではマスターを再取得しない（使い回し）", (sandbox.__fetchCounts["data/onepiece-master.json"] || 0) === 1);
 
   /* 件数表示 */
-  check("OP件数表示: 全件数・価格つき件数がデータと一致する", doc.getElementById("op-count").textContent.includes(opMaster.singles.length.toLocaleString("ja-JP") + "件") && doc.getElementById("op-count").textContent.includes("価格つき " + opPricedCount.toLocaleString("ja-JP") + "件"), doc.getElementById("op-count").textContent);
+  check("OP件数表示: 全件数・価格つき件数・固定¥10件数がデータと一致する", doc.getElementById("op-count").textContent.includes(opMaster.singles.length.toLocaleString("ja-JP") + "件") && doc.getElementById("op-count").textContent.includes("価格つき " + opPricedCount.toLocaleString("ja-JP") + "件") && doc.getElementById("op-count").textContent.includes("固定¥10 " + (opMaster.singles.length - opPricedCount).toLocaleString("ja-JP") + "件"), doc.getElementById("op-count").textContent);
   check("監査6: OPタブに価格の取得日が出て、updated_at の有無と文言（未組込の注記）が整合する", doc.getElementById("op-price-asof").textContent.includes(opAsofLabel) && (opPrices.updated_at ? !doc.getElementById("op-price-asof").textContent.includes("まだ含まれていません") : doc.getElementById("op-price-asof").textContent.includes("自動更新にはまだ含まれていません")), doc.getElementById("op-price-asof").textContent);
 
   /* タブ往復 */
@@ -328,6 +332,32 @@ async function main() {
   check("OP: シャンクス通常版にスーパーパラレルの価格が漏れない", !!shanksRow && !shanksRow.includes("100,000") && !shanksRow.includes("90,000"), shanksRow.slice(0, 200));
   ev("opQty['op05-119'] = 2; opAdd('op05-119')");
   check("OP: 追加した行は title=onepiece・単価はデータ値", ev("assets[assets.length-1].title") === "onepiece" && ev("priceOf(assets[assets.length-1]).value") === opLuffyVal);
+
+  /* OP同等化（2026-12-10）: 価格順ソート／選ぶピッカー／商品一覧・バラパック／台帳タイトル絞り込み */
+  check("OP同等化: 文書内に重複する id が無い（Claude監査 高4）", (()=>{ const ids = [...app.html.matchAll(/id="([^"]+)"/g)].map(m => m[1]); return new Set(ids).size === ids.length; })());
+  check("OP同等化: OPの「選ぶ」はポケカの pickerMasterId と変数を共有しない", ev("opPickedMasterId") === null && ev("pickerMasterId") === null);
+  check("OP同等化: 検索の並びがポケカと同じ（関連度→画像→価格の高い順）", ev(`(()=>{ const hs = opSearch("ルフィ"); for (let i = 1; i < hs.length; i++){ const a = hs[i-1], b = hs[i]; if (a.tier === b.tier && a.img === b.img && (a.bv ?? -1) < (b.bv ?? -1)) return false; } return hs.length > 0; })()`));
+  check("OP同等化: 検索結果に「選ぶ」ボタンが出る", opHtml.includes("data-op-pick=") || ev(`(()=>{ renderOp(); return document.getElementById("op-results").innerHTML.includes("data-op-pick="); })()`));
+  ev("opPick('op05-119')");
+  check("OP同等化: 「選ぶ」で手入力フォームに反映され masterId が保持される", doc.getElementById("op-m-name").value === ev("OP_MASTER.singles.find(s => s.id === 'op05-119').name") && ev("opPickedMasterId") === "op05-119" && doc.getElementById("op-m-details").open === true);
+  doc.getElementById("op-m-type").value = "single";
+  doc.getElementById("op-m-qty").value = "1";
+  doc.getElementById("op-m-buy").value = "0";
+  doc.getElementById("op-m-manual").value = "";
+  doc.getElementById("op-m-add").click();
+  check("OP同等化: 「選ぶ」経由の登録は masterId 付きで価格が効く", ev("assets[assets.length-1].masterId") === "op05-119" && ev("assets[assets.length-1].title") === "onepiece" && ev("priceOf(assets[assets.length-1]).value") === opLuffyVal);
+  ev("renderOpSets()");
+  const opSetsHtml = doc.getElementById("op-sets").innerHTML;
+  check("OP同等化: 商品一覧（ボックス・デッキ）が64商品分描画される", opSetsHtml.includes("data-opset-add=") && (opSetsHtml.match(/data-opset-add=/g) || []).length === ev("OP_MASTER.sets.length"), String((opSetsHtml.match(/data-opset-add=/g) || []).length));
+  ev("opSetAdd(OP_MASTER.sets[0].id)");
+  check("OP同等化: 商品から台帳に追加できる（種類は box/set・title=onepiece）", ["box", "set"].includes(ev("assets[assets.length-1].type")) && ev("assets[assets.length-1].title") === "onepiece");
+  ev("opPackCnt['op01'] = 3; store.set('opPacks', opPackCnt); renderOpSets()");
+  check("OP同等化: バラパックのストックが商品一覧に反映される", doc.getElementById("op-sets").innerHTML.includes("バラパック 3個"));
+  doc.getElementById("q-title").value = "onepiece";
+  check("OP同等化: 台帳のタイトル絞り込みでワンピだけになる", ev("filteredAssets().every(a => (a.title || 'pokeka') === 'onepiece')") && ev("filteredAssets().length") > 0);
+  doc.getElementById("q-title").value = "";
+  ev("exportBackup()");
+  check("バックアップ: 書き出しに opPacks が含まれる", "opPacks" in JSON.parse(sandbox.__lastBlob.text).data);
 
   /* バックアップ書き出し */
   ev("exportBackup()");
@@ -375,12 +405,12 @@ async function main() {
     {id:"b2", type:"single", title:"duel", masterId:${JSON.stringify(dmMaster.singles[0].id)}, name:"DM価格行", number:"", rarity:"", condition:"美品", grade:"", cert:"", shrink:"", qty:1, buy:0, date:"", manual:""}
   ]; renderHome(); renderLedger();`);
   const bd = doc2.getElementById("title-breakdown").textContent;
-  check("監査2: ホーム内訳にワンピース（価格なし1件）が出る", bd.includes("ワンピース ¥0（価格なし 1件）"), bd);
+  check("固定¥10: ホーム内訳でワンピの価格なしマスター行は¥10評価（うち固定¥10 1件）になる", bd.includes("ワンピース ¥10（うち固定¥10 1件）"), bd);
   check("撤去: ホーム内訳にデュエマ分は出ない", !bd.includes("デュエマ"), bd);
   const ledgerHtml2 = doc2.getElementById("ledger-list").innerHTML;
   const opRowL = itemChunk(ledgerHtml2, "OP価格なし");
   const dmRowL = itemChunk(ledgerHtml2, "DM価格行");
-  check("監査1/2: 台帳のOP行にワンピースタグと「価格なし」が出る", opRowL.includes("ワンピース") && opRowL.includes("価格なし"), opRowL.slice(0, 300));
+  check("固定¥10: 台帳のOP行にワンピースタグと評価¥10・「固定¥10」ラベルが出る", opRowL.includes("ワンピース") && opRowL.includes("評価 ¥10") && opRowL.includes("固定¥10"), opRowL.slice(0, 300));
   check("撤去: 台帳一覧にデュエマ行は表示されない（データ自体は保持される）", dmRowL === "" && ev2("assets.some(a => a.id === 'b2' && a.title === 'duel')"), ledgerHtml2.slice(0, 300));
 
   /* 遅延: ここまでのホーム内訳・台帳は、OPマスター未読み込みのまま価格の先読みだけで出ている */
@@ -392,13 +422,16 @@ async function main() {
   doc2.getElementById("op-search").value = opUnpriced.number;
   ev2("renderOp()");
   const unpricedRow = rowChunk(doc2.getElementById("op-results").innerHTML, 'data-op-add="' + opUnpriced.id + '"');
-  check("監査2: OP検索で価格のないカードに「価格なし」が出る", unpricedRow.includes("価格なし"), unpricedRow.slice(0, 200));
+  check("固定¥10: OP検索で実価格のないカードに「固定¥10」が出る", unpricedRow.includes("固定¥10"), unpricedRow.slice(0, 200));
 
-  const op18 = ev2('OP_MASTER.singles.find(s => s.printing === "OP18" && !s.image)');
-  doc2.getElementById("op-search").value = op18.number;
+  /* 2026-12-10 OP同等化で OP18 を含む全件に公式画像が付いたため、実データの null 行は無くなった。
+     画像なしフォールバックの検証は合成行で行う（実データに null が戻ればそちらでも壊れない） */
+  ev2(`OP_MASTER.singles.push({id:"noimg-op-1", name:"画像なし合成カード", set:"SYNTH", number:"SYN-001", rarity:"R", variant:"standard", image:null}); opIndex = null;`);
+  doc2.getElementById("op-search").value = "SYN-001";
   ev2("renderOp()");
-  const op18Row = rowChunk(doc2.getElementById("op-results").innerHTML, 'data-op-add="' + op18.id + '"');
-  check("監査3: 画像null（OP18）は「画像なし」にフォールバックする", op18Row.includes("画像") && op18Row.includes("なし") && !op18Row.includes("<img"), op18Row.slice(0, 200));
+  const op18Row = rowChunk(doc2.getElementById("op-results").innerHTML, 'data-op-add="noimg-op-1"');
+  check("監査3: 画像nullは「画像なし」にフォールバックする", op18Row.includes("画像") && op18Row.includes("なし") && !op18Row.includes("<img"), op18Row.slice(0, 200));
+  check("OP同等化: OP18の実データに公式画像が付いている", ev2('OP_MASTER.singles.filter(s => s.printing === "OP18").every(s => !!s.image)') && ev2('OP_MASTER.singles.filter(s => s.id !== "noimg-op-1").every(s => !!s.image)'));
   check("監査3: OP検索にスーパーパラレル・金の注意書きがある", app2.html.includes("スーパーパラレル・金はマスター未対応。手入力してください"));
 
   /* 手入力経路 */
@@ -669,6 +702,140 @@ async function main() {
   await sleep(30);
   check("撤去: title=duel を含むバックアップも従来どおり読み込める（許可リストは変更なし）",
     app7.sandbox.__reloaded === true && JSON.parse(app7.localStorage.getItem("pk_assets"))[0].title === "duel");
+
+  /* ===== Phase 8: ワンピ ¥10固定＋OCR写真登録（2026-12-10 追加指示） =====
+     価格の無いワンピマスター品は一律¥10（固定）で評価する。実価格・手入力価格が優先し、
+     ポケカには効かない。OCR写真登録はワンピマスターも候補母集団に加える
+     （候補の確定は従来どおりユーザーのタップで、確定先は既存の opPick フォーム反映） */
+  const app8 = await boot(TARGET, pokekaFixture());
+  const ev8 = app8.ev, doc8 = app8.document;
+  const opUnId = opUnpriced.id;
+  check("固定¥10: 価格の無いワンピマスター行は¥10・src=固定¥10・fixedフラグ付きになる",
+    ev8(`priceOf({title:"onepiece", masterId:${JSON.stringify(opUnId)}, manual:""}).value`) === 10
+    && ev8(`priceOf({title:"onepiece", masterId:${JSON.stringify(opUnId)}, manual:""}).src`) === "固定¥10"
+    && ev8(`priceOf({title:"onepiece", masterId:${JSON.stringify(opUnId)}, manual:""}).fixed`) === true);
+  check("固定¥10: 実価格があるワンピ行は実価格が優先され、固定フラグは付かない",
+    ev8(`priceOf({title:"onepiece", masterId:"op05-119", manual:""}).value`) === opLuffyVal
+    && !ev8(`priceOf({title:"onepiece", masterId:"op05-119", manual:""}).fixed`));
+  check("固定¥10: 手入力価格は固定¥10より優先される",
+    ev8(`priceOf({title:"onepiece", masterId:${JSON.stringify(opUnId)}, manual:"500"}).value`) === 500);
+  check("固定¥10: マスター外のワンピ手入力行（価格なし）は従来どおり価格なしのまま",
+    ev8(`priceOf({title:"onepiece", masterId:null, manual:""}).value`) === null);
+  check("固定¥10: ポケカの価格なし行には効かない（従来どおり価格未取得）",
+    ev8(`priceOf({masterId:${JSON.stringify(unpricedSingle.id)}, manual:""}).value`) === null);
+  ev8(`assets = [{id:"fx1", type:"single", title:"onepiece", masterId:${JSON.stringify(opUnId)}, name:"固定確認行", number:"", rarity:"", condition:"美品", grade:"", cert:"", shrink:"", qty:3, buy:0, date:"", manual:""}];`);
+  check("固定¥10: 資産計算に¥10×数量が入り、価格未取得として数えず、内訳に固定件数が出る",
+    ev8("totals().val") === 30 && ev8("totals().unknown") === 0 && ev8("totalsByTitle().onepiece.fixed") === 1);
+  /* OCR照合（純関数レベル） */
+  await ev8('selectTitle("onepiece")');
+  const opCodeTarget = opMaster.singles.find(s => s.number === "OP01-001") || opMaster.singles[0];
+  check("OCR: ワンピ型番（OP01-001形式）で候補がヒットする",
+    ev8(`ocrOpCands("撮影テスト " + ${JSON.stringify(opCodeTarget.number)} + " です").some(m => m.id === ${JSON.stringify(opCodeTarget.id)})`));
+  const opPromo = opMaster.singles.find(s => /^P-\d+$/.test(s.number || ""));
+  check("OCR: ワンピ型番（P-081形式のプロモ）でも候補がヒットする",
+    !!opPromo && ev8(`ocrOpCands("プロモ " + ${JSON.stringify(opPromo.number)}).some(m => m.id === ${JSON.stringify(opPromo.id)})`));
+  check("OCR: ワンピ候補はワンピマスターだけから出る（ポケカは混ざらない）",
+    ev8(`ocrOpCands("撮影テスト " + ${JSON.stringify(opCodeTarget.number)}).every(m => OP_MASTER.singles.some(s => s.id === m.id))`));
+  const pkNumTarget = master.singles.find(s => /^\d+\/\d+$/.test(s.number || ""));
+  check("OCR: ポケカ型番（123/456形式）の照合は従来どおりヒットする",
+    !!pkNumTarget && ev8(`ocrPokekaCands("撮影 " + ${JSON.stringify(pkNumTarget.number)}).some(m => m.id === ${JSON.stringify(pkNumTarget.id)})`));
+  check("OCR: ポケカ候補にワンピは混ざらない",
+    ev8(`ocrPokekaCands("撮影 " + ${JSON.stringify(opCodeTarget.number)}).every(m => !OP_MASTER.singles.some(s => s.id === m.id))`));
+  check("OCR: ワンピ画面に写真登録カード（撮影・フォルダ・候補置き場）がある",
+    app8.html.includes('id="op-btn-camera"') && app8.html.includes('id="op-btn-library"') && app8.html.includes('id="op-candidates"') && app8.html.includes('id="op-ocr-status"'));
+  check("固定¥10: OP検索行の価格表示が「固定¥10」になる",
+    ev8(`opPriceLine(OP_MASTER.singles.find(s => s.id === ${JSON.stringify(opUnId)}))`) === "固定¥10");
+  /* OCR実フロー: Tesseractスタブ＋FileReaderスタブ経由で 候補提示→タップ確定→フォーム反映 を通す */
+  app8.sandbox.Tesseract = { recognize: async () => ({ data: { text: "ワンピースカード " + opCodeTarget.number } }) };
+  ev8("onPhotoOp({name:'stub.jpg'})");
+  await sleep(300);
+  const opCandHtml = doc8.getElementById("op-candidates").innerHTML;
+  check("OCR: 写真読み取りでワンピ候補ボタンが出る", opCandHtml.includes('data-op-cand="' + opCodeTarget.id + '"'), opCandHtml.slice(0, 200));
+  const opCandBtn = doc8.getElementById("op-candidates").querySelectorAll("[data-op-cand]").find(b => b.dataset.opCand === opCodeTarget.id);
+  if (opCandBtn) opCandBtn.click();
+  check("OCR: 候補タップでワンピの手入力フォームに反映され masterId が保持される",
+    doc8.getElementById("op-m-name").value === opCodeTarget.name && ev8("opPickedMasterId") === opCodeTarget.id
+    && doc8.getElementById("op-ocr-status").textContent.includes("フォームに反映しました"),
+    doc8.getElementById("op-ocr-status").textContent);
+
+  /* ===== Phase 9: Claude監査（追補バッチ）必須5件への対応確認（2026-12-10） =====
+     ① 固定¥10はシングルカード行だけ（ボックス・デッキ・バラパックに付けない）
+     ② 固定¥10行は損益計算から外す（資産合計への計上は維持）
+     ③ 価格順ソートでは固定¥10行を「価格なし」扱いで末尾に置く
+     ④ OCRは外部クラウドAPIではなく端末内処理（Tesseract.js）
+     ⑤ OCR候補は同一型番の別版を画像・種別つきで全部並べ、自動選択しない */
+  const app9 = await boot(TARGET, pokekaFixture());
+  const ev9 = app9.ev, doc9 = app9.document;
+
+  /* ① box/set 行には masterId があっても固定¥10を付けない */
+  check("監査追補①: masterId付きの box 行に固定¥10は付かない",
+    ev9(`priceOf({title:"onepiece", type:"box", masterId:${JSON.stringify(opUnId)}, manual:""}).value`) === null);
+  check("監査追補①: masterId付きの set（デッキ）行にも固定¥10は付かない",
+    ev9(`priceOf({title:"onepiece", type:"set", masterId:${JSON.stringify(opUnId)}, manual:""}).value`) === null);
+  check("監査追補①: single 行には従来どおり固定¥10が付く（限定の副作用なし）",
+    ev9(`priceOf({title:"onepiece", type:"single", masterId:${JSON.stringify(opUnId)}, manual:""}).value`) === 10);
+  await ev9('selectTitle("onepiece")');
+  ev9("opSetAdd(OP_MASTER.sets[0].id)");
+  check("監査追補①: 商品一覧から追加したボックス/デッキ行は価格なしのまま（¥10にならない）",
+    ev9("priceOf(assets[assets.length-1]).value") === null && ev9("assetValue(assets[assets.length-1])") === null);
+  const valBeforePacks = ev9("totals().val");
+  ev9("opPackCnt['op01'] = 5; store.set('opPacks', opPackCnt); renderOpSets()");
+  check("監査追補①: バラパック（opPacks）は個数記録だけで、資産合計に影響しない",
+    ev9("totals().val") === valBeforePacks);
+
+  /* ② 固定¥10行は損益から外す（資産合計には入れる） */
+  ev9(`assets = [
+    {id:"p9a", type:"single", title:"onepiece", masterId:${JSON.stringify(opUnId)}, name:"固定行（取得価格あり）", number:"", rarity:"", condition:"美品", grade:"", cert:"", shrink:"", qty:1, buy:5000, date:"", manual:""},
+    {id:"p9b", type:"single", title:"onepiece", masterId:"op05-119", name:"実価格行", number:"", rarity:"", condition:"美品", grade:"", cert:"", shrink:"", qty:1, buy:0, date:"", manual:""}
+  ]; renderHome(); renderLedger();`);
+  check("監査追補②: 資産合計には固定¥10が入る（ユーザー決定どおり）",
+    ev9("totals().val") === 10 + opLuffyVal, String(ev9("totals().val")));
+  check("監査追補②: 損益合計に固定行の含み損（¥10−¥5,000）が含まれない",
+    ev9("totals().pl") === opLuffyVal, String(ev9("totals().pl")));
+  const led9 = doc9.getElementById("ledger-list").innerHTML;
+  const fixedRow9 = itemChunk(led9, "固定行（取得価格あり）");
+  check("監査追補②: 台帳の固定行は損益が「—（価格なし）」表示で、含み損の金額が出ない",
+    fixedRow9.includes("—（価格なし）") && !fixedRow9.includes("-¥4,990") && fixedRow9.includes("評価 ¥10"), fixedRow9.slice(0, 300));
+  check("監査追補②: 実価格行の損益は従来どおり表示される",
+    itemChunk(led9, "実価格行").includes("+" + yenF(opLuffyVal)), itemChunk(led9, "実価格行").slice(0, 300));
+  doc9.getElementById("q-pl").value = "minus";
+  check("監査追補②: 損益フィルタ（マイナス）で固定行は出てこない",
+    ev9("filteredAssets().some(a => a.id === 'p9a')") === false && ev9("filteredAssets().length") === 0);
+  doc9.getElementById("q-pl").value = "";
+
+  /* ③ 価格順ソート：固定行は価格なし扱いで、実価格¥5のカードより後ろ */
+  ev9(`OP_MASTER.singles.push(
+    {id:"syn-sort-real", name:"ソート確認カード", set:"SYNTH", number:"SYN-101", rarity:"R", variant:"standard", image:"https://example.com/a.png"},
+    {id:"syn-sort-fixed", name:"ソート確認カード", set:"SYNTH", number:"SYN-102", rarity:"R", variant:"standard", image:"https://example.com/b.png"}
+  ); OP_PRICES.items["syn-sort-real"] = {buyback: 5}; opIndex = null;`);
+  check("監査追補③: 価格順では実価格¥5のカードが固定¥10行（価格なし扱い）より前に来る",
+    ev9(`(()=>{ const hs = opSearch("ソート確認カード"); const ri = hs.findIndex(h => h.m.id === "syn-sort-real"); const fi = hs.findIndex(h => h.m.id === "syn-sort-fixed"); return ri >= 0 && fi >= 0 && ri < fi && hs.find(h => h.m.id === "syn-sort-fixed").bv == null; })()`));
+
+  /* ④ OCRは端末内処理（Tesseract.js）。外部クラウドOCR API・埋め込みキーは無い */
+  check("監査追補④: OCRは Tesseract.js（端末内処理）で、外部クラウドOCR API・APIキーが無い",
+    app9.html.includes("Tesseract.recognize") && !app9.html.includes("vision.googleapis") && !app9.html.includes("googleapis.com/vision") && !/AIza[0-9A-Za-z_-]{10,}/.test(app9.html));
+
+  /* ⑤ OCR候補：同一型番の別版（通常版／パラレル／SP）を全部並べ、自動選択しない */
+  const ebRows = opMaster.singles.filter(s => s.number === "EB01-003");
+  check("監査追補⑤: 前提として EB01-003 には通常版・パラレル・SPの別版が実在する",
+    ebRows.some(s => (s.variant || "standard") === "standard") && ebRows.some(s => s.variant === "parallel") && ebRows.some(s => s.variant === "sp"),
+    ebRows.map(s => s.id).join(","));
+  check("監査追補⑤: OCR候補に同一型番の別版がすべて含まれる（自動で1つに絞らない）",
+    ev9(`(()=>{ const cs = ocrOpCands("EB01-003"); const rows = cs.filter(m => m.number === "EB01-003"); const vs = new Set(rows.map(m => m.variant || "standard")); return rows.length >= 3 && vs.has("standard") && vs.has("parallel") && vs.has("sp"); })()`));
+  app9.sandbox.Tesseract = { recognize: async () => ({ data: { text: "ワンピースカード EB01-003" } }) };
+  ev9("onPhotoOp({name:'stub.jpg'})");
+  await sleep(300);
+  const candHtml9 = doc9.getElementById("op-candidates").innerHTML;
+  check("監査追補⑤: 候補ボタンに画像サムネイルと版ラベル（通常版／パラレル／SP）が付く",
+    candHtml9.includes('<img class="pk-thumb"') && candHtml9.includes("通常版") && candHtml9.includes("パラレル") && candHtml9.includes("SP"), candHtml9.slice(0, 300));
+  check("監査追補⑤: 候補表示の時点では何も選択されていない（初期選択なし）",
+    ev9("opPickedMasterId") === null);
+  const ebSpId = ebRows.find(s => s.variant === "sp").id;
+  const spBtn = doc9.getElementById("op-candidates").querySelectorAll("[data-op-cand]").find(b => b.dataset.opCand === ebSpId);
+  check("監査追補⑤: SP版の候補ボタンが独立したボタンとして存在する", !!spBtn);
+  if (spBtn) spBtn.click();
+  check("監査追補⑤: 候補タップでタップした版（SP）がそのままフォームに反映される",
+    ev9("opPickedMasterId") === ebSpId);
 
   /* ===== Phase 3: 修正前バックアップとのポケカ回帰比較 =====
      バックアップは開発環境（pokeka-system/work-backups/）にのみある。リポジトリ同梱の
