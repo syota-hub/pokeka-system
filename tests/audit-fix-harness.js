@@ -186,8 +186,9 @@ async function boot(indexPath, seedAssets) {
       readAsDataURL() { this.result = "data:stub"; setTimeout(() => this.onload && this.onload(), 0); }
     },
     fetch: async p => {
-      sandbox.__fetchCounts[p] = (sandbox.__fetchCounts[p] || 0) + 1;
-      const fp = path.join(PKG, p);
+      const clean = String(p).split("?")[0];   // キャッシュ避けの ?t= は実ファイル解決から外す
+      sandbox.__fetchCounts[clean] = (sandbox.__fetchCounts[clean] || 0) + 1;
+      const fp = path.join(PKG, clean);
       if (!fs.existsSync(fp)) return { ok: false, json: async () => { throw new Error("404"); } };
       const txt = fs.readFileSync(fp, "utf8");
       return { ok: true, json: async () => JSON.parse(txt) };
@@ -265,7 +266,7 @@ async function main() {
   const pricedVal = prices.items[pricedSingle.id].buyback;
   const yenF = n => "¥" + Math.round(n).toLocaleString("ja-JP");
 
-  check("初期化: ポケカマスター読み込み完了", ev("MASTER.singles.length") === 24469);
+  check("初期化: ポケカマスター読み込み完了", ev("MASTER.singles.length") === master.singles.length);
   check("遅延: 起動直後はOPマスター未取得", ev("OP_MASTER.singles.length") === 0);
   check("遅延: 起動時にOPマスター・DMデータを取得していない", (sandbox.__fetchCounts["data/onepiece-master.json"] || 0) === 0 && (sandbox.__fetchCounts["data/duel-master.json"] || 0) === 0 && (sandbox.__fetchCounts["data/duel-prices.json"] || 0) === 0, JSON.stringify(sandbox.__fetchCounts));
   check("遅延: OP価格は起動時に先読みされ、価格参照が効く", (sandbox.__fetchCounts["data/onepiece-prices.json"] || 0) === 1 && ev("priceOf({title:'onepiece', masterId:'op05-119', manual:''}).value") === opLuffyVal);
@@ -305,7 +306,7 @@ async function main() {
   const opOpenPromise = ev('selectTitle("onepiece")');
   check("遅延: OPタブを開くと読み込み中表示が出る", doc.getElementById("op-count").textContent.includes("読み込み中"), doc.getElementById("op-count").textContent);
   await opOpenPromise;
-  check("遅延: OPタブ初回オープンでマスターが読み込まれる", ev("OP_MASTER.singles.length") === 5274 && (sandbox.__fetchCounts["data/onepiece-master.json"] || 0) === 1);
+  check("遅延: OPタブ初回オープンでマスターが読み込まれる", ev("OP_MASTER.singles.length") === opMaster.singles.length && (sandbox.__fetchCounts["data/onepiece-master.json"] || 0) === 1);
   await ev('selectTitle("onepiece")');
   check("遅延: OPタブ再選択ではマスターを再取得しない（使い回し）", (sandbox.__fetchCounts["data/onepiece-master.json"] || 0) === 1);
 
@@ -417,7 +418,7 @@ async function main() {
   check("遅延: マスター未読み込みでも他タイトルの内訳・台帳が壊れない", ev2("OP_MASTER.singles.length") === 0);
   await ev2('selectTitle("onepiece")');
   await ev2('selectTitle("pokeka")');
-  check("遅延: OPタブを開くとマスターが読み込まれる", ev2("OP_MASTER.singles.length") === 5274);
+  check("遅延: OPタブを開くとマスターが読み込まれる", ev2("OP_MASTER.singles.length") === opMaster.singles.length);
 
   doc2.getElementById("op-search").value = opUnpriced.number;
   ev2("renderOp()");
@@ -836,6 +837,56 @@ async function main() {
   if (spBtn) spBtn.click();
   check("監査追補⑤: 候補タップでタップした版（SP）がそのままフォームに反映される",
     ev9("opPickedMasterId") === ebSpId);
+
+  /* ===== Phase 10: 新弾取り込みの更新日時（2026-12-17 ユーザー指定） =====
+     主表示は last_updated_at（実データが変わった時刻）だけ。観測のみ・
+     ドライラン時刻を更新日時として出さない。alert時だけ理由を添える */
+  check("状態表示: 起動時に ingest-status.json を読み、小さな更新表示が出る",
+    (app9.sandbox.__fetchCounts["data/ingest-status.json"] || 0) >= 1
+    && doc9.getElementById("ingest-status").innerHTML.includes("新弾更新"),
+    doc9.getElementById("ingest-status").innerHTML);
+  check("状態表示: キャッシュで古い状態を読み続けない（?t= と no-store）",
+    app9.html.includes('data/ingest-status.json?t=') && app9.html.includes('cache: "no-store"'));
+  ev9(`renderIngestStatus({titles:{
+    pokemon:{armed:false,last_updated_at:null,last_observed_at:"2026-12-17T09:00:00+09:00",last_dry_run_at:"2026-12-17T09:00:00+09:00",alert_needed:false},
+    onepiece:{armed:false,last_updated_at:null,last_observed_at:"2026-12-17T09:05:00+09:00",alert_needed:false}}})`);
+  check("状態表示: 更新実績なしは両タイトルとも未更新で、観測・ドライラン時刻を出さない",
+    doc9.getElementById("ingest-status").innerHTML === "新弾更新 ポケカ 未更新 ／ ワンピース 未更新",
+    doc9.getElementById("ingest-status").innerHTML);
+  ev9(`renderIngestStatus({titles:{
+    pokemon:{armed:true,last_updated_at:"2026-12-17T10:13:00+09:00",last_observed_at:"2026-12-18T09:00:00+09:00",alert_needed:false},
+    onepiece:{armed:true,last_updated_at:"2026-12-16T15:40:00Z",alert_needed:false}}})`);
+  check("状態表示: 実際に更新した日付と時刻をタイトル別に日本時間で出す",
+    doc9.getElementById("ingest-status").innerHTML === "新弾更新 ポケカ 2026/12/17 10:13 ／ ワンピース 2026/12/17 00:40",
+    doc9.getElementById("ingest-status").innerHTML);
+  ev9(`renderIngestStatus({titles:{
+    pokemon:{armed:true,last_updated_at:"2026-12-17T10:13:00+09:00",alert_needed:true,
+      alert_reasons:["skip_continuing_7_days_or_more"],skip:{reason:"official list <b>empty</b>"}},
+    onepiece:{armed:true,last_updated_at:null,alert_needed:true,
+      alert_reasons:["manual_confirmation_required"],manual_alerts:[{type:"number_mismatch"}],skip:{}}}})`);
+  const alertHtml10 = doc9.getElementById("ingest-status").innerHTML;
+  check("状態表示: alert時は止まっている理由を添え、理由文はエスケープする",
+    alertHtml10.includes("ポケカ：7日以上見送り中") && alertHtml10.includes("&lt;b&gt;")
+    && !alertHtml10.includes("<b>empty") && alertHtml10.includes("ワンピース：手動確認が必要")
+    && alertHtml10.includes("2026/12/17 10:13"), alertHtml10);
+  ev9(`renderIngestStatus({titles:{
+    pokemon:{last_updated_at:"not-a-date",alert_needed:false,skip:{reason:"short skip"}},
+    onepiece:{last_updated_at:123,alert_needed:false}}})`);
+  check("状態表示: 壊れた時刻は未更新扱いで、alertでない見送り理由は出さない",
+    doc9.getElementById("ingest-status").innerHTML === "新弾更新 ポケカ 未更新 ／ ワンピース 未更新",
+    doc9.getElementById("ingest-status").innerHTML);
+  ev9(`renderIngestStatus({last_checked_at:new Date(Date.now()-3*86400000).toISOString(),titles:{pokemon:{last_updated_at:"2026-12-17T10:13:00+09:00"},onepiece:{last_updated_at:null}}})`);
+  check("状態表示: 最終確認が2日以上前なら小さく警告し、更新日時は変えない",
+    doc9.getElementById("ingest-status").innerHTML.includes("自動確認が2日以上止まっています")
+    && doc9.getElementById("ingest-status").innerHTML.includes("ポケカ 2026/12/17 10:13"));
+  for (const bad of ["null", "undefined", "{}", '{titles:"x"}', '"broken"']) ev9(`renderIngestStatus(${bad})`);
+  check("状態表示: 状態ファイルが無い・壊れていても表示なしでアプリ本体は生きている",
+    doc9.getElementById("ingest-status").innerHTML === ""
+    && ev9("MASTER.singles.length") > 0 && typeof ev9("renderHome") === "function");
+  check("状態表示: 既存UI（抽選代行確認タブ・台帳・抽選・価格表示）が消えていない",
+    app9.html.includes('data-view="proxy"') && app9.html.includes("抽選代行確認")
+    && app9.html.includes('id="ledger-list"') && app9.html.includes('id="home-lotteries"')
+    && app9.html.includes('id="price-updated"') && typeof ev9("renderProxy") === "function");
 
   /* ===== Phase 3: 修正前バックアップとのポケカ回帰比較 =====
      バックアップは開発環境（pokeka-system/work-backups/）にのみある。リポジトリ同梱の

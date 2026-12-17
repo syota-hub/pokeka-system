@@ -43,8 +43,8 @@ gameKey=one_piece_card_game の item を走査し、マスター
   updated_at は前回のまま据え置く（鮮度日付は「全クエリ成功した日」を意味する）。
 - 既存の価格は消さない：今回照合できなかったエントリは前回値を保持する。
 
-走査クエリはマスターのセット一覧（OP/EB/ST/PRB の数字付きコード）から自動生成し、
-広域クエリ（OP/EB/ST/PRB/P-）で補完する。新弾がマスターへ追加されれば自動で対象になる。
+走査クエリはマスターのセット一覧（OP/EB/ST/PRB/PEB の数字付きコード）から自動生成し、
+広域クエリ（OP/EB/ST/PRB/PEB/P-）で補完する。新弾がマスターへ追加されれば自動で対象になる。
 
 Python stdlib + curl（API 取得はドライラン時と同じ curl 経由）。
 """
@@ -75,7 +75,7 @@ MAX_PAGES = 30
 INTERVAL = 2.5
 TIME_BUDGET_SEC = 12 * 60  # yml 側ステップ上限（15分）の内側に収める
 JST = timezone(timedelta(hours=9))
-BROAD_QUERIES = ["OP", "EB", "ST", "PRB", "P-"]
+BROAD_QUERIES = ["OP", "EB", "ST", "PRB", "PEB", "P-"]
 
 
 def log(msg: str) -> None:
@@ -115,12 +115,12 @@ def build_queries(master):
     codes = set()
     for s in master.get("sets", []):
         sid = (s.get("id") or "").upper()
-        if re.fullmatch(r"(OP|EB|ST|PRB)\d+", sid):
+        if re.fullmatch(r"(OP|EB|ST|PRB|PEB)\d+", sid):
             codes.add(sid)
 
     def key(c):
-        m = re.fullmatch(r"(OP|EB|ST|PRB)(\d+)", c)
-        order = {"OP": 0, "EB": 1, "ST": 2, "PRB": 3}[m.group(1)]
+        m = re.fullmatch(r"(OP|EB|ST|PRB|PEB)(\d+)", c)
+        order = {"OP": 0, "EB": 1, "ST": 2, "PRB": 3, "PEB": 4}[m.group(1)]
         return (order, int(m.group(2)))
 
     return sorted(codes, key=key) + BROAD_QUERIES
