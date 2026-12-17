@@ -1,0 +1,2101 @@
+{
+ "pokemon": {
+  "audit": [
+   {
+    "added": [],
+    "at": "2026-12-16T18:21:00+09:00",
+    "errors": [],
+    "filled": [
+     "m7-079:image",
+     "m7-080:image",
+     "m7-081:image",
+     "m7-082:image",
+     "m7-083:image",
+     "m7-084:image",
+     "m7-085:image",
+     "m7-086:image",
+     "m7-087:image",
+     "m7-088:image",
+     "m7-089:image",
+     "m7-090:image",
+     "m7-091:image",
+     "m7-092:image",
+     "m7-093:image",
+     "m7-094:image",
+     "m7-095:image",
+     "m7-096:image",
+     "m7-097:image",
+     "m7-098:image",
+     "m7-099:image",
+     "m7-100:image",
+     "m7-101:image",
+     "m7-102:image",
+     "m7-103:image",
+     "m7-104:image",
+     "m7-105:image",
+     "m7-106:image",
+     "m7-107:image",
+     "m7-108:image",
+     "m7-109:image",
+     "m7-110:image",
+     "m7-111:image",
+     "m7-112:image",
+     "m7-113:image",
+     "m7-114:image"
+    ],
+    "heavy_observations": [],
+    "rejected": [],
+    "status": "manual_m7_backfill",
+    "trigger": "verified_snapshot_2026-12-16"
+   }
+  ],
+  "ignored_codes": [],
+  "last_inventory_at": "2026-12-16T18:21:00+09:00",
+  "official_links": {},
+  "sets": {
+   "m7": {
+    "box_id": "hadou-seeker-box",
+    "cards": {
+     "m7-001": {
+      "number": "001/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-002": {
+      "number": "002/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-003": {
+      "number": "003/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-004": {
+      "number": "004/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-005": {
+      "number": "005/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-006": {
+      "number": "006/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-007": {
+      "number": "007/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-008": {
+      "number": "008/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-009": {
+      "number": "009/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-010": {
+      "number": "010/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-011": {
+      "number": "011/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-012": {
+      "number": "012/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-013": {
+      "number": "013/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-014": {
+      "number": "014/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-015": {
+      "number": "015/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-016": {
+      "number": "016/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-017": {
+      "number": "017/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-018": {
+      "number": "018/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-019": {
+      "number": "019/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-020": {
+      "number": "020/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-021": {
+      "number": "021/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-022": {
+      "number": "022/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-023": {
+      "number": "023/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-024": {
+      "number": "024/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-025": {
+      "number": "025/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-026": {
+      "number": "026/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-027": {
+      "number": "027/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-028": {
+      "number": "028/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-029": {
+      "number": "029/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-030": {
+      "number": "030/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-031": {
+      "number": "031/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-032": {
+      "number": "032/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-033": {
+      "number": "033/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-034": {
+      "number": "034/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-035": {
+      "number": "035/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-036": {
+      "number": "036/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-037": {
+      "number": "037/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-038": {
+      "number": "038/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-039": {
+      "number": "039/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-040": {
+      "number": "040/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-041": {
+      "number": "041/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-042": {
+      "number": "042/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-043": {
+      "number": "043/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-044": {
+      "number": "044/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-045": {
+      "number": "045/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-046": {
+      "number": "046/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-047": {
+      "number": "047/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-048": {
+      "number": "048/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-049": {
+      "number": "049/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-050": {
+      "number": "050/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-051": {
+      "number": "051/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-052": {
+      "number": "052/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-053": {
+      "number": "053/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-054": {
+      "number": "054/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-055": {
+      "number": "055/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-056": {
+      "number": "056/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-057": {
+      "number": "057/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-058": {
+      "number": "058/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-059": {
+      "number": "059/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-060": {
+      "number": "060/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-061": {
+      "number": "061/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-062": {
+      "number": "062/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-063": {
+      "number": "063/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-064": {
+      "number": "064/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-065": {
+      "number": "065/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-066": {
+      "number": "066/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-067": {
+      "number": "067/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-068": {
+      "number": "068/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-069": {
+      "number": "069/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-070": {
+      "number": "070/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-071": {
+      "number": "071/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-072": {
+      "number": "072/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-073": {
+      "number": "073/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-074": {
+      "number": "074/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-075": {
+      "number": "075/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-076": {
+      "number": "076/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-077": {
+      "number": "077/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-078": {
+      "number": "078/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       }
+      ],
+      "sources": [
+       "official"
+      ],
+      "status": "confirmed"
+     },
+     "m7-079": {
+      "number": "079/078",
+      "source_details": [
+       {
+        "family": "cardstop-hk",
+        "independence_group": "cardstop-hk",
+        "origin": "retailer card list; upstream unverified",
+        "source": "cardstop"
+       },
+       {
+        "family": "fuji-card-shop",
+        "independence_group": "fuji-serebii-derived",
+        "origin": "retailer card list; M7 image filenames indicate Serebii-derived images",
+        "source": "fuji"
+       }
+      ],
+      "sources": [
+       "cardstop",
+       "fuji"
+      ],
+      "status": "provisional"
+     },
+     "m7-080": {
+      "number": "080/078",
+      "source_details": [
+       {
+        "family": "cardstop-hk",
+        "independence_group": "cardstop-hk",
+        "origin": "retailer card list; upstream unverified",
+        "source": "cardstop"
+       },
+       {
+        "family": "fuji-card-shop",
+        "independence_group": "fuji-serebii-derived",
+        "origin": "retailer card list; M7 image filenames indicate Serebii-derived images",
+        "source": "fuji"
+       }
+      ],
+      "sources": [
+       "cardstop",
+       "fuji"
+      ],
+      "status": "provisional"
+     },
+     "m7-081": {
+      "number": "081/078",
+      "source_details": [
+       {
+        "family": "cardstop-hk",
+        "independence_group": "cardstop-hk",
+        "origin": "retailer card list; upstream unverified",
+        "source": "cardstop"
+       },
+       {
+        "family": "fuji-card-shop",
+        "independence_group": "fuji-serebii-derived",
+        "origin": "retailer card list; M7 image filenames indicate Serebii-derived images",
+        "source": "fuji"
+       }
+      ],
+      "sources": [
+       "cardstop",
+       "fuji"
+      ],
+      "status": "provisional"
+     },
+     "m7-082": {
+      "number": "082/078",
+      "source_details": [
+       {
+        "family": "cardstop-hk",
+        "independence_group": "cardstop-hk",
+        "origin": "retailer card list; upstream unverified",
+        "source": "cardstop"
+       },
+       {
+        "family": "fuji-card-shop",
+        "independence_group": "fuji-serebii-derived",
+        "origin": "retailer card list; M7 image filenames indicate Serebii-derived images",
+        "source": "fuji"
+       }
+      ],
+      "sources": [
+       "cardstop",
+       "fuji"
+      ],
+      "status": "provisional"
+     },
+     "m7-083": {
+      "number": "083/078",
+      "source_details": [
+       {
+        "family": "cardstop-hk",
+        "independence_group": "cardstop-hk",
+        "origin": "retailer card list; upstream unverified",
+        "source": "cardstop"
+       },
+       {
+        "family": "fuji-card-shop",
+        "independence_group": "fuji-serebii-derived",
+        "origin": "retailer card list; M7 image filenames indicate Serebii-derived images",
+        "source": "fuji"
+       }
+      ],
+      "sources": [
+       "cardstop",
+       "fuji"
+      ],
+      "status": "provisional"
+     },
+     "m7-084": {
+      "number": "084/078",
+      "source_details": [
+       {
+        "family": "cardstop-hk",
+        "independence_group": "cardstop-hk",
+        "origin": "retailer card list; upstream unverified",
+        "source": "cardstop"
+       },
+       {
+        "family": "fuji-card-shop",
+        "independence_group": "fuji-serebii-derived",
+        "origin": "retailer card list; M7 image filenames indicate Serebii-derived images",
+        "source": "fuji"
+       }
+      ],
+      "sources": [
+       "cardstop",
+       "fuji"
+      ],
+      "status": "provisional"
+     },
+     "m7-085": {
+      "number": "085/078",
+      "source_details": [
+       {
+        "family": "cardstop-hk",
+        "independence_group": "cardstop-hk",
+        "origin": "retailer card list; upstream unverified",
+        "source": "cardstop"
+       },
+       {
+        "family": "fuji-card-shop",
+        "independence_group": "fuji-serebii-derived",
+        "origin": "retailer card list; M7 image filenames indicate Serebii-derived images",
+        "source": "fuji"
+       }
+      ],
+      "sources": [
+       "cardstop",
+       "fuji"
+      ],
+      "status": "provisional"
+     },
+     "m7-086": {
+      "number": "086/078",
+      "source_details": [
+       {
+        "family": "cardstop-hk",
+        "independence_group": "cardstop-hk",
+        "origin": "retailer card list; upstream unverified",
+        "source": "cardstop"
+       },
+       {
+        "family": "fuji-card-shop",
+        "independence_group": "fuji-serebii-derived",
+        "origin": "retailer card list; M7 image filenames indicate Serebii-derived images",
+        "source": "fuji"
+       }
+      ],
+      "sources": [
+       "cardstop",
+       "fuji"
+      ],
+      "status": "provisional"
+     },
+     "m7-087": {
+      "number": "087/078",
+      "source_details": [
+       {
+        "family": "cardstop-hk",
+        "independence_group": "cardstop-hk",
+        "origin": "retailer card list; upstream unverified",
+        "source": "cardstop"
+       },
+       {
+        "family": "fuji-card-shop",
+        "independence_group": "fuji-serebii-derived",
+        "origin": "retailer card list; M7 image filenames indicate Serebii-derived images",
+        "source": "fuji"
+       }
+      ],
+      "sources": [
+       "cardstop",
+       "fuji"
+      ],
+      "status": "provisional"
+     },
+     "m7-088": {
+      "number": "088/078",
+      "source_details": [
+       {
+        "family": "cardstop-hk",
+        "independence_group": "cardstop-hk",
+        "origin": "retailer card list; upstream unverified",
+        "source": "cardstop"
+       },
+       {
+        "family": "fuji-card-shop",
+        "independence_group": "fuji-serebii-derived",
+        "origin": "retailer card list; M7 image filenames indicate Serebii-derived images",
+        "source": "fuji"
+       }
+      ],
+      "sources": [
+       "cardstop",
+       "fuji"
+      ],
+      "status": "provisional"
+     },
+     "m7-089": {
+      "number": "089/078",
+      "source_details": [
+       {
+        "family": "cardstop-hk",
+        "independence_group": "cardstop-hk",
+        "origin": "retailer card list; upstream unverified",
+        "source": "cardstop"
+       },
+       {
+        "family": "fuji-card-shop",
+        "independence_group": "fuji-serebii-derived",
+        "origin": "retailer card list; M7 image filenames indicate Serebii-derived images",
+        "source": "fuji"
+       }
+      ],
+      "sources": [
+       "cardstop",
+       "fuji"
+      ],
+      "status": "provisional"
+     },
+     "m7-090": {
+      "number": "090/078",
+      "source_details": [
+       {
+        "family": "cardstop-hk",
+        "independence_group": "cardstop-hk",
+        "origin": "retailer card list; upstream unverified",
+        "source": "cardstop"
+       },
+       {
+        "family": "fuji-card-shop",
+        "independence_group": "fuji-serebii-derived",
+        "origin": "retailer card list; M7 image filenames indicate Serebii-derived images",
+        "source": "fuji"
+       }
+      ],
+      "sources": [
+       "cardstop",
+       "fuji"
+      ],
+      "status": "provisional"
+     },
+     "m7-091": {
+      "number": "091/078",
+      "source_details": [
+       {
+        "family": "cardstop-hk",
+        "independence_group": "cardstop-hk",
+        "origin": "retailer card list; upstream unverified",
+        "source": "cardstop"
+       },
+       {
+        "family": "fuji-card-shop",
+        "independence_group": "fuji-serebii-derived",
+        "origin": "retailer card list; M7 image filenames indicate Serebii-derived images",
+        "source": "fuji"
+       }
+      ],
+      "sources": [
+       "cardstop",
+       "fuji"
+      ],
+      "status": "provisional"
+     },
+     "m7-092": {
+      "number": "092/078",
+      "source_details": [
+       {
+        "family": "cardstop-hk",
+        "independence_group": "cardstop-hk",
+        "origin": "retailer card list; upstream unverified",
+        "source": "cardstop"
+       },
+       {
+        "family": "fuji-card-shop",
+        "independence_group": "fuji-serebii-derived",
+        "origin": "retailer card list; M7 image filenames indicate Serebii-derived images",
+        "source": "fuji"
+       }
+      ],
+      "sources": [
+       "cardstop",
+       "fuji"
+      ],
+      "status": "provisional"
+     },
+     "m7-093": {
+      "number": "093/078",
+      "source_details": [
+       {
+        "family": "cardstop-hk",
+        "independence_group": "cardstop-hk",
+        "origin": "retailer card list; upstream unverified",
+        "source": "cardstop"
+       },
+       {
+        "family": "fuji-card-shop",
+        "independence_group": "fuji-serebii-derived",
+        "origin": "retailer card list; M7 image filenames indicate Serebii-derived images",
+        "source": "fuji"
+       }
+      ],
+      "sources": [
+       "cardstop",
+       "fuji"
+      ],
+      "status": "provisional"
+     },
+     "m7-094": {
+      "number": "094/078",
+      "source_details": [
+       {
+        "family": "cardstop-hk",
+        "independence_group": "cardstop-hk",
+        "origin": "retailer card list; upstream unverified",
+        "source": "cardstop"
+       },
+       {
+        "family": "fuji-card-shop",
+        "independence_group": "fuji-serebii-derived",
+        "origin": "retailer card list; M7 image filenames indicate Serebii-derived images",
+        "source": "fuji"
+       }
+      ],
+      "sources": [
+       "cardstop",
+       "fuji"
+      ],
+      "status": "provisional"
+     },
+     "m7-095": {
+      "number": "095/078",
+      "source_details": [
+       {
+        "family": "cardstop-hk",
+        "independence_group": "cardstop-hk",
+        "origin": "retailer card list; upstream unverified",
+        "source": "cardstop"
+       },
+       {
+        "family": "fuji-card-shop",
+        "independence_group": "fuji-serebii-derived",
+        "origin": "retailer card list; M7 image filenames indicate Serebii-derived images",
+        "source": "fuji"
+       }
+      ],
+      "sources": [
+       "cardstop",
+       "fuji"
+      ],
+      "status": "provisional"
+     },
+     "m7-096": {
+      "number": "096/078",
+      "source_details": [
+       {
+        "family": "cardstop-hk",
+        "independence_group": "cardstop-hk",
+        "origin": "retailer card list; upstream unverified",
+        "source": "cardstop"
+       },
+       {
+        "family": "fuji-card-shop",
+        "independence_group": "fuji-serebii-derived",
+        "origin": "retailer card list; M7 image filenames indicate Serebii-derived images",
+        "source": "fuji"
+       }
+      ],
+      "sources": [
+       "cardstop",
+       "fuji"
+      ],
+      "status": "provisional"
+     },
+     "m7-097": {
+      "number": "097/078",
+      "source_details": [
+       {
+        "family": "cardstop-hk",
+        "independence_group": "cardstop-hk",
+        "origin": "retailer card list; upstream unverified",
+        "source": "cardstop"
+       },
+       {
+        "family": "fuji-card-shop",
+        "independence_group": "fuji-serebii-derived",
+        "origin": "retailer card list; M7 image filenames indicate Serebii-derived images",
+        "source": "fuji"
+       }
+      ],
+      "sources": [
+       "cardstop",
+       "fuji"
+      ],
+      "status": "provisional"
+     },
+     "m7-098": {
+      "number": "098/078",
+      "source_details": [
+       {
+        "family": "cardstop-hk",
+        "independence_group": "cardstop-hk",
+        "origin": "retailer card list; upstream unverified",
+        "source": "cardstop"
+       },
+       {
+        "family": "fuji-card-shop",
+        "independence_group": "fuji-serebii-derived",
+        "origin": "retailer card list; M7 image filenames indicate Serebii-derived images",
+        "source": "fuji"
+       }
+      ],
+      "sources": [
+       "cardstop",
+       "fuji"
+      ],
+      "status": "provisional"
+     },
+     "m7-099": {
+      "number": "099/078",
+      "source_details": [
+       {
+        "family": "cardstop-hk",
+        "independence_group": "cardstop-hk",
+        "origin": "retailer card list; upstream unverified",
+        "source": "cardstop"
+       },
+       {
+        "family": "fuji-card-shop",
+        "independence_group": "fuji-serebii-derived",
+        "origin": "retailer card list; M7 image filenames indicate Serebii-derived images",
+        "source": "fuji"
+       }
+      ],
+      "sources": [
+       "cardstop",
+       "fuji"
+      ],
+      "status": "provisional"
+     },
+     "m7-100": {
+      "number": "100/078",
+      "source_details": [
+       {
+        "family": "cardstop-hk",
+        "independence_group": "cardstop-hk",
+        "origin": "retailer card list; upstream unverified",
+        "source": "cardstop"
+       },
+       {
+        "family": "fuji-card-shop",
+        "independence_group": "fuji-serebii-derived",
+        "origin": "retailer card list; M7 image filenames indicate Serebii-derived images",
+        "source": "fuji"
+       }
+      ],
+      "sources": [
+       "cardstop",
+       "fuji"
+      ],
+      "status": "provisional"
+     },
+     "m7-101": {
+      "number": "101/078",
+      "source_details": [
+       {
+        "family": "cardstop-hk",
+        "independence_group": "cardstop-hk",
+        "origin": "retailer card list; upstream unverified",
+        "source": "cardstop"
+       },
+       {
+        "family": "fuji-card-shop",
+        "independence_group": "fuji-serebii-derived",
+        "origin": "retailer card list; M7 image filenames indicate Serebii-derived images",
+        "source": "fuji"
+       }
+      ],
+      "sources": [
+       "cardstop",
+       "fuji"
+      ],
+      "status": "provisional"
+     },
+     "m7-102": {
+      "number": "102/078",
+      "source_details": [
+       {
+        "family": "cardstop-hk",
+        "independence_group": "cardstop-hk",
+        "origin": "retailer card list; upstream unverified",
+        "source": "cardstop"
+       },
+       {
+        "family": "fuji-card-shop",
+        "independence_group": "fuji-serebii-derived",
+        "origin": "retailer card list; M7 image filenames indicate Serebii-derived images",
+        "source": "fuji"
+       }
+      ],
+      "sources": [
+       "cardstop",
+       "fuji"
+      ],
+      "status": "provisional"
+     },
+     "m7-103": {
+      "number": "103/078",
+      "source_details": [
+       {
+        "family": "cardstop-hk",
+        "independence_group": "cardstop-hk",
+        "origin": "retailer card list; upstream unverified",
+        "source": "cardstop"
+       },
+       {
+        "family": "fuji-card-shop",
+        "independence_group": "fuji-serebii-derived",
+        "origin": "retailer card list; M7 image filenames indicate Serebii-derived images",
+        "source": "fuji"
+       }
+      ],
+      "sources": [
+       "cardstop",
+       "fuji"
+      ],
+      "status": "provisional"
+     },
+     "m7-104": {
+      "number": "104/078",
+      "source_details": [
+       {
+        "family": "cardstop-hk",
+        "independence_group": "cardstop-hk",
+        "origin": "retailer card list; upstream unverified",
+        "source": "cardstop"
+       },
+       {
+        "family": "fuji-card-shop",
+        "independence_group": "fuji-serebii-derived",
+        "origin": "retailer card list; M7 image filenames indicate Serebii-derived images",
+        "source": "fuji"
+       }
+      ],
+      "sources": [
+       "cardstop",
+       "fuji"
+      ],
+      "status": "provisional"
+     },
+     "m7-105": {
+      "number": "105/078",
+      "source_details": [
+       {
+        "family": "cardstop-hk",
+        "independence_group": "cardstop-hk",
+        "origin": "retailer card list; upstream unverified",
+        "source": "cardstop"
+       },
+       {
+        "family": "fuji-card-shop",
+        "independence_group": "fuji-serebii-derived",
+        "origin": "retailer card list; M7 image filenames indicate Serebii-derived images",
+        "source": "fuji"
+       }
+      ],
+      "sources": [
+       "cardstop",
+       "fuji"
+      ],
+      "status": "provisional"
+     },
+     "m7-106": {
+      "number": "106/078",
+      "source_details": [
+       {
+        "family": "cardstop-hk",
+        "independence_group": "cardstop-hk",
+        "origin": "retailer card list; upstream unverified",
+        "source": "cardstop"
+       },
+       {
+        "family": "fuji-card-shop",
+        "independence_group": "fuji-serebii-derived",
+        "origin": "retailer card list; M7 image filenames indicate Serebii-derived images",
+        "source": "fuji"
+       }
+      ],
+      "sources": [
+       "cardstop",
+       "fuji"
+      ],
+      "status": "provisional"
+     },
+     "m7-107": {
+      "number": "107/078",
+      "source_details": [
+       {
+        "family": "cardstop-hk",
+        "independence_group": "cardstop-hk",
+        "origin": "retailer card list; upstream unverified",
+        "source": "cardstop"
+       },
+       {
+        "family": "fuji-card-shop",
+        "independence_group": "fuji-serebii-derived",
+        "origin": "retailer card list; M7 image filenames indicate Serebii-derived images",
+        "source": "fuji"
+       }
+      ],
+      "sources": [
+       "cardstop",
+       "fuji"
+      ],
+      "status": "provisional"
+     },
+     "m7-108": {
+      "number": "108/078",
+      "source_details": [
+       {
+        "family": "cardstop-hk",
+        "independence_group": "cardstop-hk",
+        "origin": "retailer card list; upstream unverified",
+        "source": "cardstop"
+       },
+       {
+        "family": "fuji-card-shop",
+        "independence_group": "fuji-serebii-derived",
+        "origin": "retailer card list; M7 image filenames indicate Serebii-derived images",
+        "source": "fuji"
+       }
+      ],
+      "sources": [
+       "cardstop",
+       "fuji"
+      ],
+      "status": "provisional"
+     },
+     "m7-109": {
+      "number": "109/078",
+      "source_details": [
+       {
+        "family": "cardstop-hk",
+        "independence_group": "cardstop-hk",
+        "origin": "retailer card list; upstream unverified",
+        "source": "cardstop"
+       },
+       {
+        "family": "fuji-card-shop",
+        "independence_group": "fuji-serebii-derived",
+        "origin": "retailer card list; M7 image filenames indicate Serebii-derived images",
+        "source": "fuji"
+       }
+      ],
+      "sources": [
+       "cardstop",
+       "fuji"
+      ],
+      "status": "provisional"
+     },
+     "m7-110": {
+      "number": "110/078",
+      "source_details": [
+       {
+        "family": "cardstop-hk",
+        "independence_group": "cardstop-hk",
+        "origin": "retailer card list; upstream unverified",
+        "source": "cardstop"
+       },
+       {
+        "family": "fuji-card-shop",
+        "independence_group": "fuji-serebii-derived",
+        "origin": "retailer card list; M7 image filenames indicate Serebii-derived images",
+        "source": "fuji"
+       }
+      ],
+      "sources": [
+       "cardstop",
+       "fuji"
+      ],
+      "status": "provisional"
+     },
+     "m7-111": {
+      "number": "111/078",
+      "source_details": [
+       {
+        "family": "cardstop-hk",
+        "independence_group": "cardstop-hk",
+        "origin": "retailer card list; upstream unverified",
+        "source": "cardstop"
+       },
+       {
+        "family": "fuji-card-shop",
+        "independence_group": "fuji-serebii-derived",
+        "origin": "retailer card list; M7 image filenames indicate Serebii-derived images",
+        "source": "fuji"
+       }
+      ],
+      "sources": [
+       "cardstop",
+       "fuji"
+      ],
+      "status": "provisional"
+     },
+     "m7-112": {
+      "number": "112/078",
+      "source_details": [
+       {
+        "family": "cardstop-hk",
+        "independence_group": "cardstop-hk",
+        "origin": "retailer card list; upstream unverified",
+        "source": "cardstop"
+       },
+       {
+        "family": "fuji-card-shop",
+        "independence_group": "fuji-serebii-derived",
+        "origin": "retailer card list; M7 image filenames indicate Serebii-derived images",
+        "source": "fuji"
+       }
+      ],
+      "sources": [
+       "cardstop",
+       "fuji"
+      ],
+      "status": "provisional"
+     },
+     "m7-113": {
+      "number": "113/078",
+      "source_details": [
+       {
+        "family": "pokemon-card-official",
+        "independence_group": "pokemon-card-official",
+        "origin": "official",
+        "source": "official"
+       },
+       {
+        "family": "fuji-card-shop",
+        "independence_group": "fuji-serebii-derived",
+        "origin": "retailer card list; M7 image filenames indicate Serebii-derived images",
+        "source": "fuji"
+       },
+       {
+        "family": "cardstop-hk",
+        "independence_group": "cardstop-hk",
+        "origin": "retailer card list; upstream unverified",
+        "source": "cardstop"
+       }
+      ],
+      "sources": [
+       "official",
+       "fuji",
+       "cardstop"
+      ],
+      "status": "confirmed"
+     },
+     "m7-114": {
+      "number": "114/078",
+      "source_details": [
+       {
+        "family": "cardstop-hk",
+        "independence_group": "cardstop-hk",
+        "origin": "retailer card list; upstream unverified",
+        "source": "cardstop"
+       },
+       {
+        "family": "fuji-card-shop",
+        "independence_group": "fuji-serebii-derived",
+        "origin": "retailer card list; M7 image filenames indicate Serebii-derived images",
+        "source": "fuji"
+       }
+      ],
+      "sources": [
+       "cardstop",
+       "fuji"
+      ],
+      "status": "provisional"
+     }
+    },
+    "code": "M7",
+    "events": [
+     {
+      "at": "2026-12-16T18:21:00+09:00",
+      "done_at": "2026-12-16T18:21:00+09:00",
+      "kind": "announcement"
+     },
+     {
+      "at": "2026-11-20T09:00:00+09:00",
+      "done_at": "2026-12-16T18:21:00+09:00",
+      "kind": "card_list_expected"
+     },
+     {
+      "at": "2026-11-27T09:00:00+09:00",
+      "done_at": "2026-12-16T18:21:00+09:00",
+      "kind": "release"
+     },
+     {
+      "at": "2026-11-30T09:00:00+09:00",
+      "done_at": "2026-12-16T18:21:00+09:00",
+      "kind": "release_plus_3d"
+     },
+     {
+      "at": "2026-12-04T09:00:00+09:00",
+      "done_at": "2026-12-16T18:21:00+09:00",
+      "kind": "release_plus_7d"
+     },
+     {
+      "at": "2026-12-27T09:00:00+09:00",
+      "done_at": null,
+      "kind": "release_plus_30d"
+     },
+     {
+      "at": "2027-02-25T09:00:00+09:00",
+      "done_at": null,
+      "kind": "release_plus_90d"
+     }
+    ],
+    "image_provenance": {
+     "direct_link_permission": "not confirmed; Fuji terms restrict reproducing/exploiting site portions without express written permission",
+     "secret_079_112_and_114": "Fuji Card Shop URLs; filenames contain serebii and indicate Serebii-derived images",
+     "secret_113": "Fuji-hosted Japanese official-derived webp",
+     "secret_36_host": "www.fujicardshop.com",
+     "visual_check": "not completed in this environment; image fetch returned no readable/visual content to the agent"
+    },
+    "last_observed_at": "2026-12-16T18:21:00+09:00",
+    "name": "ハドウシーカー",
+    "official_total": 78,
+    "product": {
+     "cards_per_pack": 5,
+     "code": "M7",
+     "id": "m7",
+     "kind": "拡張パック",
+     "name": "ハドウシーカー",
+     "pack_list_price": 200,
+     "release": "2026-11-27",
+     "series": "MEGA",
+     "url": "https://www.pokemon-card.com/ex/m7/"
+    },
+    "release": "2026-11-27",
+    "retry_after": null,
+    "source_counts": {
+     "cardstop": 114,
+     "fuji": 114
+    },
+    "source_urls": {
+     "fuji": "https://www.fujicardshop.com/card-lists/aura-seeker/"
+    },
+    "status": "ingesting"
+   }
+  }
+ }
+}

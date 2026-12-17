@@ -1,0 +1,58 @@
+{
+ "last_checked_at": null,
+ "titles": {
+  "onepiece": {
+   "alert_needed": false,
+   "alert_reasons": [],
+   "armed": false,
+   "dry_run_requested": false,
+   "last_applied_at": null,
+   "last_dry_run": null,
+   "last_dry_run_at": null,
+   "last_observed_at": null,
+   "last_observed_product_count": null,
+   "last_success_at": null,
+   "last_updated_at": null,
+   "manual_alerts": [],
+   "official_product_count": null,
+   "pending_milestones": [],
+   "recent_runs": [],
+   "skip": {
+    "consecutive_count": 0,
+    "duration_seconds": 0,
+    "last_at": null,
+    "last_counted_at": null,
+    "milestone_keys": [],
+    "reason": null,
+    "since": null
+   }
+  },
+  "pokemon": {
+   "alert_needed": false,
+   "alert_reasons": [],
+   "armed": false,
+   "dry_run_requested": false,
+   "last_applied_at": null,
+   "last_dry_run": null,
+   "last_dry_run_at": null,
+   "last_observed_at": null,
+   "last_observed_product_count": null,
+   "last_success_at": null,
+   "last_updated_at": null,
+   "manual_alerts": [],
+   "official_product_count": null,
+   "pending_milestones": [],
+   "recent_runs": [],
+   "skip": {
+    "consecutive_count": 0,
+    "duration_seconds": 0,
+    "last_at": null,
+    "last_counted_at": null,
+    "milestone_keys": [],
+    "reason": null,
+    "since": null
+   }
+  }
+ },
+ "version": 1
+}
