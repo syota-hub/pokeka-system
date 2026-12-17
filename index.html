@@ -75,6 +75,9 @@
   .urgent-badge{display:inline-block; font-size:11px; font-weight:800; padding:2px 8px; border-radius:999px;
     background:var(--minus); color:#fff; margin-left:6px; vertical-align:2px}
   .urgent-badge.tomorrow{background:var(--accent); color:#191900}
+  .ingest-status{font-size:11px; color:var(--muted); padding:2px 2px 8px; line-height:1.5}
+  .ingest-status:empty{display:none}
+  .ingest-status .ingest-alert{color:var(--accent); overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -93,6 +96,7 @@
   <button data-view="packs">バラパック</button>
 </nav>
 <main>
+  <div id="ingest-status" class="ingest-status" aria-live="polite"></div>
   <!-- ホーム -->
   <section id="view-home">
     <div class="card">
@@ -1247,9 +1251,68 @@ document.getElementById("btn-export").addEventListener("click", exportBackup);
 document.getElementById("btn-import").addEventListener("click", ()=> document.getElementById("file-import").click());
 document.getElementById("file-import").addEventListener("change", e=>{ importBackup(e.target.files[0]); e.target.value = ""; });
 
+/* ============ 新弾取り込みの更新日時（小さな状態表示） ============ */
+/* ユーザー指定 2026-12-17：タイトルごとに「更新した日付と時間」を小さく表示する。
+   出すのは last_updated_at（武装中に実データが変わった時刻）だけ。観測して
+   変更が無かった時刻・ドライラン時刻は更新日時として出さない。更新実績が
+   無ければ「未更新」。長期間止まった alert のときだけ理由を1行添える。
+   状態ファイルが無い・壊れている・取得失敗でも何も出さず、アプリは止めない */
+function ingestFmtJst(v){
+  if (typeof v !== "string" || !v) return null;
+  const d = new Date(v);
+  if (isNaN(d.getTime())) return null;
+  const j = new Date(d.getTime() + 9 * 3600000);   // 端末のTZによらず日本時間
+  const p = n => String(n).padStart(2, "0");
+  return j.getUTCFullYear() + "/" + p(j.getUTCMonth() + 1) + "/" + p(j.getUTCDate())
+    + " " + p(j.getUTCHours()) + ":" + p(j.getUTCMinutes());
+}
+function ingestAlertText(label, t){
+  const known = {
+    milestone_skips_consecutive_2_or_more: "節目の取り込みを2回以上見送り中",
+    skip_continuing_7_days_or_more: "7日以上見送り中",
+    manual_confirmation_required: "手動確認が必要"
+  };
+  const reasons = (Array.isArray(t.alert_reasons) ? t.alert_reasons : [])
+    .map(r => known[r] || String(r)).filter(Boolean);
+  if (Array.isArray(t.manual_alerts) && t.manual_alerts.length
+      && !reasons.includes(known.manual_confirmation_required))
+    reasons.push(known.manual_confirmation_required);
+  let detail = t.skip && typeof t.skip.reason === "string" ? t.skip.reason.trim() : "";
+  if (detail.length > 80) detail = detail.slice(0, 80) + "…";
+  const body = reasons.join("・") || "取り込みが止まっています";
+  return label + "：" + body + (detail ? "（" + detail + "）" : "");
+}
+function renderIngestStatus(data){
+  const el = document.getElementById("ingest-status");
+  if (!el) return;
+  const titles = data && typeof data === "object" && data.titles
+    && typeof data.titles === "object" ? data.titles : null;
+  if (!titles || (!titles.pokemon && !titles.onepiece)){ el.innerHTML = ""; return; }
+  const parts = [], alerts = [];
+  for (const [key, label] of [["pokemon", "ポケカ"], ["onepiece", "ワンピース"]]){
+    const t = titles[key] && typeof titles[key] === "object" ? titles[key] : {};
+    parts.push(label + " " + (ingestFmtJst(t.last_updated_at) || "未更新"));
+    if (t.alert_needed === true) alerts.push(ingestAlertText(label, t));
+  }
+  const checked = typeof data.last_checked_at === "string" ? new Date(data.last_checked_at) : null;
+  if (checked && !isNaN(checked.getTime()) && Date.now() - checked.getTime() >= 2 * 86400000)
+    alerts.push("自動確認が2日以上止まっています（最終確認 " + ingestFmtJst(data.last_checked_at) + "）");
+  el.innerHTML = esc("新弾更新 " + parts.join(" ／ "))
+    + alerts.map(a => '<div class="ingest-alert">' + esc(a) + "</div>").join("");
+}
+async function loadIngestStatus(){
+  try{
+    /* 古いキャッシュを読み続けないよう毎回取り直す（小さいファイルのみ） */
+    const r = await fetch("data/ingest-status.json?t=" + Date.now(), {cache: "no-store"});
+    if (!r.ok) throw 0;
+    renderIngestStatus(await r.json());
+  }catch(e){ renderIngestStatus(null); }
+}
+
 /* ============ 初期化 ============ */
 (async ()=>{
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+  loadIngestStatus();   // 本体読み込みを待たせない。失敗しても表示なしで継続
   await loadData();
   fillMaster(); fillAreas();
   takeSnapshot();
