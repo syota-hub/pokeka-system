@@ -10,7 +10,7 @@
    "last_dry_run": {
     "alerts": [],
     "armed": false,
-    "checked_at": "2026-12-17T10:37:25.799055+09:00",
+    "checked_at": "2026-12-18T10:37:35.811967+09:00",
     "dry_run": true,
     "fetched": [
      "https://www.onepiece-cardgame.com/products/",
@@ -92,7 +92,7 @@
     ],
     "id_mappings": [],
     "images_filled": 34,
-    "known_product_count": null,
+    "known_product_count": 6,
     "new_sets": [
      "ST37",
      "ST38"
@@ -186,6 +186,10 @@
       "kind": "release-2d"
      },
      {
+      "code": "ST37",
+      "kind": "release-1d"
+     },
+     {
       "code": "ST38",
       "kind": "release-14d"
      },
@@ -196,6 +200,10 @@
      {
       "code": "ST38",
       "kind": "release-2d"
+     },
+     {
+      "code": "ST38",
+      "kind": "release-1d"
      }
     ],
     "planned_changes": {
@@ -655,12 +663,14 @@
        "ST37": [
         "release-14d",
         "release-7d",
-        "release-2d"
+        "release-2d",
+        "release-1d"
        ],
        "ST38": [
         "release-14d",
         "release-7d",
-        "release-2d"
+        "release-2d",
+        "release-1d"
        ]
       },
       "type": "milestone"
@@ -671,10 +681,10 @@
     ],
     "warnings": []
    },
-   "last_dry_run_at": "2026-12-17T10:37:25+09:00",
-   "last_observed_at": "2026-12-17T10:37:25+09:00",
+   "last_dry_run_at": "2026-12-18T10:37:35+09:00",
+   "last_observed_at": "2026-12-18T10:37:35+09:00",
    "last_observed_product_count": 6,
-   "last_success_at": "2026-12-17T10:37:25+09:00",
+   "last_success_at": "2026-12-18T10:37:35+09:00",
    "last_updated_at": null,
    "manual_alerts": [],
    "official_product_count": 6,
@@ -728,6 +738,10 @@
      "kind": "release-2d"
     },
     {
+     "code": "ST37",
+     "kind": "release-1d"
+    },
+    {
      "code": "ST38",
      "kind": "release-14d"
     },
@@ -738,6 +752,10 @@
     {
      "code": "ST38",
      "kind": "release-2d"
+    },
+    {
+     "code": "ST38",
+     "kind": "release-1d"
     }
    ],
    "recent_runs": [
@@ -865,6 +883,141 @@
       }
      ],
      "warnings": []
+    },
+    {
+     "alerts": [],
+     "at": "2026-12-18T10:37:35+09:00",
+     "dry_run": true,
+     "id_mappings": [],
+     "images_filled": 34,
+     "known_product_count": 6,
+     "new_sets": [
+      "ST37",
+      "ST38"
+     ],
+     "new_singles": 34,
+     "official_product_count": 6,
+     "pending_milestones": [
+      {
+       "code": "OP18",
+       "kind": "release-14d"
+      },
+      {
+       "code": "OP18",
+       "kind": "release-7d"
+      },
+      {
+       "code": "OP18",
+       "kind": "release-2d"
+      },
+      {
+       "code": "OP18",
+       "kind": "release-1d"
+      },
+      {
+       "code": "OP18",
+       "kind": "release"
+      },
+      {
+       "code": "OP18",
+       "kind": "release+1d"
+      },
+      {
+       "code": "OP18",
+       "kind": "release+3d"
+      },
+      {
+       "code": "OP18",
+       "kind": "release+7d"
+      },
+      {
+       "code": "OP18",
+       "kind": "release+14d"
+      },
+      {
+       "code": "ST37",
+       "kind": "release-14d"
+      },
+      {
+       "code": "ST37",
+       "kind": "release-7d"
+      },
+      {
+       "code": "ST37",
+       "kind": "release-2d"
+      },
+      {
+       "code": "ST37",
+       "kind": "release-1d"
+      },
+      {
+       "code": "ST38",
+       "kind": "release-14d"
+      },
+      {
+       "code": "ST38",
+       "kind": "release-7d"
+      },
+      {
+       "code": "ST38",
+       "kind": "release-2d"
+      },
+      {
+       "code": "ST38",
+       "kind": "release-1d"
+      }
+     ],
+     "status": "ok",
+     "triggers": [
+      {
+       "codes": [
+        "EB06",
+        "OP18",
+        "OP19",
+        "PEB01",
+        "ST37",
+        "ST38"
+       ],
+       "type": "product_change"
+      },
+      {
+       "codes": [
+        "OP18",
+        "ST37",
+        "ST38"
+       ],
+       "milestones": {
+        "OP18": [
+         "release-14d",
+         "release-7d",
+         "release-2d",
+         "release-1d",
+         "release",
+         "release+1d",
+         "release+3d",
+         "release+7d",
+         "release+14d"
+        ],
+        "ST37": [
+         "release-14d",
+         "release-7d",
+         "release-2d",
+         "release-1d"
+        ],
+        "ST38": [
+         "release-14d",
+         "release-7d",
+         "release-2d",
+         "release-1d"
+        ]
+       },
+       "type": "milestone"
+      },
+      {
+       "type": "inventory"
+      }
+     ],
+     "warnings": []
     }
    ],
    "skip": {
@@ -887,7 +1040,7 @@
     "added": [],
     "alerts": [],
     "armed": false,
-    "at": "2026-12-17T10:37:25+09:00",
+    "at": "2026-12-18T10:37:35+09:00",
     "dry_run": true,
     "errors": [
      "official product list parsed 0 products; keeping existing"
@@ -907,8 +1060,8 @@
     "trigger": null,
     "warnings": []
    },
-   "last_dry_run_at": "2026-12-17T10:37:25+09:00",
-   "last_observed_at": "2026-12-17T10:37:25+09:00",
+   "last_dry_run_at": "2026-12-18T10:37:35+09:00",
+   "last_observed_at": "2026-12-18T10:37:35+09:00",
    "last_observed_product_count": 0,
    "last_success_at": null,
    "last_updated_at": null,
@@ -934,13 +1087,32 @@
      "status": "skipped_safety",
      "trigger": null,
      "warnings": []
+    },
+    {
+     "added_count": 0,
+     "alerts": [],
+     "at": "2026-12-18T10:37:35+09:00",
+     "dry_run": true,
+     "errors": [
+      "official product list parsed 0 products; keeping existing"
+     ],
+     "filled_count": 0,
+     "id_mappings": [],
+     "known_product_count": null,
+     "official_product_count": 0,
+     "pending_milestones": [],
+     "products_count": 0,
+     "rejected_count": 0,
+     "status": "skipped_safety",
+     "trigger": null,
+     "warnings": []
     }
    ],
    "skip": {
-    "consecutive_count": 1,
-    "duration_seconds": 0,
-    "last_at": "2026-12-17T10:37:25+09:00",
-    "last_counted_at": "2026-12-17T10:37:25+09:00",
+    "consecutive_count": 2,
+    "duration_seconds": 86410,
+    "last_at": "2026-12-18T10:37:35+09:00",
+    "last_counted_at": "2026-12-18T10:37:35+09:00",
     "milestone_keys": [],
     "reason": "official product list parsed 0 products; keeping existing",
     "since": "2026-12-17T10:37:25+09:00"
