@@ -10,7 +10,7 @@
    "last_dry_run": {
     "alerts": [],
     "armed": false,
-    "checked_at": "2026-12-18T10:37:35.811967+09:00",
+    "checked_at": "2026-12-19T11:59:46.741699+09:00",
     "dry_run": true,
     "fetched": [
      "https://www.onepiece-cardgame.com/products/",
@@ -23,75 +23,143 @@
      "https://www.onepiece-cardgame.com/cardlist/?series=550901",
      "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-001_JP.webp",
      "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-001.png",
+     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-001_p1_JP.webp",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-001_p1.png",
      "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-002_JP.webp",
      "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-002.png",
+     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-002_p1_JP.webp",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-002_p1.png",
      "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-003_JP.webp",
      "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-003.png",
+     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-003_p1_JP.webp",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-003_p1.png",
      "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-004_JP.webp",
      "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-004.png",
+     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-004_p1_JP.webp",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-004_p1.png",
      "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-005_JP.webp",
      "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-005.png",
+     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-005_p1_JP.webp",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-005_p1.png",
      "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-006_JP.webp",
      "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-006.png",
+     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-006_p1_JP.webp",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-006_p1.png",
      "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-007_JP.webp",
      "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-007.png",
+     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-007_p1_JP.webp",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-007_p1.png",
      "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-008_JP.webp",
      "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-008.png",
+     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-008_p1_JP.webp",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-008_p1.png",
      "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-009_JP.webp",
      "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-009.png",
+     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-009_p1_JP.webp",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-009_p1.png",
      "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-010_JP.webp",
      "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-010.png",
+     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-010_p1_JP.webp",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-010_p1.png",
      "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-011_JP.webp",
      "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-011.png",
+     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-011_p1_JP.webp",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-011_p1.png",
      "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-012_JP.webp",
      "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-012.png",
+     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-012_p1_JP.webp",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-012_p1.png",
      "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-013_JP.webp",
      "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-013.png",
+     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-013_p1_JP.webp",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-013_p1.png",
      "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-014_JP.webp",
      "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-014.png",
+     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-014_p1_JP.webp",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-014_p1.png",
      "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-015_JP.webp",
      "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-015.png",
+     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-015_p1_JP.webp",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-015_p1.png",
      "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-016_JP.webp",
      "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-016.png",
+     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-016_p1_JP.webp",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-016_p1.png",
      "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-017_JP.webp",
      "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-017.png",
+     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-017_p1_JP.webp",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-017_p1.png",
      "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-001_JP.webp",
      "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-001.png",
+     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-001_p1_JP.webp",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-001_p1.png",
      "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-002_JP.webp",
      "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-002.png",
+     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-002_p1_JP.webp",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-002_p1.png",
      "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-003_JP.webp",
      "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-003.png",
+     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-003_p1_JP.webp",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-003_p1.png",
      "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-004_JP.webp",
      "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-004.png",
+     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-004_p1_JP.webp",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-004_p1.png",
      "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-005_JP.webp",
      "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-005.png",
+     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-005_p1_JP.webp",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-005_p1.png",
      "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-006_JP.webp",
      "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-006.png",
+     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-006_p1_JP.webp",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-006_p1.png",
      "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-007_JP.webp",
      "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-007.png",
+     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-007_p1_JP.webp",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-007_p1.png",
      "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-008_JP.webp",
      "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-008.png",
+     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-008_p1_JP.webp",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-008_p1.png",
      "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-009_JP.webp",
      "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-009.png",
+     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-009_p1_JP.webp",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-009_p1.png",
      "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-010_JP.webp",
      "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-010.png",
+     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-010_p1_JP.webp",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-010_p1.png",
      "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-011_JP.webp",
      "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-011.png",
+     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-011_p1_JP.webp",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-011_p1.png",
      "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-012_JP.webp",
      "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-012.png",
+     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-012_p1_JP.webp",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-012_p1.png",
      "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-013_JP.webp",
      "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-013.png",
+     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-013_p1_JP.webp",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-013_p1.png",
      "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-014_JP.webp",
      "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-014.png",
+     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-014_p1_JP.webp",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-014_p1.png",
      "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-015_JP.webp",
      "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-015.png",
+     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-015_p1_JP.webp",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-015_p1.png",
      "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-016_JP.webp",
      "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-016.png",
+     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-016_p1_JP.webp",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-016_p1.png",
      "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-017_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-017.png"
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-017.png",
+     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-017_p1_JP.webp",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-017_p1.png"
     ],
     "id_mappings": [],
-    "images_filled": 34,
+    "images_filled": 68,
     "known_product_count": 6,
     "new_sets": [
      "ST37",
@@ -99,41 +167,75 @@
     ],
     "new_single_ids": [
      "st37-001",
+     "st37-001~st37~parallel~art-a",
      "st37-002",
+     "st37-002~st37~parallel~art-a",
      "st37-003",
+     "st37-003~st37~parallel~art-a",
      "st37-004",
+     "st37-004~st37~parallel~art-a",
      "st37-005",
+     "st37-005~st37~parallel~art-a",
      "st37-006",
+     "st37-006~st37~parallel~art-a",
      "st37-007",
+     "st37-007~st37~parallel~art-a",
      "st37-008",
+     "st37-008~st37~parallel~art-a",
      "st37-009",
+     "st37-009~st37~parallel~art-a",
      "st37-010",
+     "st37-010~st37~parallel~art-a",
      "st37-011",
+     "st37-011~st37~parallel~art-a",
      "st37-012",
+     "st37-012~st37~parallel~art-a",
      "st37-013",
+     "st37-013~st37~parallel~art-a",
      "st37-014",
+     "st37-014~st37~parallel~art-a",
      "st37-015",
+     "st37-015~st37~parallel~art-a",
      "st37-016",
+     "st37-016~st37~parallel~art-a",
      "st37-017",
+     "st37-017~st37~parallel~art-a",
      "st38-001",
+     "st38-001~st38~parallel~art-a",
      "st38-002",
+     "st38-002~st38~parallel~art-a",
      "st38-003",
+     "st38-003~st38~parallel~art-a",
      "st38-004",
+     "st38-004~st38~parallel~art-a",
      "st38-005",
+     "st38-005~st38~parallel~art-a",
      "st38-006",
+     "st38-006~st38~parallel~art-a",
      "st38-007",
+     "st38-007~st38~parallel~art-a",
      "st38-008",
+     "st38-008~st38~parallel~art-a",
      "st38-009",
+     "st38-009~st38~parallel~art-a",
      "st38-010",
+     "st38-010~st38~parallel~art-a",
      "st38-011",
+     "st38-011~st38~parallel~art-a",
      "st38-012",
+     "st38-012~st38~parallel~art-a",
      "st38-013",
+     "st38-013~st38~parallel~art-a",
      "st38-014",
+     "st38-014~st38~parallel~art-a",
      "st38-015",
+     "st38-015~st38~parallel~art-a",
      "st38-016",
-     "st38-017"
+     "st38-016~st38~parallel~art-a",
+     "st38-017",
+     "st38-017~st38~parallel~art-a"
     ],
-    "new_singles": 34,
+    "new_singles": 68,
     "official_product_count": 6,
     "pending_images": 0,
     "pending_milestones": [
@@ -190,6 +292,10 @@
       "kind": "release-1d"
      },
      {
+      "code": "ST37",
+      "kind": "release"
+     },
+     {
       "code": "ST38",
       "kind": "release-14d"
      },
@@ -204,6 +310,10 @@
      {
       "code": "ST38",
       "kind": "release-1d"
+     },
+     {
+      "code": "ST38",
+      "kind": "release"
      }
     ],
     "planned_changes": {
@@ -212,39 +322,73 @@
      "existing_records_rewritten": [],
      "image_filled_ids": [
       "st37-001",
+      "st37-001~st37~parallel~art-a",
       "st37-002",
+      "st37-002~st37~parallel~art-a",
       "st37-003",
+      "st37-003~st37~parallel~art-a",
       "st37-004",
+      "st37-004~st37~parallel~art-a",
       "st37-005",
+      "st37-005~st37~parallel~art-a",
       "st37-006",
+      "st37-006~st37~parallel~art-a",
       "st37-007",
+      "st37-007~st37~parallel~art-a",
       "st37-008",
+      "st37-008~st37~parallel~art-a",
       "st37-009",
+      "st37-009~st37~parallel~art-a",
       "st37-010",
+      "st37-010~st37~parallel~art-a",
       "st37-011",
+      "st37-011~st37~parallel~art-a",
       "st37-012",
+      "st37-012~st37~parallel~art-a",
       "st37-013",
+      "st37-013~st37~parallel~art-a",
       "st37-014",
+      "st37-014~st37~parallel~art-a",
       "st37-015",
+      "st37-015~st37~parallel~art-a",
       "st37-016",
+      "st37-016~st37~parallel~art-a",
       "st37-017",
+      "st37-017~st37~parallel~art-a",
       "st38-001",
+      "st38-001~st38~parallel~art-a",
       "st38-002",
+      "st38-002~st38~parallel~art-a",
       "st38-003",
+      "st38-003~st38~parallel~art-a",
       "st38-004",
+      "st38-004~st38~parallel~art-a",
       "st38-005",
+      "st38-005~st38~parallel~art-a",
       "st38-006",
+      "st38-006~st38~parallel~art-a",
       "st38-007",
+      "st38-007~st38~parallel~art-a",
       "st38-008",
+      "st38-008~st38~parallel~art-a",
       "st38-009",
+      "st38-009~st38~parallel~art-a",
       "st38-010",
+      "st38-010~st38~parallel~art-a",
       "st38-011",
+      "st38-011~st38~parallel~art-a",
       "st38-012",
+      "st38-012~st38~parallel~art-a",
       "st38-013",
+      "st38-013~st38~parallel~art-a",
       "st38-014",
+      "st38-014~st38~parallel~art-a",
       "st38-015",
+      "st38-015~st38~parallel~art-a",
       "st38-016",
-      "st38-017"
+      "st38-016~st38~parallel~art-a",
+      "st38-017",
+      "st38-017~st38~parallel~art-a"
      ],
      "new_sets": [
       "ST37",
@@ -265,6 +409,17 @@
       {
        "existing_id_collision": false,
        "existing_record_rewritten": false,
+       "id": "st37-001~st37~parallel~art-a",
+       "key": "art-a",
+       "number": "ST37-001",
+       "printing": "ST37",
+       "reprint": false,
+       "rowid": "ST37-001_p1",
+       "variant": "parallel"
+      },
+      {
+       "existing_id_collision": false,
+       "existing_record_rewritten": false,
        "id": "st37-002",
        "key": null,
        "number": "ST37-002",
@@ -272,6 +427,17 @@
        "reprint": false,
        "rowid": "ST37-002",
        "variant": "standard"
+      },
+      {
+       "existing_id_collision": false,
+       "existing_record_rewritten": false,
+       "id": "st37-002~st37~parallel~art-a",
+       "key": "art-a",
+       "number": "ST37-002",
+       "printing": "ST37",
+       "reprint": false,
+       "rowid": "ST37-002_p1",
+       "variant": "parallel"
       },
       {
        "existing_id_collision": false,
@@ -287,6 +453,17 @@
       {
        "existing_id_collision": false,
        "existing_record_rewritten": false,
+       "id": "st37-003~st37~parallel~art-a",
+       "key": "art-a",
+       "number": "ST37-003",
+       "printing": "ST37",
+       "reprint": false,
+       "rowid": "ST37-003_p1",
+       "variant": "parallel"
+      },
+      {
+       "existing_id_collision": false,
+       "existing_record_rewritten": false,
        "id": "st37-004",
        "key": null,
        "number": "ST37-004",
@@ -294,6 +471,17 @@
        "reprint": false,
        "rowid": "ST37-004",
        "variant": "standard"
+      },
+      {
+       "existing_id_collision": false,
+       "existing_record_rewritten": false,
+       "id": "st37-004~st37~parallel~art-a",
+       "key": "art-a",
+       "number": "ST37-004",
+       "printing": "ST37",
+       "reprint": false,
+       "rowid": "ST37-004_p1",
+       "variant": "parallel"
       },
       {
        "existing_id_collision": false,
@@ -309,6 +497,17 @@
       {
        "existing_id_collision": false,
        "existing_record_rewritten": false,
+       "id": "st37-005~st37~parallel~art-a",
+       "key": "art-a",
+       "number": "ST37-005",
+       "printing": "ST37",
+       "reprint": false,
+       "rowid": "ST37-005_p1",
+       "variant": "parallel"
+      },
+      {
+       "existing_id_collision": false,
+       "existing_record_rewritten": false,
        "id": "st37-006",
        "key": null,
        "number": "ST37-006",
@@ -316,6 +515,17 @@
        "reprint": false,
        "rowid": "ST37-006",
        "variant": "standard"
+      },
+      {
+       "existing_id_collision": false,
+       "existing_record_rewritten": false,
+       "id": "st37-006~st37~parallel~art-a",
+       "key": "art-a",
+       "number": "ST37-006",
+       "printing": "ST37",
+       "reprint": false,
+       "rowid": "ST37-006_p1",
+       "variant": "parallel"
       },
       {
        "existing_id_collision": false,
@@ -331,6 +541,17 @@
       {
        "existing_id_collision": false,
        "existing_record_rewritten": false,
+       "id": "st37-007~st37~parallel~art-a",
+       "key": "art-a",
+       "number": "ST37-007",
+       "printing": "ST37",
+       "reprint": false,
+       "rowid": "ST37-007_p1",
+       "variant": "parallel"
+      },
+      {
+       "existing_id_collision": false,
+       "existing_record_rewritten": false,
        "id": "st37-008",
        "key": null,
        "number": "ST37-008",
@@ -338,6 +559,17 @@
        "reprint": false,
        "rowid": "ST37-008",
        "variant": "standard"
+      },
+      {
+       "existing_id_collision": false,
+       "existing_record_rewritten": false,
+       "id": "st37-008~st37~parallel~art-a",
+       "key": "art-a",
+       "number": "ST37-008",
+       "printing": "ST37",
+       "reprint": false,
+       "rowid": "ST37-008_p1",
+       "variant": "parallel"
       },
       {
        "existing_id_collision": false,
@@ -353,6 +585,17 @@
       {
        "existing_id_collision": false,
        "existing_record_rewritten": false,
+       "id": "st37-009~st37~parallel~art-a",
+       "key": "art-a",
+       "number": "ST37-009",
+       "printing": "ST37",
+       "reprint": false,
+       "rowid": "ST37-009_p1",
+       "variant": "parallel"
+      },
+      {
+       "existing_id_collision": false,
+       "existing_record_rewritten": false,
        "id": "st37-010",
        "key": null,
        "number": "ST37-010",
@@ -360,6 +603,17 @@
        "reprint": false,
        "rowid": "ST37-010",
        "variant": "standard"
+      },
+      {
+       "existing_id_collision": false,
+       "existing_record_rewritten": false,
+       "id": "st37-010~st37~parallel~art-a",
+       "key": "art-a",
+       "number": "ST37-010",
+       "printing": "ST37",
+       "reprint": false,
+       "rowid": "ST37-010_p1",
+       "variant": "parallel"
       },
       {
        "existing_id_collision": false,
@@ -375,6 +629,17 @@
       {
        "existing_id_collision": false,
        "existing_record_rewritten": false,
+       "id": "st37-011~st37~parallel~art-a",
+       "key": "art-a",
+       "number": "ST37-011",
+       "printing": "ST37",
+       "reprint": false,
+       "rowid": "ST37-011_p1",
+       "variant": "parallel"
+      },
+      {
+       "existing_id_collision": false,
+       "existing_record_rewritten": false,
        "id": "st37-012",
        "key": null,
        "number": "ST37-012",
@@ -382,6 +647,17 @@
        "reprint": false,
        "rowid": "ST37-012",
        "variant": "standard"
+      },
+      {
+       "existing_id_collision": false,
+       "existing_record_rewritten": false,
+       "id": "st37-012~st37~parallel~art-a",
+       "key": "art-a",
+       "number": "ST37-012",
+       "printing": "ST37",
+       "reprint": false,
+       "rowid": "ST37-012_p1",
+       "variant": "parallel"
       },
       {
        "existing_id_collision": false,
@@ -397,6 +673,17 @@
       {
        "existing_id_collision": false,
        "existing_record_rewritten": false,
+       "id": "st37-013~st37~parallel~art-a",
+       "key": "art-a",
+       "number": "ST37-013",
+       "printing": "ST37",
+       "reprint": false,
+       "rowid": "ST37-013_p1",
+       "variant": "parallel"
+      },
+      {
+       "existing_id_collision": false,
+       "existing_record_rewritten": false,
        "id": "st37-014",
        "key": null,
        "number": "ST37-014",
@@ -404,6 +691,17 @@
        "reprint": false,
        "rowid": "ST37-014",
        "variant": "standard"
+      },
+      {
+       "existing_id_collision": false,
+       "existing_record_rewritten": false,
+       "id": "st37-014~st37~parallel~art-a",
+       "key": "art-a",
+       "number": "ST37-014",
+       "printing": "ST37",
+       "reprint": false,
+       "rowid": "ST37-014_p1",
+       "variant": "parallel"
       },
       {
        "existing_id_collision": false,
@@ -419,6 +717,17 @@
       {
        "existing_id_collision": false,
        "existing_record_rewritten": false,
+       "id": "st37-015~st37~parallel~art-a",
+       "key": "art-a",
+       "number": "ST37-015",
+       "printing": "ST37",
+       "reprint": false,
+       "rowid": "ST37-015_p1",
+       "variant": "parallel"
+      },
+      {
+       "existing_id_collision": false,
+       "existing_record_rewritten": false,
        "id": "st37-016",
        "key": null,
        "number": "ST37-016",
@@ -426,6 +735,17 @@
        "reprint": false,
        "rowid": "ST37-016",
        "variant": "standard"
+      },
+      {
+       "existing_id_collision": false,
+       "existing_record_rewritten": false,
+       "id": "st37-016~st37~parallel~art-a",
+       "key": "art-a",
+       "number": "ST37-016",
+       "printing": "ST37",
+       "reprint": false,
+       "rowid": "ST37-016_p1",
+       "variant": "parallel"
       },
       {
        "existing_id_collision": false,
@@ -441,6 +761,17 @@
       {
        "existing_id_collision": false,
        "existing_record_rewritten": false,
+       "id": "st37-017~st37~parallel~art-a",
+       "key": "art-a",
+       "number": "ST37-017",
+       "printing": "ST37",
+       "reprint": false,
+       "rowid": "ST37-017_p1",
+       "variant": "parallel"
+      },
+      {
+       "existing_id_collision": false,
+       "existing_record_rewritten": false,
        "id": "st38-001",
        "key": null,
        "number": "ST38-001",
@@ -448,6 +779,17 @@
        "reprint": false,
        "rowid": "ST38-001",
        "variant": "standard"
+      },
+      {
+       "existing_id_collision": false,
+       "existing_record_rewritten": false,
+       "id": "st38-001~st38~parallel~art-a",
+       "key": "art-a",
+       "number": "ST38-001",
+       "printing": "ST38",
+       "reprint": false,
+       "rowid": "ST38-001_p1",
+       "variant": "parallel"
       },
       {
        "existing_id_collision": false,
@@ -463,6 +805,17 @@
       {
        "existing_id_collision": false,
        "existing_record_rewritten": false,
+       "id": "st38-002~st38~parallel~art-a",
+       "key": "art-a",
+       "number": "ST38-002",
+       "printing": "ST38",
+       "reprint": false,
+       "rowid": "ST38-002_p1",
+       "variant": "parallel"
+      },
+      {
+       "existing_id_collision": false,
+       "existing_record_rewritten": false,
        "id": "st38-003",
        "key": null,
        "number": "ST38-003",
@@ -470,6 +823,17 @@
        "reprint": false,
        "rowid": "ST38-003",
        "variant": "standard"
+      },
+      {
+       "existing_id_collision": false,
+       "existing_record_rewritten": false,
+       "id": "st38-003~st38~parallel~art-a",
+       "key": "art-a",
+       "number": "ST38-003",
+       "printing": "ST38",
+       "reprint": false,
+       "rowid": "ST38-003_p1",
+       "variant": "parallel"
       },
       {
        "existing_id_collision": false,
@@ -485,6 +849,17 @@
       {
        "existing_id_collision": false,
        "existing_record_rewritten": false,
+       "id": "st38-004~st38~parallel~art-a",
+       "key": "art-a",
+       "number": "ST38-004",
+       "printing": "ST38",
+       "reprint": false,
+       "rowid": "ST38-004_p1",
+       "variant": "parallel"
+      },
+      {
+       "existing_id_collision": false,
+       "existing_record_rewritten": false,
        "id": "st38-005",
        "key": null,
        "number": "ST38-005",
@@ -492,6 +867,17 @@
        "reprint": false,
        "rowid": "ST38-005",
        "variant": "standard"
+      },
+      {
+       "existing_id_collision": false,
+       "existing_record_rewritten": false,
+       "id": "st38-005~st38~parallel~art-a",
+       "key": "art-a",
+       "number": "ST38-005",
+       "printing": "ST38",
+       "reprint": false,
+       "rowid": "ST38-005_p1",
+       "variant": "parallel"
       },
       {
        "existing_id_collision": false,
@@ -507,6 +893,17 @@
       {
        "existing_id_collision": false,
        "existing_record_rewritten": false,
+       "id": "st38-006~st38~parallel~art-a",
+       "key": "art-a",
+       "number": "ST38-006",
+       "printing": "ST38",
+       "reprint": false,
+       "rowid": "ST38-006_p1",
+       "variant": "parallel"
+      },
+      {
+       "existing_id_collision": false,
+       "existing_record_rewritten": false,
        "id": "st38-007",
        "key": null,
        "number": "ST38-007",
@@ -514,6 +911,17 @@
        "reprint": false,
        "rowid": "ST38-007",
        "variant": "standard"
+      },
+      {
+       "existing_id_collision": false,
+       "existing_record_rewritten": false,
+       "id": "st38-007~st38~parallel~art-a",
+       "key": "art-a",
+       "number": "ST38-007",
+       "printing": "ST38",
+       "reprint": false,
+       "rowid": "ST38-007_p1",
+       "variant": "parallel"
       },
       {
        "existing_id_collision": false,
@@ -529,6 +937,17 @@
       {
        "existing_id_collision": false,
        "existing_record_rewritten": false,
+       "id": "st38-008~st38~parallel~art-a",
+       "key": "art-a",
+       "number": "ST38-008",
+       "printing": "ST38",
+       "reprint": false,
+       "rowid": "ST38-008_p1",
+       "variant": "parallel"
+      },
+      {
+       "existing_id_collision": false,
+       "existing_record_rewritten": false,
        "id": "st38-009",
        "key": null,
        "number": "ST38-009",
@@ -536,6 +955,17 @@
        "reprint": false,
        "rowid": "ST38-009",
        "variant": "standard"
+      },
+      {
+       "existing_id_collision": false,
+       "existing_record_rewritten": false,
+       "id": "st38-009~st38~parallel~art-a",
+       "key": "art-a",
+       "number": "ST38-009",
+       "printing": "ST38",
+       "reprint": false,
+       "rowid": "ST38-009_p1",
+       "variant": "parallel"
       },
       {
        "existing_id_collision": false,
@@ -551,6 +981,17 @@
       {
        "existing_id_collision": false,
        "existing_record_rewritten": false,
+       "id": "st38-010~st38~parallel~art-a",
+       "key": "art-a",
+       "number": "ST38-010",
+       "printing": "ST38",
+       "reprint": false,
+       "rowid": "ST38-010_p1",
+       "variant": "parallel"
+      },
+      {
+       "existing_id_collision": false,
+       "existing_record_rewritten": false,
        "id": "st38-011",
        "key": null,
        "number": "ST38-011",
@@ -558,6 +999,17 @@
        "reprint": false,
        "rowid": "ST38-011",
        "variant": "standard"
+      },
+      {
+       "existing_id_collision": false,
+       "existing_record_rewritten": false,
+       "id": "st38-011~st38~parallel~art-a",
+       "key": "art-a",
+       "number": "ST38-011",
+       "printing": "ST38",
+       "reprint": false,
+       "rowid": "ST38-011_p1",
+       "variant": "parallel"
       },
       {
        "existing_id_collision": false,
@@ -573,6 +1025,17 @@
       {
        "existing_id_collision": false,
        "existing_record_rewritten": false,
+       "id": "st38-012~st38~parallel~art-a",
+       "key": "art-a",
+       "number": "ST38-012",
+       "printing": "ST38",
+       "reprint": false,
+       "rowid": "ST38-012_p1",
+       "variant": "parallel"
+      },
+      {
+       "existing_id_collision": false,
+       "existing_record_rewritten": false,
        "id": "st38-013",
        "key": null,
        "number": "ST38-013",
@@ -580,6 +1043,17 @@
        "reprint": false,
        "rowid": "ST38-013",
        "variant": "standard"
+      },
+      {
+       "existing_id_collision": false,
+       "existing_record_rewritten": false,
+       "id": "st38-013~st38~parallel~art-a",
+       "key": "art-a",
+       "number": "ST38-013",
+       "printing": "ST38",
+       "reprint": false,
+       "rowid": "ST38-013_p1",
+       "variant": "parallel"
       },
       {
        "existing_id_collision": false,
@@ -595,6 +1069,17 @@
       {
        "existing_id_collision": false,
        "existing_record_rewritten": false,
+       "id": "st38-014~st38~parallel~art-a",
+       "key": "art-a",
+       "number": "ST38-014",
+       "printing": "ST38",
+       "reprint": false,
+       "rowid": "ST38-014_p1",
+       "variant": "parallel"
+      },
+      {
+       "existing_id_collision": false,
+       "existing_record_rewritten": false,
        "id": "st38-015",
        "key": null,
        "number": "ST38-015",
@@ -602,6 +1087,17 @@
        "reprint": false,
        "rowid": "ST38-015",
        "variant": "standard"
+      },
+      {
+       "existing_id_collision": false,
+       "existing_record_rewritten": false,
+       "id": "st38-015~st38~parallel~art-a",
+       "key": "art-a",
+       "number": "ST38-015",
+       "printing": "ST38",
+       "reprint": false,
+       "rowid": "ST38-015_p1",
+       "variant": "parallel"
       },
       {
        "existing_id_collision": false,
@@ -617,6 +1113,17 @@
       {
        "existing_id_collision": false,
        "existing_record_rewritten": false,
+       "id": "st38-016~st38~parallel~art-a",
+       "key": "art-a",
+       "number": "ST38-016",
+       "printing": "ST38",
+       "reprint": false,
+       "rowid": "ST38-016_p1",
+       "variant": "parallel"
+      },
+      {
+       "existing_id_collision": false,
+       "existing_record_rewritten": false,
        "id": "st38-017",
        "key": null,
        "number": "ST38-017",
@@ -624,6 +1131,17 @@
        "reprint": false,
        "rowid": "ST38-017",
        "variant": "standard"
+      },
+      {
+       "existing_id_collision": false,
+       "existing_record_rewritten": false,
+       "id": "st38-017~st38~parallel~art-a",
+       "key": "art-a",
+       "number": "ST38-017",
+       "printing": "ST38",
+       "reprint": false,
+       "rowid": "ST38-017_p1",
+       "variant": "parallel"
       }
      ],
      "reprints": []
@@ -664,13 +1182,15 @@
         "release-14d",
         "release-7d",
         "release-2d",
-        "release-1d"
+        "release-1d",
+        "release"
        ],
        "ST38": [
         "release-14d",
         "release-7d",
         "release-2d",
-        "release-1d"
+        "release-1d",
+        "release"
        ]
       },
       "type": "milestone"
@@ -681,10 +1201,10 @@
     ],
     "warnings": []
    },
-   "last_dry_run_at": "2026-12-18T10:37:35+09:00",
-   "last_observed_at": "2026-12-18T10:37:35+09:00",
+   "last_dry_run_at": "2026-12-19T11:59:46+09:00",
+   "last_observed_at": "2026-12-19T11:59:46+09:00",
    "last_observed_product_count": 6,
-   "last_success_at": "2026-12-18T10:37:35+09:00",
+   "last_success_at": "2026-12-19T11:59:46+09:00",
    "last_updated_at": null,
    "manual_alerts": [],
    "official_product_count": 6,
@@ -742,6 +1262,10 @@
      "kind": "release-1d"
     },
     {
+     "code": "ST37",
+     "kind": "release"
+    },
+    {
      "code": "ST38",
      "kind": "release-14d"
     },
@@ -756,6 +1280,10 @@
     {
      "code": "ST38",
      "kind": "release-1d"
+    },
+    {
+     "code": "ST38",
+     "kind": "release"
     }
    ],
    "recent_runs": [
@@ -1018,6 +1546,151 @@
       }
      ],
      "warnings": []
+    },
+    {
+     "alerts": [],
+     "at": "2026-12-19T11:59:46+09:00",
+     "dry_run": true,
+     "id_mappings": [],
+     "images_filled": 68,
+     "known_product_count": 6,
+     "new_sets": [
+      "ST37",
+      "ST38"
+     ],
+     "new_singles": 68,
+     "official_product_count": 6,
+     "pending_milestones": [
+      {
+       "code": "OP18",
+       "kind": "release-14d"
+      },
+      {
+       "code": "OP18",
+       "kind": "release-7d"
+      },
+      {
+       "code": "OP18",
+       "kind": "release-2d"
+      },
+      {
+       "code": "OP18",
+       "kind": "release-1d"
+      },
+      {
+       "code": "OP18",
+       "kind": "release"
+      },
+      {
+       "code": "OP18",
+       "kind": "release+1d"
+      },
+      {
+       "code": "OP18",
+       "kind": "release+3d"
+      },
+      {
+       "code": "OP18",
+       "kind": "release+7d"
+      },
+      {
+       "code": "OP18",
+       "kind": "release+14d"
+      },
+      {
+       "code": "ST37",
+       "kind": "release-14d"
+      },
+      {
+       "code": "ST37",
+       "kind": "release-7d"
+      },
+      {
+       "code": "ST37",
+       "kind": "release-2d"
+      },
+      {
+       "code": "ST37",
+       "kind": "release-1d"
+      },
+      {
+       "code": "ST37",
+       "kind": "release"
+      },
+      {
+       "code": "ST38",
+       "kind": "release-14d"
+      },
+      {
+       "code": "ST38",
+       "kind": "release-7d"
+      },
+      {
+       "code": "ST38",
+       "kind": "release-2d"
+      },
+      {
+       "code": "ST38",
+       "kind": "release-1d"
+      },
+      {
+       "code": "ST38",
+       "kind": "release"
+      }
+     ],
+     "status": "ok",
+     "triggers": [
+      {
+       "codes": [
+        "EB06",
+        "OP18",
+        "OP19",
+        "PEB01",
+        "ST37",
+        "ST38"
+       ],
+       "type": "product_change"
+      },
+      {
+       "codes": [
+        "OP18",
+        "ST37",
+        "ST38"
+       ],
+       "milestones": {
+        "OP18": [
+         "release-14d",
+         "release-7d",
+         "release-2d",
+         "release-1d",
+         "release",
+         "release+1d",
+         "release+3d",
+         "release+7d",
+         "release+14d"
+        ],
+        "ST37": [
+         "release-14d",
+         "release-7d",
+         "release-2d",
+         "release-1d",
+         "release"
+        ],
+        "ST38": [
+         "release-14d",
+         "release-7d",
+         "release-2d",
+         "release-1d",
+         "release"
+        ]
+       },
+       "type": "milestone"
+      },
+      {
+       "type": "inventory"
+      }
+     ],
+     "warnings": []
     }
    ],
    "skip": {
@@ -1040,7 +1713,7 @@
     "added": [],
     "alerts": [],
     "armed": false,
-    "at": "2026-12-18T10:37:35+09:00",
+    "at": "2026-12-19T11:59:46+09:00",
     "dry_run": true,
     "errors": [
      "official product list parsed 0 products; keeping existing"
@@ -1060,8 +1733,8 @@
     "trigger": null,
     "warnings": []
    },
-   "last_dry_run_at": "2026-12-18T10:37:35+09:00",
-   "last_observed_at": "2026-12-18T10:37:35+09:00",
+   "last_dry_run_at": "2026-12-19T11:59:46+09:00",
+   "last_observed_at": "2026-12-19T11:59:46+09:00",
    "last_observed_product_count": 0,
    "last_success_at": null,
    "last_updated_at": null,
@@ -1106,13 +1779,32 @@
      "status": "skipped_safety",
      "trigger": null,
      "warnings": []
+    },
+    {
+     "added_count": 0,
+     "alerts": [],
+     "at": "2026-12-19T11:59:46+09:00",
+     "dry_run": true,
+     "errors": [
+      "official product list parsed 0 products; keeping existing"
+     ],
+     "filled_count": 0,
+     "id_mappings": [],
+     "known_product_count": null,
+     "official_product_count": 0,
+     "pending_milestones": [],
+     "products_count": 0,
+     "rejected_count": 0,
+     "status": "skipped_safety",
+     "trigger": null,
+     "warnings": []
     }
    ],
    "skip": {
-    "consecutive_count": 2,
-    "duration_seconds": 86410,
-    "last_at": "2026-12-18T10:37:35+09:00",
-    "last_counted_at": "2026-12-18T10:37:35+09:00",
+    "consecutive_count": 3,
+    "duration_seconds": 177741,
+    "last_at": "2026-12-19T11:59:46+09:00",
+    "last_counted_at": "2026-12-19T11:59:46+09:00",
     "milestone_keys": [],
     "reason": "official product list parsed 0 products; keeping existing",
     "since": "2026-12-17T10:37:25+09:00"
