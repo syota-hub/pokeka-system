@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-20",
+ "updated_at": "2026-12-21",
  "items": {
   "op01-094": {
    "buyback": 105000,
@@ -158,7 +158,7 @@
    "sale": null
   },
   "op02-120": {
-   "buyback": 200,
+   "buyback": 150,
    "flea": null,
    "psa": null,
    "sale": null
@@ -632,7 +632,7 @@
    "sale": null
   },
   "op13-100~eb05~parallel~art-a": {
-   "buyback": 700,
+   "buyback": 600,
    "flea": null,
    "psa": null,
    "sale": null
@@ -926,7 +926,7 @@
    "sale": null
   },
   "eb03-001~eb05~parallel~art-a": {
-   "buyback": 1400,
+   "buyback": 1200,
    "flea": null,
    "psa": null,
    "sale": null
@@ -1298,7 +1298,7 @@
    "sale": null
   },
   "st30-004": {
-   "buyback": 200,
+   "buyback": 150,
    "flea": null,
    "psa": null,
    "sale": null
@@ -1376,7 +1376,7 @@
    "sale": null
   },
   "prb02-006~prb02~parallel~art-a": {
-   "buyback": 400,
+   "buyback": 500,
    "flea": null,
    "psa": null,
    "sale": null
@@ -1538,7 +1538,7 @@
    "sale": null
   },
   "eb05-034": {
-   "buyback": 10,
+   "buyback": 5,
    "flea": null,
    "psa": null,
    "sale": null
@@ -2876,7 +2876,7 @@
    "sale": null
   },
   "op09-022~op09~parallel~art-a": {
-   "buyback": 400,
+   "buyback": 600,
    "flea": null,
    "psa": null,
    "sale": null
@@ -3122,7 +3122,7 @@
    "sale": null
   },
   "op10-111": {
-   "buyback": 10,
+   "buyback": 5,
    "flea": null,
    "psa": null,
    "sale": null
@@ -3158,7 +3158,7 @@
    "sale": null
   },
   "op10-071": {
-   "buyback": 5,
+   "buyback": 10,
    "flea": null,
    "psa": null,
    "sale": null
@@ -3260,7 +3260,7 @@
    "sale": null
   },
   "op11-067~op11~parallel~art-a": {
-   "buyback": 500,
+   "buyback": 400,
    "flea": null,
    "psa": null,
    "sale": null
@@ -3380,7 +3380,7 @@
    "sale": null
   },
   "op12-060~op12~parallel~art-a": {
-   "buyback": 6000,
+   "buyback": 7000,
    "flea": null,
    "psa": null,
    "sale": null
@@ -3416,7 +3416,7 @@
    "sale": null
   },
   "op12-061~op12~parallel~art-a": {
-   "buyback": 1300,
+   "buyback": 1500,
    "flea": null,
    "psa": null,
    "sale": null
@@ -3932,7 +3932,7 @@
    "sale": null
   },
   "op14-084": {
-   "buyback": 10,
+   "buyback": 20,
    "flea": null,
    "psa": null,
    "sale": null
@@ -4604,7 +4604,7 @@
    "sale": null
   },
   "op18-118~op18~parallel~art-a": {
-   "buyback": 1600,
+   "buyback": 1700,
    "flea": null,
    "psa": null,
    "sale": null
@@ -5084,7 +5084,7 @@
    "sale": null
   },
   "eb03-001~eb03~parallel~art-a": {
-   "buyback": 300,
+   "buyback": 250,
    "flea": null,
    "psa": null,
    "sale": null
@@ -5282,7 +5282,7 @@
    "sale": null
   },
   "eb05-028~eb05~parallel~art-a": {
-   "buyback": 1800,
+   "buyback": 1500,
    "flea": null,
    "psa": null,
    "sale": null
@@ -6164,7 +6164,7 @@
    "sale": null
   },
   "op18-064~op18~parallel~art-a": {
-   "buyback": 1600,
+   "buyback": 1400,
    "flea": null,
    "psa": null,
    "sale": null
@@ -6261,6 +6261,12 @@
   },
   "eb03-057": {
    "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "st21-009": {
+   "buyback": 2,
    "flea": null,
    "psa": null,
    "sale": null
