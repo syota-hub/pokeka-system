@@ -26,6 +26,11 @@ MASTER = {"singles": [
      "variant": "standard", "printing": "EB01", "rarity": "SR"},
     {"id": "eb01-006~eb01~parallel~art-a", "name": "トニートニー・チョッパー", "card_key": "EB01-006",
      "variant": "parallel", "printing": "EB01", "rarity": "SR"},
+    {"id": "peb01-001", "name": "モンキー・D・ルフィ", "card_key": "PEB01-001",
+     "variant": "standard", "printing": "PEB01", "rarity": "SR"},
+    {"id": "peb01-001~peb01~parallel~art-a", "name": "モンキー・D・ルフィ",
+     "card_key": "PEB01-001", "variant": "parallel", "printing": "PEB01",
+     "rarity": "SR"},
 ]}
 
 
@@ -118,6 +123,17 @@ case("priority: 完全一致がショップ表記より優先される（並び�
      [item("【パラレル】OP01-003 モンキー・D・ルフィ L", "OP01", "OP01-003", 26000),
       item("モンキー・D・ルフィ(パラレル)", "OP01", "OP01-003", 12000)],
      expect_ids=["op01-003~op01~parallel~art-a"])
+
+# --- PEB（クエリだけでなくショップ表記ティアでも型番/収録先を認識） ---
+case("shop: 【パラレル】PEB01-001 → PEBパラレル",
+     [item("【パラレル】PEB01-001 モンキー・D・ルフィ SR", "PEB01", "PEB01-001", 26000)],
+     expect_ids=["peb01-001~peb01~parallel~art-a"], forbid_ids=["peb01-001"])
+case("shop: PEB {型番} [収録先] → 通常版",
+     [item("モンキー・D・ルフィ [SR] {PEB01-001/PEB01}", "PEB01", "PEB01-001", 600)],
+     expect_ids=["peb01-001"])
+case("guard: PEBスーパーパラレルは付けない",
+     [item("【スーパーパラレル】PEB01-001 モンキー・D・ルフィ SR", "PEB01", "PEB01-001", 99999)],
+     expect_ids=[], forbid_ids=["peb01-001~peb01~parallel~art-a", "peb01-001"])
 
 
 def main():

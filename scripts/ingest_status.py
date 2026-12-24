@@ -44,6 +44,10 @@ def _title_default() -> dict:
         "official_product_count": None,
         "last_observed_product_count": None,
         "pending_milestones": [],
+        "pending_summary": {"total": 0, "by_kind": {}, "blocked": 0,
+                            "manual": 0, "oldest_first_seen_at": None,
+                            "next_retry_at": None},
+        "source_summary": [],
         "skip": {
             "consecutive_count": 0,
             "since": None,
@@ -176,9 +180,12 @@ def _refresh_alerts(state: dict) -> None:
 
 def _summary(result: dict, at: str) -> dict:
     keep = ("status", "dry_run", "official_product_count",
+            "official_code_count", "official_series", "official_series_count",
+            "official_new_series", "degraded", "degraded_reason",
             "known_product_count", "trigger", "triggers", "new_sets",
             "new_singles", "images_filled", "pending_milestones", "alerts",
-            "id_mappings", "errors", "error", "warnings")
+            "id_mappings", "errors", "error", "warnings", "events",
+            "source_results", "pending_summary", "corrections")
     out = {"at": at}
     for key in keep:
         if key in result:
@@ -202,7 +209,7 @@ def _data_changed(result: dict, result_status: str) -> bool:
         return result["data_changed"]
     if result_status == "updated":
         return True
-    if result.get("added") or result.get("filled"):
+    if result.get("added") or result.get("filled") or result.get("corrections"):
         return True
     if result.get("new_sets"):
         return True
@@ -232,6 +239,14 @@ def record_result(status: dict, title: str, result: dict, *,
     state["last_observed_at"] = at
     if result.get("pending_milestones") is not None:
         state["pending_milestones"] = copy.deepcopy(result["pending_milestones"])
+    # 未充足キュー本体はタイトル状態が正。中央には要約だけ置く。
+    if isinstance(result.get("pending_summary"), dict):
+        state["pending_summary"] = copy.deepcopy(result["pending_summary"])
+    if isinstance(result.get("source_results"), list):
+        state["source_summary"] = [
+            {k: copy.deepcopy(r.get(k)) for k in
+             ("source", "kind", "status", "count", "official_total", "error")}
+            for r in result["source_results"] if isinstance(r, dict)]
 
     count = result.get("official_product_count")
     if isinstance(count, int):
@@ -254,13 +269,16 @@ def record_result(status: dict, title: str, result: dict, *,
             known_alerts.add(key)
     state["manual_alerts"] = state["manual_alerts"][-ALERTS_KEEP:]
 
+    # 更新時刻は武装中に実データが変わった回だけ進める。公式一覧障害中
+    # の degraded キュー処理でも、実際に master/images が変わればその
+    # 時刻は本物の更新である。ただし status／skip は異常のまま残し、
+    # 公式商品件数の基準も下の成功条件外なので更新しない。
+    if armed and _data_changed(result, result_status) and (
+            result_status in SUCCESS_STATUSES or result.get("degraded") is True):
+        state["last_updated_at"] = at
+        state["last_applied_at"] = at
     if result_status in SUCCESS_STATUSES:
         state["last_success_at"] = at
-        # 更新時刻は武装中に実データが変わった回だけ進める。観測のみ・
-        # 変更なし・ドライランと混同しない（ユーザー指定 2026-12-17）。
-        if armed and _data_changed(result, result_status):
-            state["last_updated_at"] = at
-            state["last_applied_at"] = at
         state["skip"] = _title_default()["skip"]
     elif result_status in SKIP_STATUSES:
         skip = state["skip"]

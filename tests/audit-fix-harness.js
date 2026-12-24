@@ -894,9 +894,15 @@ async function main() {
   if (fs.existsSync(BACKUP)) {
     const appB = await boot(BACKUP, pokekaFixture());
     const capOld = capturePokeka(appB);
+    /* 2026-12-17 画像監査修正: カード画像への referrerpolicy 追加だけが
+       意図した差分。その属性を除けば修正前とバイト単位で一致すること。 */
+    check("画像: カード画像は referrerpolicy=no-referrer",
+      String(capNew.pickerHtml).includes('<img class="pk-thumb" loading="lazy" referrerpolicy="no-referrer"'));
     for (const k of Object.keys(capNew)) {
-      check("回帰: ポケカ画面「" + k + "」が修正前とバイト単位で一致", capNew[k] === capOld[k],
-        capNew[k] === capOld[k] ? "" : "new=" + String(capNew[k]).slice(0, 120) + " old=" + String(capOld[k]).slice(0, 120));
+      const normNew = String(capNew[k]).split(' referrerpolicy="no-referrer"').join("");
+      check("回帰: ポケカ画面「" + k + "」が修正前とバイト単位で一致（referrerpolicy追加を除く）",
+        normNew === String(capOld[k]),
+        normNew === String(capOld[k]) ? "" : "new=" + normNew.slice(0, 120) + " old=" + String(capOld[k]).slice(0, 120));
     }
   } else {
     console.log("SKIP  回帰比較: 修正前バックアップ（work-backups/）が無いため省略");

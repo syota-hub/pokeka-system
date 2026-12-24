@@ -41,6 +41,7 @@ gameKey=one_piece_card_game の item を走査し、マスター
   終了する（exit 0。ステップ側は continue-on-error でもある）。
 - 一部クエリだけ失敗した回は、照合できた分の価格は前回値へマージするが、
   updated_at は前回のまま据え置く（鮮度日付は「全クエリ成功した日」を意味する）。
+  ページ上限に達して hasMore が残るクエリも部分取得＝クエリ失敗として同じ扱い。
 - 既存の価格は消さない：今回照合できなかったエントリは前回値を保持する。
 
 走査クエリはマスターのセット一覧（OP/EB/ST/PRB/PEB の数字付きコード）から自動生成し、
@@ -136,9 +137,12 @@ def collect(queries, deadline):
             continue
         try:
             got = 0
+            truncated = False
             for page in range(MAX_PAGES):
                 doc = api_get(q, page * LIMIT)
-                batch = doc.get("items", [])
+                if not isinstance(doc, dict) or not isinstance(doc.get("items"), list):
+                    raise RuntimeError(f"unexpected api response q={q}")
+                batch = doc["items"]
                 for it in batch:
                     if it.get("gameKey") == "one_piece_card_game":
                         if it["comparisonKey"] not in items:
@@ -146,8 +150,15 @@ def collect(queries, deadline):
                         items[it["comparisonKey"]] = it
                 if not doc.get("hasMore") or not batch:
                     break
+                if page == MAX_PAGES - 1:
+                    truncated = True   # hasMoreを残した部分取得を成功にしない
+                    break
                 time.sleep(INTERVAL + random.uniform(0, 1.0))
-            log(f"q={q}: new={got} total_items={len(items)}")
+            if truncated:
+                failed.append(q + " (page limit, hasMore)")
+                log(f"q={q}: PARTIAL page limit hasMore new={got}")
+            else:
+                log(f"q={q}: new={got} total_items={len(items)}")
         except Exception as e:  # noqa: BLE001
             log(f"q={q}: FAILED {e!r}")
             failed.append(q)
@@ -218,8 +229,8 @@ def classify_mods(mods):
 
 # ---------- ショップ表記名パース層（第2ティア） ----------
 
-SHOP_SERIES_RE = re.compile(r"^(OP|EB|ST|PRB)-?\d+$")
-SHOP_MODEL_RE = re.compile(r"^(OP|EB|ST|PRB)-?\d+-\d+$|^P-\d+$")
+SHOP_SERIES_RE = re.compile(r"^(OP|EB|ST|PRB|PEB)-?\d+$")
+SHOP_MODEL_RE = re.compile(r"^(OP|EB|ST|PRB|PEB)-?\d+-\d+$|^P-\d+$")
 SHOP_RARITY_TOKENS = {"L", "C", "UC", "R", "SR", "SEC", "P", "TR"}
 SHOP_KIND_WORDS = set(KIND_BY_MOD) | {"パラレル", "スーパーパラレル", "金パラレル",
                                       "レッドパラレル", "漫画背景", "漫画絵", "SP", "sp"}

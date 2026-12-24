@@ -30,13 +30,25 @@
   それらのレコードを推測で作らない（variant は standard/parallel/sp のみ）。
   価格側の誤着地防止は既存 fetch_onepiece_prices.py のガードが担う
   （スーパー/金/レッド/漫画系の item は通常パラレルに付けない）。
-- 画像は Limitless 日本語版を優先し、無ければ公式画像（SAMPLE 透かし入り）。
-  どちらも HEAD で実在確認できた URL だけを書く。確認できなければ null の
-  まま節目・棚卸しで再試行する。価格なし固定 ¥10 はアプリ側仕様であり、
+- 画像は公式シリーズページの応答内に実在した data-src/src URL だけを、
+  クエリも含めそのまま使う（相対 URL の解決のみ。公式/Limitless とも
+  URL パターン生成は新弾採用経路に無い）。行ID・型番・名前が照合でき、
+  HEAD で実在確認できたものだけを書く。Limitless は応答実在 URL を
+  取れるアダプタが無い現状では補完源として unavailable と記録するだけで、
+  件数やパターンから版・画像を推測しない。既存画像は消さない。
+  確認できない画像は未充足キューへ残す。価格なし固定 ¥10 はアプリ側仕様であり、
   ここでは価格ファイルに一切触れない。
 
+明示パイプライン（ingest_pipeline.py の共通契約）:
+  発表イベント -> 源別取得 -> 正規化 -> 公式行ID照合 -> 信頼度/出典
+  （カード・画像とも公式=confirmed） -> 安全弁 -> 反映 -> 未充足キュー。
+  結果には events / source_results（本文なし要約）/ pending_summary を含める。
+  未掲載・取得失敗・画像欠けは next_retry_at 付きキューにし、未掲載の節目は
+  完了にしない。失敗時は開始時スナップショット＋監査/キューだけを書き、
+  master 未反映の行対応・シリーズ・商品を残さない。dry_run は一切書かない。
+
 安全弁:
-- 取得失敗・一覧からの既知シリーズ消失・既知行の消失（急減）・ID 衝突・
+- 取得失敗（fetch_error と分類）・一覧からの既知シリーズ消失・既知行の消失（急減）・ID 衝突・
   重複行・スキーマ異常・未知のコード無しシリーズがあれば、ワンピースの
   変更を丸ごと見送る（マスター無変更。理由は状態の監査ログに残す）。
 - 既存レコードは上書きしない。例外は image が null の行への実在確認済み
@@ -57,18 +69,18 @@ import json
 import re
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+
+import ingest_pipeline as P
 
 JST = timezone(timedelta(hours=9))
 PKG_ROOT = Path(__file__).resolve().parent.parent
 
 PRODUCTS_URL = "https://www.onepiece-cardgame.com/products/"
 CARDLIST_URL = "https://www.onepiece-cardgame.com/cardlist/"
-OFFICIAL_IMAGE_BASE = "https://www.onepiece-cardgame.com/images/cardlist/card"
-LIMITLESS_IMAGE_BASE = (
-    "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece")
 # 公式ホストへ直接つながらない環境向けの実測済みフォールバック
 # （2026-12-02 構築時、VM から公式直接接続が切断され r.jina.ai 経由で全64件取得）。
 JINA_PREFIX = "https://r.jina.ai/"
@@ -107,7 +119,19 @@ VARIANTS = {"standard", "parallel", "sp"}
 
 
 class IngestionAbort(Exception):
-    """ワンピース変更を丸ごと見送る異常。理由文字列を監査ログへ残す。"""
+    """ワンピース変更を丸ごと見送る安全異常。理由文字列を監査ログへ残す。"""
+
+    error_kind = "safety_error"
+
+
+class FetchFailure(IngestionAbort):
+    """一時的な取得失敗。安全異常と分け、キューで再試行時刻を管理する。"""
+
+    error_kind = "fetch_error"
+
+    def __init__(self, reason, url=None, status=None):
+        super().__init__(reason)
+        self.url, self.status = url, status
 
 
 # ---------------------------------------------------------------- HTTP
@@ -166,21 +190,24 @@ class _TrackedHttp:
         self.fetched.append(url)
         status, body = self.http(url, method="GET")
         if status != 200 or not body:
-            raise IngestionAbort(f"fetch_failed:{url}:status={status}")
+            raise FetchFailure(f"fetch_failed:{url}:status={status}",
+                               url=url, status=status)
         return body
 
-    def head_ok(self, url):
+    def head_status(self, url):
         if self.rate_limited:
-            return False
+            return 429
         self.fetched.append("HEAD " + url)
         try:
             status, _ = self.http(url, method="HEAD")
         except Exception:
-            return False
+            return 0
         if status == 429:
             self.rate_limited = True   # 画像確認はこの実行では打ち切る
-            return False
-        return status == 200
+        return status
+
+    def head_ok(self, url):
+        return self.head_status(url) == 200
 
 
 # ---------------------------------------------------------------- 共通
@@ -332,8 +359,13 @@ def parse_series_index(page):
     return out
 
 
-def parse_series_page(page):
-    """公式シリーズページの行（onepiece/build_master.py の実測パーサと同一）。"""
+def parse_series_page(page, page_url=CARDLIST_URL):
+    """公式シリーズページの行（onepiece/build_master.py の実測パーサと同一）。
+
+    画像 URL は応答内の data-src（無ければ src）をクエリ込みでそのまま
+    保持する。相対 URL はページ URL 基準で解決するだけで、行ID等から
+    パターン生成はしない。
+    """
     parts = re.split(r'(?=<dl class="modalCol" id=")', page)
     rows = []
     for b in parts:
@@ -345,7 +377,16 @@ def parse_series_page(page):
             r'infoCol">\s*<span>([^<]*)</span>\s*\|\s*<span>([^<]*)</span>'
             r'\s*\|\s*<span>([^<]*)</span>', seg)
         name = re.search(r'cardName">([^<]*)</div>', seg)
-        img = re.search(r'frontCol">\s*<img[^>]*data-src="[^"]*/card/([^"?]+)\.png', seg)
+        img_tag = re.search(r'frontCol">\s*<img\b([^>]*)>', seg)
+        attrs = {}
+        if img_tag:
+            attrs = {k.lower(): html_mod.unescape(v) for k, v in re.findall(
+                r'''([\w-]+)\s*=\s*["']([^"']*)["']''', img_tag.group(1))}
+        raw_image = attrs.get("data-src") or attrs.get("src")
+        image_url = (urllib.parse.urljoin(page_url, raw_image)
+                     if raw_image else None)
+        img_stem = (Path(urllib.parse.urlparse(image_url).path).stem
+                    if image_url else None)
         feat = re.search(r'class="feature"><h3>特徴</h3>(.*?)</div>', seg, re.S)
         text = re.search(r'class="text"><h3>テキスト</h3>(.*?)</div>', seg, re.S)
         gi = re.search(r'class="getInfo"><h3>入手情報</h3>(.*?)<div class="getInfoBtnCol">',
@@ -356,12 +397,37 @@ def parse_series_page(page):
             "rarity": info.group(2).strip() if info else None,
             "category": info.group(3).strip() if info else None,
             "name": clean(name.group(1)) if name else None,
-            "img_stem": img.group(1) if img else None,
+            "img_stem": img_stem,
+            "image_url": image_url,
+            "image_alt": clean(attrs.get("alt")) if attrs.get("alt") else None,
             "traits": clean(feat.group(1)) if feat else None,
             "text": clean(text.group(1)) if text else None,
             "getinfo": clean(gi.group(1)) if gi else None,
         })
     return rows
+
+
+def _normalize_series(rows, code, sid):
+    """正規化＋信頼度/出典。カード情報の正本は公式のみ（confirmed）。"""
+    return [P.normalized("card", code, "official_cardlist", r["rowid"],
+                         {**r, "series_id": sid, "confidence": "confirmed",
+                          "source": "official_cardlist"})
+            for r in rows]
+
+
+def _image_identity_ok(row, entry):
+    """応答内画像が行ID・型番・名前に結び付くか。
+
+    画像要素は公式行モーダル内のものだけをパースしている。alt があれば
+    名前と完全一致を必須とし、無ければ行への構造的帰属で名前を照合する。
+    """
+    rid = row["rowid"]
+    base = ROWID_RE.match(rid).group(1)
+    return bool(row.get("image_url") and row.get("img_stem") == rid
+                and base == row["number"] == entry["number"]
+                and entry["card_key"] == row["number"]
+                and row["name"] == entry["name"]
+                and row.get("image_alt") in (None, "", row["name"]))
 
 
 # ---------------------------------------------------------------- 検証
@@ -386,6 +452,8 @@ def _validate(master, state):
     for key in ("rows", "series", "products", "audit"):
         if not isinstance(state.get(key), (dict, list)):
             raise IngestionAbort(f"schema:state_{key}")
+    if not isinstance(state.get("pending", {}), dict):
+        raise IngestionAbort("schema:state_pending")
     missing = [r["variant_id"] for r in state["rows"].values()
                if r["variant_id"] not in ids]
     if missing:
@@ -414,9 +482,14 @@ def run_onepiece(root=None, now=None, http=None, dry_run=False,
               "official_product_count": None,
               "known_product_count": known_product_count,
               "pending_milestones": [], "alerts": [], "id_mappings": [],
-              "planned_changes": {}}
+              "planned_changes": {}, "events": [], "source_results": [],
+              "pending_summary": P.pending_summary({}),
+              "pipeline_stages": list(P.STAGES), "data_changed": False,
+              "error_kind": None, "deferred_pending": []}
     tracked = _TrackedHttp(http or DefaultHttp())
     state = None
+    snapshot = None
+    queue_upserts = []     # 失敗時にスナップショットへ足してよいキューだけ
     try:
         now_dt = _parse_now(now)
         today = now_dt.date()
@@ -427,8 +500,62 @@ def run_onepiece(root=None, now=None, http=None, dry_run=False,
         state = json.loads(state_path.read_text(encoding="utf-8"))
         _validate(master, state)
         state = copy.deepcopy(state)
+        state.setdefault("pending", {})
+        snapshot = copy.deepcopy(state)
         master = copy.deepcopy(master)
         state_changed = False
+        result["pending_summary"] = P.pending_summary(state["pending"], now_dt)
+
+        # ---- パイプライン共通の記録（源別結果 / 未充足キュー） ----
+        def add_source(source, kind, status, url=None, records=None,
+                       error=None, metadata=None):
+            result["source_results"].append(P.source_summary(P.source_result(
+                source, kind, status, url=url, fetched_at=now_dt,
+                records=records, error=error, metadata=metadata)))
+
+        def pending_due(item):
+            return item in P.queue_due({item.get("key") or "x": item}, now_dt)
+
+        def queue_pending(kind, code, entity_id, field, reason, source,
+                          status="retry", unavailable=False, retry_days=None,
+                          detail=None):
+            nonlocal state_changed
+            key = P.queue_key(kind, code, entity_id, field)
+            old = state["pending"].get(key)
+            if old and old.get("reason") == reason and not pending_due(old):
+                return old   # 期限前の再観測で試行回数・時刻を進めない
+            attempts = int((old or {}).get("attempts") or 0) + 1
+            item = {"key": key, "kind": kind, "code": code,
+                    "entity_id": entity_id, "field": field, "status": status,
+                    "reason": reason, "source": source,
+                    "next_retry_at": (
+                        (now_dt + timedelta(days=retry_days)).isoformat()
+                        if retry_days else
+                        P.retry_at(now_dt, attempts, unavailable=unavailable)),
+                    "detail": detail or {}}
+            queue_upserts[:] = [x for x in queue_upserts if x["key"] != key]
+            queue_upserts.append(copy.deepcopy(item))
+            state_changed = True
+            return P.queue_upsert(state["pending"], item, now_dt)
+
+        def resolve_pending(key):
+            nonlocal state_changed
+            if P.queue_resolve(state["pending"], key):
+                queue_upserts[:] = [x for x in queue_upserts
+                                    if x["key"] != key]
+                state_changed = True
+
+        def fetch_official(url, source, kind, code, entity_id, field):
+            try:
+                return tracked.get(url)
+            except FetchFailure as e:
+                add_source(source, "official", "fetch_error", url=url,
+                           error=str(e),
+                           metadata={"code": code, "http_status": e.status})
+                queue_pending(kind, code, entity_id, field, "fetch_error",
+                              source, detail={"http_status": e.status,
+                                              "url": url})
+                raise
         if known_product_count is None:
             known_product_count = state.get("official_product_count")
             if known_product_count is None and state.get("products"):
@@ -446,17 +573,27 @@ def run_onepiece(root=None, now=None, http=None, dry_run=False,
                 if today >= release + timedelta(days=o)
                 and _milestone_label(o) not in done)
 
-        # ---- 1. 軽い差分確認: 公式商品一覧 1 ページだけ ----
-        products_page = tracked.get(PRODUCTS_URL)
+        # ---- 段階1 発表イベント: 軽い差分確認（公式商品一覧1ページ） ----
+        products_page = fetch_official(PRODUCTS_URL, "official_products",
+                                       "fetch", "official", "products", "page")
         try:
             seen_products = parse_products(products_page)
         except Exception as e:
+            add_source("official_products", "official", "parse_error",
+                       url=PRODUCTS_URL, error=f"{type(e).__name__}:{e}")
             raise IngestionAbort(
                 f"official_product_list_parse_failure:{type(e).__name__}:{e}")
         result["official_product_count"] = len(seen_products)
         anomaly = product_count_anomaly(len(seen_products), known_product_count)
         if anomaly:
+            add_source("official_products", "official", "safety_error",
+                       url=PRODUCTS_URL, records=list(seen_products),
+                       error=anomaly)
             raise IngestionAbort(anomaly)
+        add_source("official_products", "official", "ok", url=PRODUCTS_URL,
+                   records=list(seen_products),
+                   metadata={"sha256": P.body_sha256(products_page)})
+        resolve_pending(P.queue_key("fetch", "official", "products", "page"))
         changed_codes = []
         for code, info in seen_products.items():
             known = state["products"].get(code)
@@ -473,48 +610,102 @@ def run_onepiece(root=None, now=None, http=None, dry_run=False,
                     if code not in changed_codes:
                         changed_codes.append(code)
                     state_changed = True
-        if changed_codes:
-            result["triggers"].append(
-                {"type": "product_change", "codes": sorted(changed_codes)})
+        for code in sorted(changed_codes):
+            result["events"].append(P.make_event("product_change", code))
 
-        # ---- 2. 節目（発売日基準の予定イベント） ----
-        due = {}    # code -> [labels]
+        # 節目（発売日基準の予定イベント）
+        due_all = {}    # code -> [labels]（期限前キューで先送りする分も含む）
         for code, p in state["products"].items():
             if not p.get("release"):
                 continue
             release = date.fromisoformat(p["release"])
             done = set(p.get("milestones_done", []))
-            labels = [_milestone_label(o) for o in MILESTONE_OFFSETS
-                       if today >= release + timedelta(days=o)
-                       and _milestone_label(o) not in done]
+            labels = []
+            for o in MILESTONE_OFFSETS:
+                label = _milestone_label(o)
+                if today >= release + timedelta(days=o) and label not in done:
+                    labels.append(label)
+                    result["events"].append(P.make_event(
+                        "milestone", code,
+                        due_at=(release + timedelta(days=o)).isoformat(),
+                        milestone=label))
             if labels:
-                due[code] = labels
-        if due:
-            result["triggers"].append(
-                {"type": "milestone", "codes": sorted(due),
-                 "milestones": {c: due[c] for c in sorted(due)}})
-
+                due_all[code] = labels
         result["pending_milestones"] = [
             {"code": code, "kind": label}
-            for code in sorted(due) for label in due[code]]
+            for code in sorted(due_all) for label in due_all[code]]
 
-        # ---- 3. 低頻度棚卸し（プロモ等の取りこぼし防止のみ） ----
+        # 未充足キューの期限。期限前の弾は20分ごとの watch で重く取り直さない。
+        not_due = [x for x in state["pending"].values() if not pending_due(x)
+                   and x.get("status") not in ("blocked", "manual")]
+        result["deferred_pending"] = sorted(x["key"] for x in not_due
+                                            if x.get("key"))
+        deferred_codes = {x["code"] for x in not_due
+                          if x.get("kind") == "card_list"}
+        index_deferred = "official" in deferred_codes
+        retry_items = [x for x in P.queue_due(state["pending"], now_dt)
+                       if x.get("kind") in ("card_list", "image")
+                       and x.get("code") not in deferred_codes]
+        retry_codes = {x["code"] for x in retry_items
+                       if x.get("code") != "official"}
+        for x in retry_items:
+            result["events"].append(P.make_event(
+                "retry_due", x["code"], due_at=x.get("next_retry_at"),
+                reason=x.get("reason") or "retry_due"))
+
         last_inv = state.get("last_inventory_at")
         inventory_due = (not last_inv or
                          (today - date.fromisoformat(last_inv)).days
                          >= INVENTORY_INTERVAL_DAYS)
+        if deferred_codes & BUCKET_CODES:
+            inventory_due = False   # バケット取得失敗の期限までは棚卸しも待つ
+        if inventory_due:
+            result["events"].append(P.make_event("inventory", None))
+
+        active_changed = [c for c in changed_codes if c not in deferred_codes]
+        due = {c: v for c, v in due_all.items() if c not in deferred_codes}
+        if index_deferred:
+            active_changed, due, retry_codes, retry_items = [], {}, set(), []
+            inventory_due = False
+        if active_changed:
+            result["triggers"].append(
+                {"type": "product_change", "codes": sorted(active_changed)})
+        if due:
+            result["triggers"].append(
+                {"type": "milestone", "codes": sorted(due),
+                 "milestones": {c: due[c] for c in sorted(due)}})
+        if retry_items:
+            result["triggers"].append(
+                {"type": "retry_due", "codes": sorted(retry_codes),
+                 "keys": [x["key"] for x in retry_items if x.get("key")]})
         if inventory_due:
             result["triggers"].append({"type": "inventory"})
 
         if not result["triggers"]:
             result["status"] = "no_change"
             result["fetched"] = tracked.fetched
+            result["pending_summary"] = P.pending_summary(
+                state["pending"], now_dt)
             return result     # 重い取得もファイル書き換えもしない
 
-        # ---- 4. イベント時だけ: カードリスト一覧で対象を確定 ----
-        index = parse_series_index(tracked.get(CARDLIST_URL))
+        # ---- 段階2 源別取得: イベント時だけカードリスト一覧 ----
+        index_page = fetch_official(CARDLIST_URL, "official_cardlist_index",
+                                    "card_list", "official", "index", "page")
+        index = parse_series_index(index_page)
         if not index:
+            add_source("official_cardlist_index", "official", "parse_error",
+                       url=CARDLIST_URL, error="cardlist_index_empty")
             raise IngestionAbort("cardlist_index_empty")
+        add_source("official_cardlist_index", "official", "ok",
+                   url=CARDLIST_URL, records=list(index),
+                   metadata={"sha256": P.body_sha256(index_page)})
+        resolve_pending(P.queue_key("card_list", "official", "index", "page"))
+        # Limitless は静的取得でシリーズ行0件・日本語別版の応答実在URL未確認
+        # （2026-12-17実測）。補完源として不可を記録し、推測レコード化しない。
+        add_source("limitless", "complement", "unavailable",
+                   error="no_response_real_url_adapter;"
+                         "pattern_generation_disabled",
+                   metadata={"adopted": False})
         known_series = state["series"]
         missing = [sid for sid in known_series if sid not in index]
         if missing:
@@ -532,22 +723,33 @@ def run_onepiece(root=None, now=None, http=None, dry_run=False,
             codes_in_index[info["code"]] = sid
 
         target_sids = set()
-        for sid in index:
-            if sid not in known_series:
+        for sid, info in index.items():
+            if sid not in known_series and info["code"] not in deferred_codes:
                 target_sids.add(sid)          # 一覧で見つかった未知シリーズ
-        for code in set(changed_codes) | set(due):
+        for code in sorted(set(active_changed) | set(due) | retry_codes):
             sid = codes_in_index.get(code)
             if sid:
                 target_sids.add(sid)
-                if state["products"][code].get("series_id") != sid:
+                if code in state["products"] and \
+                        state["products"][code].get("series_id") != sid:
                     state["products"][code]["series_id"] = sid
                     state_changed = True
+            elif code in due_all or code in retry_codes or \
+                    (state["products"].get(code) or {}).get("series_id"):
+                # 節目が来ても未掲載なら完了にせず未充足として残す。
+                # 発表直後で節目前・リンク無しの弾は通常の未公開なので積まない。
+                add_source("official_cardlist", "official", "unavailable",
+                           url=CARDLIST_URL, error="series_not_listed",
+                           metadata={"code": code})
+                queue_pending("card_list", code, code, "series",
+                              "series_not_listed", "official_cardlist",
+                              status="waiting", unavailable=True)
         if inventory_due:
             for sid, info in index.items():
                 if info["code"] in BUCKET_CODES:
                     target_sids.add(sid)
 
-        # ---- 5. 対象弾だけ取得し、丸ごと検証してから反映 ----
+        # ---- 段階3-6 正規化/公式行ID照合/信頼度/安全弁（対象弾だけ） ----
         by_id = {e["id"]: e for e in master["singles"]}
         used_keys = {}
         for r in state["rows"].values():
@@ -572,15 +774,30 @@ def run_onepiece(root=None, now=None, http=None, dry_run=False,
         new_singles = []
         new_single_details = []
         seen_rowids = {}
-        target_printings = set()
+        fetched_codes = set()
+        response_rows = {}    # rowid -> 今回応答に実在した行（画像URL含む）
         for sid in sorted(target_sids):
             info = index[sid]
             code, product_name = info["code"], info["name"]
-            target_printings.add(code)
-            rows = parse_series_page(
-                tracked.get(CARDLIST_URL + "?series=" + sid))
+            page_url = CARDLIST_URL + "?series=" + sid
+            page = fetch_official(page_url, "official_cardlist",
+                                  "card_list", code, sid, "page")
+            rows = [x["fields"] for x in _normalize_series(
+                parse_series_page(page, page_url), code, sid)]
             if not rows:
+                add_source("official_cardlist", "official", "parse_error",
+                           url=page_url, error="series_page_empty",
+                           metadata={"code": code, "series_id": sid})
                 raise IngestionAbort(f"series_page_empty:{sid}:{code}")
+            add_source("official_cardlist", "official", "ok", url=page_url,
+                       records=rows,
+                       metadata={"code": code, "series_id": sid,
+                                 "confidence": "confirmed",
+                                 "sha256": P.body_sha256(page)})
+            fetched_codes.add(code)
+            resolve_pending(P.queue_key("card_list", code, code, "series"))
+            resolve_pending(P.queue_key("card_list", code, sid, "page"))
+            response_rows.update({r["rowid"]: r for r in rows})
             rowids = [r["rowid"] for r in rows]
             if len(set(rowids)) != len(rowids):
                 raise IngestionAbort(f"duplicate_rowid_in_series:{sid}")
@@ -596,8 +813,10 @@ def run_onepiece(root=None, now=None, http=None, dry_run=False,
                     raise IngestionAbort(f"rowid_in_multiple_series:{rid}")
                 seen_rowids[rid] = sid
                 if (not row["number"] or not row["name"] or not row["rarity"]
-                        or not row["category"] or row["img_stem"] != rid
+                        or not row["category"]
+                        or (row["image_url"] and row["img_stem"] != rid)
                         or not NUMBER_RE.match(row["number"])):
+                    # 別行を指す画像は安全異常。画像自体の欠けはキューで扱う。
                     raise IngestionAbort(f"row_parse_incomplete:{rid}")
                 m = ROWID_RE.match(rid)
                 base_num, suf_kind, suf_num = m.group(1), m.group(2), m.group(3)
@@ -658,7 +877,9 @@ def run_onepiece(root=None, now=None, http=None, dry_run=False,
                     "reprint": bool(suf_kind == "r" or
                                     (kind == "standard" and code != home)),
                     "existing_id_collision": False,
-                    "existing_record_rewritten": False})
+                    "existing_record_rewritten": False,
+                    "source": "official_cardlist",
+                    "confidence": "confirmed"})
                 state["rows"][rid] = {
                     "variant_id": vid, "card_key": number, "printing": code,
                     "kind": kind, "key": key, "series_id": sid,
@@ -683,33 +904,38 @@ def run_onepiece(root=None, now=None, http=None, dry_run=False,
             known_series[sid]["last_checked"] = today.isoformat()
             state_changed = True
 
-        # ---- 6. 画像: 新規＋対象弾の null だけ、実在確認できたものだけ ----
+        # 画像: 今回応答に実在した公式URLだけ。パターン生成も
+        # Limitless推測もしない。既存画像は上書き・削除しない。
         image_filled_ids = []
-        rowid_by_vid = {r["variant_id"]: rid for rid, r in state["rows"].items()}
-        image_targets = [
-            e for e in list(by_id.values())
-            if not e.get("image") and e["id"] in rowid_by_vid
-            and (inventory_due or e["printing"] in target_printings)]
-        for e in sorted(image_targets, key=lambda x: x["id"]):
-            rid = rowid_by_vid[e["id"]]
-            m = ROWID_RE.match(rid)
-            suf_kind, suf_num = m.group(2), m.group(3)
-            home = _home_code(e["number"])
-            candidates = []
-            if home != "PROMO" and suf_kind is None and "~" not in e["id"]:
-                candidates.append(
-                    f"{LIMITLESS_IMAGE_BASE}/{home}/{e['number']}_JP.webp")
-            elif home != "PROMO" and suf_kind == "p":
-                candidates.append(
-                    f"{LIMITLESS_IMAGE_BASE}/{home}/"
-                    f"{e['number']}_p{suf_num}_JP.webp")
-            candidates.append(f"{OFFICIAL_IMAGE_BASE}/{rid}.png")
-            for url in candidates:
-                if tracked.head_ok(url):
-                    e["image"] = url
-                    result["images_filled"] += 1
-                    image_filled_ids.append(e["id"])
-                    break
+        for rid in sorted(response_rows, key=_row_sort_key):
+            row = response_rows[rid]
+            entry = by_id[state["rows"][rid]["variant_id"]]
+            key = P.queue_key("image", entry["printing"], entry["id"], "image")
+            if entry.get("image"):
+                resolve_pending(key)
+                continue
+            if not _image_identity_ok(row, entry):
+                queue_pending(
+                    "image", entry["printing"], entry["id"], "image",
+                    "image_missing" if not row.get("image_url")
+                    else "image_identity_unverified",
+                    "official_cardlist", status="waiting", retry_days=7,
+                    detail={"rowid": rid})
+                continue
+            status = tracked.head_status(row["image_url"])
+            if status == 200:
+                entry["image"] = row["image_url"]
+                result["images_filled"] += 1
+                image_filled_ids.append(entry["id"])
+                resolve_pending(key)
+            else:
+                queue_pending(
+                    "image", entry["printing"], entry["id"], "image",
+                    "image_rate_limited" if status == 429
+                    else "image_unverified",
+                    "official_cardlist",
+                    retry_days=1 if status == 429 else 7,
+                    detail={"rowid": rid, "http_status": status})
 
         master_changed = bool(new_singles or result["new_sets"]
                               or result["images_filled"])
@@ -720,7 +946,11 @@ def run_onepiece(root=None, now=None, http=None, dry_run=False,
             result["new_single_ids"] = [e["id"] for e in new_singles]
         _validate(master, state)      # 反映後も丸ごと検証してから書く
 
+        # ---- 段階7-8 反映準備と未充足キュー確定 ----
+        # 節目は対象シリーズを取得・検証できた弾だけ完了にする。
         for code, labels in due.items():
+            if code not in fetched_codes:
+                continue
             done = state["products"][code].setdefault("milestones_done", [])
             for label in labels:
                 if label not in done:
@@ -743,9 +973,21 @@ def run_onepiece(root=None, now=None, http=None, dry_run=False,
                 for vid in image_filled_ids if vid in original_single_ids],
             "existing_records_rewritten": [
                 vid for vid in image_filled_ids if vid in original_single_ids],
+            "pending": copy.deepcopy(state["pending"]),
+            "provenance": {"cards": {"source": "official_cardlist",
+                                     "confidence": "confirmed"},
+                           "images": {"source": "official_cardlist",
+                                      "confidence": "confirmed",
+                                      "url": "response_data_src_or_src"},
+                           "limitless": "unavailable"},
         }
+        result["pending_summary"] = P.pending_summary(state["pending"], now_dt)
         if not dry_run:
-            result["pending_milestones"] = []
+            result["pending_milestones"] = [
+                {"code": code, "kind": label}
+                for code in sorted(due_all) if code not in fetched_codes
+                for label in due_all[code]]
+            result["data_changed"] = bool(master_changed)
         result["status"] = "ok"
         result["fetched"] = tracked.fetched
         if not dry_run:
@@ -763,16 +1005,34 @@ def run_onepiece(root=None, now=None, http=None, dry_run=False,
                     "official_product_count": result["official_product_count"],
                     "known_product_count": result["known_product_count"],
                     "pending_milestones": result["pending_milestones"],
+                    "events": result["events"],
+                    "source_results": result["source_results"],
+                    "pending_summary": result["pending_summary"],
                     "warnings": result["warnings"][:10]}])[-AUDIT_KEEP:]
                 _atomic_write_json(state_path, state)
         return result
     except IngestionAbort as e:
         result["status"] = "aborted"
         result["error"] = str(e)
+        result["error_kind"] = e.error_kind
     except Exception as e:   # noqa: BLE001  タイトル単位で分離する
         result["status"] = "error"
         result["error"] = f"{type(e).__name__}: {e}"
+        result["error_kind"] = "error"
     result["fetched"] = tracked.fetched
+    result["data_changed"] = False
+    # 失敗時は開始時スナップショットへ監査とキュー追加だけを足す。
+    # 途中まで進んだ商品・シリーズ・行対応・節目・キュー解消は残さない。
+    if snapshot is not None:
+        state = snapshot
+        state.setdefault("pending", {})
+        try:
+            now_dt = _parse_now(now)
+            for item in queue_upserts:
+                P.queue_upsert(state["pending"], copy.deepcopy(item), now_dt)
+        except Exception:
+            pass
+        result["pending_summary"] = P.pending_summary(state["pending"])
     # 見送り理由は機械用監査ログへ。同じ理由の連続記録で状態を
     # 20 分おきに書き換え続けない（6 時間以内の同一理由は追記しない）。
     if state is not None and not dry_run:
@@ -788,12 +1048,16 @@ def run_onepiece(root=None, now=None, http=None, dry_run=False,
                 state["audit"] = (audit + [{
                     "at": now_dt.isoformat(), "status": result["status"],
                     "error": result.get("error"),
+                    "error_kind": result.get("error_kind"),
+                    "events": result["events"],
+                    "source_results": result["source_results"],
+                    "pending_summary": result["pending_summary"],
                     "triggers": result["triggers"]}])[-AUDIT_KEEP:]
+            if not recent_same or queue_upserts:
                 _atomic_write_json(state_path, state)
         except Exception:
             pass
     return result
-
 
 if __name__ == "__main__":
     print(json.dumps(run_onepiece(), ensure_ascii=False, indent=1))

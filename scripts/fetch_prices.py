@@ -86,7 +86,10 @@ Python 標準ライブラリのみ。リポジトリ相対パス。冪等（同�
 - 取得できなかったカード・項目は前回の値を保持する（削除しない）。
 - 1件も取得できなかったら prices.json を書き換えない（tmp に書いて os.replace で差し替え）。
 - セット単位で一致件数が前回の半分未満なら、API の仕様変更を疑ってそのセットの結果を捨てる。
-- 前回比で10倍超・1/10未満の急変（新旧どちらかが1,000円以上の場合）は適用せず、ログに出す。
+- 前回が1,000円以上で、前回比10倍超・1/10未満の急変は適用せず、ログに出す。
+  前回1,000円未満（1円等の仮置き・極低価格を含む）は急変の基準にしない。さもないと
+  仮置き価格で一度入ったカードが、本来価格へ二度と戻れなくなる（2026-12-17 監査 must-fix）。
+  逆に通常価格（前回1,000円以上）から1円等への急落は従来どおり未適用・前回保持。
 - robots.txt を守る。ホストごとに最小間隔＋ゆらぎ。429/5xx は Retry-After と指数バックオフ。
 - "psa" と "flea" には触れない（PSA10 は fetch_psa10.py の担当）。
 
@@ -165,7 +168,7 @@ SNIDAN_RULES = {  # 要実測：ページの作りを見て確定させる
 
 HIGH_VALUE = 3000  # スニダンで毎日取得する価格帯（円）
 SUSPICIOUS_RATIO = 10.0  # 前回比でこれを超える急変は適用しない
-SUSPICIOUS_MIN_YEN = 1000  # 急変の判定は、新旧どちらかがこの額以上のときだけ
+SUSPICIOUS_MIN_YEN = 1000  # 急変の判定は、前回値がこの額以上のときだけ（前回が未満なら仮置き扱いで基準にしない）
 COVERAGE_DROP = 0.5  # セットの一致件数が前回の50%未満なら、そのセットの結果は捨てる
 COVERAGE_MIN_PREV = 10  # 前回の一致件数がこの件数以上のときだけ、上の判定を行う
 
@@ -494,7 +497,8 @@ SERIES_TAG_ALIAS: dict[str, str] = {}
 # 照合の信頼度。小さいほど信頼できる。同じカードに複数 item があるときは、信頼度が高いほうを採用する
 TIER_AGREE = 0  # 名前表記と cardMaster の (series, 番号) が一致
 TIER_NAME = 1  # 名前表記だけで決定（cardMaster は他セットを指す比較用 item）。カード名の検算が必須
-TIER_CM = 2  # 名前表記がなく cardMaster だけで決定。カード名の検算が必須
+TIER_TOP = 2   # トップレベル seriesCode/modelNumber（M7 の cardMaster:null 行）。完全一致＋名前検算が必須
+TIER_CM = 3    # 名前表記がなく cardMaster だけで決定。カード名の検算が必須
 
 
 def parse_name_tag(name: str) -> tuple[str, int] | None:
@@ -509,7 +513,14 @@ def parse_name_tag(name: str) -> tuple[str, int] | None:
 
 def parse_soubapro_item(item: dict) -> dict | None:
     """API の item 1件 → 照合に必要な項目。価格がなければ None。
-    tag_* は item.name 末尾の表記から、cm_* は cardMaster から取った (series, 番号)"""
+    tag_* は item.name 末尾の表記、top_* はトップレベル seriesCode/modelNumber
+    （2026-12-17 実応答: M7 行は cardMaster:null で素の名前や
+    "メガルカリオZex (MUR) {114/078} [M7/ハドウシーカー] [MEGA]" 形のため、
+    ここを捨てると no_key になる）、cm_* は cardMaster の (series, 番号)。
+    1円等の極低価格行も実在する。捏造扱いも無条件の美化もせず、API値の
+    まま既存規則で扱う: 初回はそのまま入り、前回1,000円未満は急変基準に
+    ならないので後日の本来価格も止まらない。前回1,000円以上からの
+    10倍超の急変だけ is_suspicious で未適用・前回保持になる。"""
     if not isinstance(item, dict):
         return None
     price = parse_yen(item.get("highestPriceYen"))
@@ -523,6 +534,8 @@ def parse_soubapro_item(item: dict) -> dict | None:
         "price": price,
         "tag_series": tag[0] if tag else None,
         "tag_num": tag[1] if tag else None,
+        "top_series": str(item.get("seriesCode") or "").upper() or None,
+        "top_num": card_num(item.get("modelNumber")),
         "cm_series": str(cm.get("seriesCode") or "").upper() or None,
         "cm_num": card_num(cm.get("modelNumber")),
     }
@@ -576,7 +589,8 @@ def _name_ok(master_name: str, item_name: str) -> bool:
 # バリアント誤採用ガード（狭い版、v1.2.4）で「レアリティ表記」として扱い、
 # バリアント修飾とみなさない（）括弧の中身
 RARITY_PARENS = {"SAR", "SR", "UR", "HR", "RRR", "RR", "R", "U", "C", "AR", "SEC", "SSR",
-                 "CSR", "CHR", "SSP", "SP", "H", "SA", "SR仕様", "HR仕様"}
+                 "CSR", "CHR", "SSP", "SP", "H", "SA", "SR仕様", "HR仕様",
+                 "MUR"}  # MEGA期 "(MUR)" はバリアント修飾ではなくレアリティ
 
 
 def _item_base_name(name: str) -> str:
@@ -634,17 +648,30 @@ def resolve_item(r: dict, series: str, idx, master,
     決め方：
     1) 名前表記あり ＆ cardMaster と一致            → TIER_AGREE（カード名の検算なし）
     2) 名前表記あり ＆ cardMaster が別カードを指す   → TIER_NAME（カード名の検算が通ったときだけ）
-    3) 名前表記なし                                  → cardMaster で TIER_CM（カード名の検算が通ったときだけ）
-    名前表記のセット記号がマスターに存在しない場合は、読み違いとみなして 3) に回す。
-    いずれも、決まった series が検索中のセットと違えば採用しない（他セットの価格は、そのセットの回で取る）"""
+    3) 名前表記なし・トップレベル seriesCode/modelNumber あり
+                                                     → TIER_TOP（シリーズ完全一致＋名前検算）
+    4) それもなし                                    → cardMaster で TIER_CM（カード名の検算が通ったときだけ）
+    名前表記のセット記号がマスターに存在しない場合は、読み違いとみなして 3) 以降に回す。
+    名前表記がある item の既存判定は変えない。表記が無くトップレベルと
+    cardMaster が矛盾する item は key_conflict で捨てる（比較用 item の
+    混入を新キーで増やさない）。
+    いずれも、決まった series が検索中のセットと完全一致しなければ採用しない
+    （SM7 を M7 に入れない。他セットの価格は、そのセットの回で取る）"""
     if r["tag_series"] is not None and r["tag_series"] not in known_series:
         r = dict(r, tag_series=None, tag_num=None)  # マスターにないセット記号 = 表記の読み違い → 表記なし扱い
+    top = (r.get("top_series"), r.get("top_num"))
+    top = top if top[0] is not None and top[1] is not None else None
+    cm = (r["cm_series"], r["cm_num"])
+    cm = cm if cm[0] is not None and cm[1] is not None else None
     if r["tag_series"] is not None:
         key_series, key_num = r["tag_series"], r["tag_num"]
-        agree = (r["cm_series"], r["cm_num"]) == (key_series, key_num)
-        tier = TIER_AGREE if agree else TIER_NAME
-    elif r["cm_series"] is not None and r["cm_num"] is not None:
-        key_series, key_num, tier = r["cm_series"], r["cm_num"], TIER_CM
+        tier = TIER_AGREE if cm == (key_series, key_num) else TIER_NAME
+    elif top is not None:
+        if cm is not None and cm != top:
+            return None, None, "key_conflict"
+        (key_series, key_num), tier = top, TIER_TOP
+    elif cm is not None:
+        (key_series, key_num), tier = cm, TIER_CM
     else:
         return None, None, "no_key"
     if key_series != series:
@@ -672,8 +699,8 @@ def fetch_tcgpro(http: Http, idx, master, meta, today: dt.date,
     """全セットを取得 → ({masterId: 買取価格}, 集計)"""
     prices: dict[str, int] = {}
     st = {"series": 0, "series_failed": 0, "series_empty": 0, "api_items": 0, "matched": 0,
-          "by_agree": 0, "by_name": 0, "by_cm": 0,
-          "other_series": 0, "unmatched": 0, "name_check_fail": 0, "ambiguous": 0, "no_key": 0,
+          "by_agree": 0, "by_name": 0, "by_top": 0, "by_cm": 0,
+          "other_series": 0, "unmatched": 0, "name_check_fail": 0, "ambiguous": 0, "no_key": 0, "key_conflict": 0,
           "dup_same": 0, "dup_lower_tier": 0, "conflict": 0, "coverage_drop": 0,
           "master_not_found": 0}
     samples: dict[str, list[str]] = {}
@@ -719,6 +746,7 @@ def fetch_tcgpro(http: Http, idx, master, meta, today: dt.date,
             if audit:
                 audit.write(json.dumps({"series": series, "name": r["name"], "price": r["price"],
                                        "tag": [r["tag_series"], r["tag_num"]],
+                                       "top": [r.get("top_series"), r.get("top_num")],
                                        "cm": [r["cm_series"], r["cm_num"]],
                                        "mid": mid, "tier": tier, "why": why}, ensure_ascii=False) + "\n")
             if mid is None:
@@ -747,7 +775,7 @@ def fetch_tcgpro(http: Http, idx, master, meta, today: dt.date,
             if mid in conflicted:
                 continue  # 価格が食い違ったカードは前回値を保持
             got[mid] = price
-            st[("by_agree", "by_name", "by_cm")[tier]] += 1
+            st[("by_agree", "by_name", "by_top", "by_cm")[tier]] += 1
         # マスターにあるのに API から1件も取れなかったカード（未収録 or 照合漏れ）
         missing = [mid for mid, m in master.items() if m["series"] == series and mid not in got
                    and mid not in conflicted]
@@ -879,7 +907,14 @@ def fetch_snidan(http: Http, targets: list[str], snidan_map: dict,
 # ============================================================================
 
 def is_suspicious(old: int | None, new: int) -> bool:
-    if not old or max(old, new) < SUSPICIOUS_MIN_YEN:
+    """前回1,000円以上のときだけ10倍超・1/10未満を急変とする。
+
+    前回なし／1,000円未満は基準にしない。1円等の仮置き・極低価格が一度
+    入ると本来価格が「10倍超」になって永久に適用されなくなるためで、
+    新値の大きさは判定条件に入れない。逆向き（前回1,000円以上→1円等）は
+    1/10未満として止まり、前回値が保持される。ちょうど10倍・ちょうど1/10は
+    従来どおり急変ではない（「超」／「未満」）。"""
+    if not old or old < SUSPICIOUS_MIN_YEN:
         return False
     r = new / old
     return r > SUSPICIOUS_RATIO or r < 1 / SUSPICIOUS_RATIO

@@ -128,12 +128,32 @@ class StatusTest(unittest.TestCase):
                 {"singles": [], "boxes": [], "packs": [], "sets": []}))
             class Http:
                 def get_text(self, url):
+                    if url == nsi.OFFICIAL_INDEX_URL:
+                        return ('<a href="/rules/regulation/mega.html">'
+                                '「ポケモンカードゲーム MEGA」 シリーズ</a>')
                     return '<a href="/ex/m8/">拡張パック「テスト」</a>'
             out = nsi.run_pokemon(root=root, http=Http(), dry_run=True,
                                   known_product_count=20)
             self.assertEqual(out["status"], "skipped_safety")
             self.assertEqual(out["official_product_count"], 1)
             self.assertIn("dropped 20 -> 1", out["errors"][0])
+            self.assertTrue(out["degraded"])
+
+    def test_degraded_real_change_updates_time_but_not_official_baseline(self):
+        s = st.default_status()
+        st.record_result(s, "pokemon", result(
+            "no_change", "2027-01-01T09:00:00+09:00",
+            official_product_count=10), armed=True)
+        st.record_result(s, "pokemon", result(
+            "skipped_safety", "2027-01-02T10:00:00+09:00",
+            official_product_count=0, degraded=True, data_changed=True,
+            filled=["m7-079:image"], errors=["official 0"]), armed=True)
+        title = s["titles"]["pokemon"]
+        self.assertEqual(title["last_updated_at"], "2027-01-02T10:00:00+09:00")
+        self.assertEqual(title["official_product_count"], 10)
+        self.assertEqual(title["last_observed_product_count"], 0)
+        self.assertEqual(title["skip"]["consecutive_count"], 1)
+        self.assertTrue(title["recent_runs"][-1]["degraded"])
 
     def test_unarmed_is_dry_run_and_not_repeated_heavily(self):
         with tempfile.TemporaryDirectory() as td:

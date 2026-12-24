@@ -17,6 +17,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import new_set_ingestion as nsi  # noqa: E402
 
 INDEX = nsi.OFFICIAL_INDEX_URL
+SERIES = "https://www.pokemon-card.com/rules/regulation/mega.html"
+SV = "https://www.pokemon-card.com/rules/regulation/sv.html"
 CARDSTOP_M8 = "https://price.cardstophk.com/en/cardlist/pokemon/m8/"
 FUJI_M8 = "https://example.jp/card-lists/test/"
 
@@ -48,8 +50,20 @@ class FakeHttp:
         return self.images if isinstance(self.images, bool) else url in self.images
 
 
-def index_html(code="m8", name="テストシーカー"):
+def index_html():
+    return ('<a href="/rules/regulation/mega.html">「ポケモンカードゲーム MEGA」 シリーズ</a>'
+            '<a href="/rules/regulation/sv.html">「ポケモンカードゲーム スカーレット＆バイオレット」シリーズ</a>'
+            # 実ページ同様、同じ一覧の再掲は一意化される
+            '<a href="/rules/regulation/mega.html">「ポケモンカードゲーム MEGA」 シリーズ</a>')
+
+
+def series_html(code="m8", name="テストシーカー"):
     return f'<a href="/ex/{code}/">拡張パック「{name}」</a>'
+
+
+def official_text(code="m8", name="テストシーカー", page=None):
+    return {INDEX: index_html(),
+            SERIES: series_html(code, name) if page is None else page}
 
 
 def empty_master():
@@ -101,6 +115,17 @@ def m8_master():
 
 LINKS_M8 = {"m8": {"url": "https://www.pokemon-card.com/ex/m8/",
                    "text": "拡張パック「テストシーカー」"}}
+OFFICIAL_BASELINE_M8 = {
+    "official_links": LINKS_M8,
+    "official_products": [{"code": "m8",
+                           "url": "https://www.pokemon-card.com/ex/m8/",
+                           "text": "拡張パック「テストシーカー」"}],
+    "official_product_count": 1,
+    "official_series_url": SERIES,
+    "official_series_text": "「ポケモンカードゲーム MEGA」 シリーズ",
+    "official_series_urls": [SERIES, SV],
+    "official_series_count": 2,
+}
 
 
 class EventDrivenTest(unittest.TestCase):
@@ -110,14 +135,14 @@ class EventDrivenTest(unittest.TestCase):
             events = [{"kind": "release", "at": "2027-01-22T09:00:00+09:00",
                        "done_at": None}]
             write_root(root, m8_master(),
-                       {"official_links": LINKS_M8,
+                       {**OFFICIAL_BASELINE_M8,
                         "sets": {"m8": m8_info(events)}})
             before = {p.name: p.read_bytes() for p in (root / "data").iterdir()}
-            http = FakeHttp(text={INDEX: index_html()})
+            http = FakeHttp(text={**official_text()})
             out = nsi.run_pokemon(root=root, now="2026-12-16T18:00:00+09:00",
                                   http=http)
             self.assertEqual(out["status"], "no_change")
-            self.assertEqual(http.calls, [INDEX])  # 軽い公式差分確認だけ
+            self.assertEqual(http.calls, [INDEX, SERIES])  # 索引＋最新シリーズだけ
             self.assertEqual(before,
                              {p.name: p.read_bytes() for p in (root / "data").iterdir()})
 
@@ -134,7 +159,7 @@ class EventDrivenTest(unittest.TestCase):
                              {"localId": "2", "name": "テストex"},
                              {"localId": "3", "name": "テストモン"}]}
             http = FakeHttp(
-                text={INDEX: index_html(),
+                text={**official_text(),
                       "https://www.pokemon-card.com/ex/m8/": product},
                 json_data={"https://api.tcgdex.net/v2/ja/sets/M8": tcg,
                            "https://api.tcgdex.net/v2/ja/cards/M8-1":
@@ -171,10 +196,13 @@ class EventDrivenTest(unittest.TestCase):
                        "at": "2027-02-21T09:00:00+09:00", "done_at": None}]
             write_root(root, m8_master(),
                        {"official_links": LINKS_M8,
-                        "sets": {"m8": m8_info(events)},
+                        "sets": {"m8": m8_info(events, cards={"m8-003": {
+                            "visual_checked": {
+                                "url": "https://example.jp/img/m8-003.jpg",
+                                "checked_at": "2027-01-24", "by": "test"}}})},
                         "last_inventory_at": "2027-01-20T09:00:00+09:00"})
             http = FakeHttp(text={
-                INDEX: index_html(),
+                **official_text(),
                 CARDSTOP_M8: "003/002 AR Testmon テストモン Third-party card image",
                 FUJI_M8: ('<img src="https://example.jp/img/m8-003.jpg">'
                           "003/002 TestmonテストモンAR")})
@@ -189,11 +217,11 @@ class EventDrivenTest(unittest.TestCase):
             info = read(root, "new-set-state.json")["pokemon"]["sets"]["m8"]
             self.assertEqual(info["cards"]["m8-003"]["status"], "provisional")
             # 節目を消化した直後は、また重い取得をしない（冪等）。
-            http2 = FakeHttp(text={INDEX: index_html()})
+            http2 = FakeHttp(text={**official_text()})
             out2 = nsi.run_pokemon(root=root, now="2027-01-25T11:00:00+09:00",
                                    http=http2)
             self.assertEqual(out2["status"], "no_change")
-            self.assertEqual(http2.calls, [INDEX])
+            self.assertEqual(http2.calls, [INDEX, SERIES])
 
     def test_fetch_failure_keeps_master_and_sets_retry(self):
         with tempfile.TemporaryDirectory() as d:
@@ -206,7 +234,7 @@ class EventDrivenTest(unittest.TestCase):
                         "last_inventory_at": "2027-01-20T09:00:00+09:00"})
             before = (root / "data/master.json").read_bytes()
             http = FakeHttp(
-                text={INDEX: index_html()},
+                text={**official_text()},
                 errors={"https://api.tcgdex.net/v2/ja/sets/M8":
                         nsi.SourceError("HTTP 503")})
             out = nsi.run_pokemon(root=root, now="2027-01-22T10:00:00+09:00",
@@ -226,14 +254,175 @@ class EventDrivenTest(unittest.TestCase):
                         "sets": {"m8": m8_info(events)},
                         "last_inventory_at": "2027-01-20T09:00:00+09:00"})
             before = (root / "data/master.json").read_bytes()
-            # 既存 m8-001 と名前が矛盾する合意データ + 正しい新規1枚。
-            body = "001/002 C Other べつのモン 003/002 AR Testmon テストモン"
-            http = FakeHttp(text={INDEX: index_html(), CARDSTOP_M8: body,
+            # 同一源内の重複矛盾（隔離対象でない安全異常）+ 正しい新規1枚。
+            body = ("001/002 C Testmon テストモン 001/002 C Other べつのモン "
+                    "003/002 AR Testmon テストモン")
+            http = FakeHttp(text={**official_text(), CARDSTOP_M8: body,
                                   FUJI_M8: body})
             out = nsi.run_pokemon(root=root, now="2027-01-22T10:00:00+09:00",
                                   http=http)
             self.assertEqual(out["status"], "skipped_safety")
             self.assertEqual((root / "data/master.json").read_bytes(), before)
+
+
+MEGA_PAGE = """
+<a href="/ex/m7/">拡張パック「ハドウシーカー」</a>
+<a href="https://www.30th.pokemon-card.com/product/m6a">拡張パック「30th CELEBRATION」</a>
+<a href="/ex/m6/">拡張パック「ストームエメラルダ」</a>
+<a href="/ex/m5/index.html">拡張パック「アビスアイ」</a>
+<a href="/ex/m4/">拡張パック「ニンジャスピナー」</a>
+<a href="/ex/m3/">拡張パック「ムニキスゼロ」</a>
+<a href="/ex/m2a/">ハイクラスパック「MEGAドリームex」</a>
+<a href="/ex/m2/">拡張パック「インフェルノX」</a>
+<a href="/ex/m1/">拡張パック「メガブレイブ」</a>
+<a href="/ex/m1/">拡張パック「メガシンフォニア」</a>
+<a href="/ex/mc/">スタートデッキ100 バトルコレクション</a>
+<a href="https://example.com/ex/zz/">拡張パック「外部」</a>
+"""
+
+
+class RegulationAndDegradedTest(unittest.TestCase):
+    def test_real_shaped_mega_10_products_9_codes(self):
+        series = nsi.parse_regulation_index(index_html())
+        self.assertEqual([x["url"] for x in series], [SERIES, SV])
+        parsed = nsi.parse_official_series(MEGA_PAGE, SERIES)
+        self.assertEqual((parsed["product_count"], parsed["code_count"]), (10, 9))
+        self.assertEqual(parsed["links"]["m6a"]["url"],
+                         "https://www.30th.pokemon-card.com/product/m6a")
+        self.assertTrue(parsed["links"]["m5"]["url"].endswith("/ex/m5/index.html"))
+        self.assertEqual([x["text"] for x in parsed["products"]
+                          if x["code"] == "m1"],
+                         ["拡張パック「メガブレイブ」",
+                          "拡張パック「メガシンフォニア」"])
+        self.assertNotIn("mc", parsed["links"])
+        self.assertNotIn("zz", parsed["links"])
+
+    def test_known_m1l_m1s_and_old_codes_do_not_announce(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            master = empty_master()
+            master["singles"] = [
+                {"id": f"{c}-001", "image": None, "jan": None, "name": c,
+                 "number": "001/001", "rarity": "C", "set": c}
+                for c in ("m1l", "m1s", "m2", "m2a", "m3", "m4", "m5",
+                          "m6", "m6a", "m7")]
+            write_root(root, master)
+            http = FakeHttp(text=official_text(page=MEGA_PAGE))
+            out = nsi.run_pokemon(root=root, now="2026-12-17T17:00:00+09:00",
+                                  http=http, dry_run=True)
+            self.assertEqual(out["status"], "no_change", out)
+            self.assertEqual((out["official_product_count"],
+                              out["official_code_count"]), (10, 9))
+            self.assertEqual(http.calls, [INDEX, SERIES])
+
+    def test_unseen_first_series_is_new_and_count_baseline_resets(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            write_root(root, empty_master(), {
+                **OFFICIAL_BASELINE_M8, "official_product_count": 10})
+            nxt = "https://www.pokemon-card.com/rules/regulation/next.html"
+            index = ('<a href="/rules/regulation/next.html">「次」シリーズ</a>'
+                     + index_html())
+            http = FakeHttp(text={
+                INDEX: index,
+                nxt: '<a href="/ex/n1/">拡張パック「次シーカー」</a>',
+                "https://www.pokemon-card.com/ex/n1/":
+                    "<h1>拡張パック「次シーカー」</h1>発売日：2027年9月1日"})
+            out = nsi.run_pokemon(root=root, now="2027-08-01T10:00:00+09:00",
+                                  http=http, known_product_count=10)
+            self.assertEqual(out["status"], "updated", out)
+            self.assertTrue(out["official_new_series"])
+            self.assertIsNone(out["known_product_count"])
+            self.assertEqual(out["trigger"], {"n1": "announcement"})
+            state = read(root, "new-set-state.json")["pokemon"]
+            self.assertEqual(state["official_series_url"], nxt)
+            self.assertEqual(state["official_product_count"], 1)
+
+    def test_old_series_returning_to_front_is_safety(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            write_root(root, m8_master(), OFFICIAL_BASELINE_M8)
+            index = ('<a href="/rules/regulation/sv.html">「SV」シリーズ</a>'
+                     '<a href="/rules/regulation/mega.html">「MEGA」シリーズ</a>')
+            http = FakeHttp(text={INDEX: index})
+            out = nsi.run_pokemon(root=root, now="2027-01-01T10:00:00+09:00",
+                                  http=http)
+            self.assertEqual(out["status"], "skipped_safety")
+            self.assertTrue(out["degraded"])
+            self.assertEqual(http.calls, [INDEX])
+
+    @staticmethod
+    def _degraded_root(root):
+        events = [{"kind": "release", "at": "2027-01-22T09:00:00+09:00",
+                   "done_at": None},
+                  {"kind": "release_plus_30d",
+                   "at": "2027-02-21T09:00:00+09:00", "done_at": None}]
+        write_root(root, m8_master(), {
+            **OFFICIAL_BASELINE_M8,
+            "sets": {"m8": m8_info(events)},
+            "last_inventory_at": "2026-01-01T09:00:00+09:00",
+            "pending": {"source:m8:carddex:cards": {
+                "key": "source:m8:carddex:cards", "kind": "source",
+                "code": "m8", "entity_id": "carddex", "field": "cards",
+                "status": "retry", "reason": "pipeline_source_added",
+                "next_retry_at": "2027-01-22T09:00:00+09:00",
+                "first_seen_at": "2027-01-22T09:00:00+09:00",
+                "attempts": 0}}})
+
+    def test_official_zero_processes_only_due_queue(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            self._degraded_root(root)
+            body = "003/002 AR Testmon テストモン"
+            http = FakeHttp(text={**official_text(page="<html>changed</html>"),
+                                  CARDSTOP_M8: body, FUJI_M8: body})
+            out = nsi.run_pokemon(root=root, now="2027-01-22T10:00:00+09:00",
+                                  http=http)
+            self.assertEqual(out["status"], "skipped_safety", out)
+            self.assertTrue(out["degraded"])
+            self.assertEqual(out["trigger"], {"m8": "retry_due"})
+            self.assertEqual(out["products"], [])
+            self.assertTrue(out["data_changed"])
+            self.assertIn("m8-003", [x["id"] for x in
+                                     read(root, "master.json")["singles"]])
+            state = read(root, "new-set-state.json")["pokemon"]
+            for key, value in OFFICIAL_BASELINE_M8.items():
+                self.assertEqual(state[key], value, key)
+            self.assertFalse(state["sets"]["m8"]["events"][0]["done_at"])
+            self.assertEqual(state["last_inventory_at"],
+                             "2026-01-01T09:00:00+09:00")
+
+    def test_fetch_failure_degraded_and_card_safety_rolls_back(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            self._degraded_root(root)
+            before = (root / "data/master.json").read_bytes()
+            body = ("001/002 C Testmon テストモン 001/002 C Other べつのモン "
+                    "003/002 AR Testmon テストモン")
+            http = FakeHttp(text={CARDSTOP_M8: body, FUJI_M8: body},
+                            errors={INDEX: nsi.SourceError("HTTP 503 official")})
+            out = nsi.run_pokemon(root=root, now="2027-01-22T10:00:00+09:00",
+                                  http=http)
+            self.assertEqual(out["status"], "skipped_safety", out)
+            self.assertTrue(out["degraded"])
+            self.assertFalse(out["data_changed"])
+            self.assertEqual((root / "data/master.json").read_bytes(), before)
+            state = read(root, "new-set-state.json")["pokemon"]
+            self.assertEqual(state["official_product_count"], 1)
+            self.assertFalse(state["sets"]["m8"]["events"][0]["done_at"])
+            self.assertEqual(state["last_inventory_at"],
+                             "2026-01-01T09:00:00+09:00")
+            self.assertTrue(state["sets"]["m8"]["retry_after"])
+
+    def test_parse_failure_is_degraded_skip(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            write_root(root, m8_master(), OFFICIAL_BASELINE_M8)
+            out = nsi.run_pokemon(root=root, now="2027-01-01T10:00:00+09:00",
+                                  http=FakeHttp(text={INDEX: None}))
+            self.assertEqual(out["status"], "skipped_safety")
+            self.assertTrue(out["degraded"])
+            self.assertIn("parse failure", out["errors"][0])
 
 
 class PlanTest(unittest.TestCase):
@@ -259,16 +448,64 @@ class PlanTest(unittest.TestCase):
             nsi.plan_ingestion(m8_master(), None, m8_info(),
                                [self.src("a", dup)])
 
+    def test_official_confirmed_conflict_quarantined_others_proceed(self):
+        # M7実例の縮小形: 公式Cに対し構造化源だけU。既存を守り他行は入る
+        cards = [{"number": "001/002", "name": "テストモン", "rarity": "U",
+                  "image": "https://example.jp/wrong.jpg"},
+                 {"number": "003/002", "name": "テストモン", "rarity": "AR",
+                  "image": None}]
+        info = m8_info(cards={"m8-001": {"status": "confirmed",
+                                         "sources": ["official"],
+                                         "number": "001/002"}})
+        plan = nsi.plan_ingestion(m8_master(), None, info,
+                                  [self.src("carddex", cards, "structured")])
+        by_id = {x["id"]: x for x in plan["master"]["singles"]}
+        self.assertEqual(by_id["m8-001"]["rarity"], "C")
+        self.assertIsNone(by_id["m8-001"]["image"])  # 隔離行の画像も入れない
+        self.assertIn("m8-003", by_id)
+        self.assertNotIn("m8-001", plan["card_state"])  # 既存状態に触らない
+        self.assertEqual(plan["alerts"], [])
+        self.assertEqual(plan["quarantined"][0]["resolution"],
+                         "existing_official_kept")
+
+    def test_non_official_conflict_quarantined_with_manual_alert(self):
+        cards = [{"number": "001/002", "name": "テストモン", "rarity": "U",
+                  "image": None}]
+        plan = nsi.plan_ingestion(m8_master(), None, m8_info(),
+                                  [self.src("carddex", cards, "structured")])
+        self.assertEqual(plan["master"]["singles"][0]["rarity"], "C")
+        self.assertEqual(plan["alerts"][0]["type"], "existing_record_conflict")
+        self.assertTrue(any(x["status"] == "manual"
+                            for x in plan["pending_upserts"]))
+
+    def test_systematic_conflicts_and_number_conflict_stay_safety(self):
+        master = m8_master()
+        master["singles"] = [
+            {"id": f"m8-{i:03d}", "image": None, "jan": None,
+             "name": f"モン{i}", "number": f"{i:03d}/002", "rarity": "C",
+             "set": "テストシーカー"} for i in range(1, 5)]
+        cards = [{"number": f"{i:03d}/002", "name": f"モン{i}",
+                  "rarity": "U", "image": None} for i in range(1, 5)]
+        with self.assertRaises(nsi.SafetyError):
+            nsi.plan_ingestion(master, None, m8_info(),
+                               [self.src("carddex", cards, "structured")])
+        master["singles"][0]["number"] = "002/002"
+        with self.assertRaises(nsi.SafetyError):
+            nsi.plan_ingestion(master, None, m8_info(),
+                               [self.src("carddex", cards[:1], "structured")])
+
     def test_remote_split_images_and_idempotent(self):
         card = {"number": "003/002", "name": "テストモン", "rarity": "AR",
                 "image": "https://example.jp/m8-003.jpg"}
         sources = [self.src("a", [card]), self.src("b", [dict(card)])]
-        plan = nsi.plan_ingestion(m8_master(), {"items": {}}, m8_info(),
+        info = m8_info(cards={"m8-003": {"visual_checked": {
+            "url": card["image"], "checked_at": "2027-01-24", "by": "test"}}})
+        plan = nsi.plan_ingestion(m8_master(), {"items": {}}, info,
                                   sources, http=FakeHttp())
         rec = plan["master"]["singles"][-1]
         self.assertIsNone(rec["image"])  # split では master は null 維持
         self.assertEqual(plan["images"]["items"]["m8-003"], card["image"])
-        again = nsi.plan_ingestion(plan["master"], plan["images"], m8_info(),
+        again = nsi.plan_ingestion(plan["master"], plan["images"], info,
                                    sources, http=FakeHttp())
         self.assertEqual((again["added"], again["filled"]), ([], []))
         self.assertEqual(again["master"], plan["master"])
@@ -277,7 +514,10 @@ class PlanTest(unittest.TestCase):
         card = {"number": "003/002", "name": "テストモン", "rarity": "AR",
                 "image": "https://example.jp/missing-003.jpg"}
         plan = nsi.plan_ingestion(
-            m8_master(), None, m8_info(),
+            m8_master(), None,
+            m8_info(cards={"m8-003": {"visual_checked": {
+                "url": card["image"], "checked_at": "2027-01-24",
+                "by": "test"}}}),
             [self.src("a", [card]), self.src("b", [dict(card)])],
             http=FakeHttp(images=False))
         self.assertIsNone(plan["master"]["singles"][-1]["image"])
