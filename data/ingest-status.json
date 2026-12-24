@@ -1685,9 +1685,9 @@
     "warnings": []
    },
    "last_dry_run_at": "2026-12-24T09:36:23+09:00",
-   "last_observed_at": "2026-12-24T16:57:10+09:00",
+   "last_observed_at": "2026-12-24T17:48:52+09:00",
    "last_observed_product_count": 5,
-   "last_success_at": "2026-12-24T16:57:10+09:00",
+   "last_success_at": "2026-12-24T17:48:52+09:00",
    "last_updated_at": "2026-12-24T16:57:10+09:00",
    "manual_alerts": [],
    "official_product_count": 5,
@@ -3624,6 +3624,45 @@
       }
      ],
      "warnings": []
+    },
+    {
+     "alerts": [],
+     "at": "2026-12-24T17:48:52+09:00",
+     "dry_run": false,
+     "events": [],
+     "id_mappings": [],
+     "images_filled": 0,
+     "known_product_count": 5,
+     "new_sets": [],
+     "new_singles": 0,
+     "official_product_count": 5,
+     "pending_milestones": [],
+     "pending_summary": {
+      "blocked": 0,
+      "by_kind": {},
+      "manual": 0,
+      "next_retry_at": null,
+      "oldest_first_seen_at": null,
+      "total": 0
+     },
+     "source_results": [
+      {
+       "count": 5,
+       "error": null,
+       "fetched_at": "2026-12-24T17:48:52+09:00",
+       "kind": "official",
+       "metadata": {
+        "sha256": "939f37264fa0db41b6a601d09760bcf3ff224f19cf3bca01ebeba12f5c6eedcc"
+       },
+       "official_total": null,
+       "source": "official_products",
+       "status": "ok",
+       "url": "https://www.onepiece-cardgame.com/products/"
+      }
+     ],
+     "status": "no_change",
+     "triggers": [],
+     "warnings": []
     }
    ],
    "skip": {
@@ -3642,62 +3681,6 @@
      "kind": "official",
      "official_total": null,
      "source": "official_products",
-     "status": "ok"
-    },
-    {
-     "count": 66,
-     "error": null,
-     "kind": "official",
-     "official_total": null,
-     "source": "official_cardlist_index",
-     "status": "ok"
-    },
-    {
-     "count": 0,
-     "error": "no_response_real_url_adapter;pattern_generation_disabled",
-     "kind": "complement",
-     "official_total": null,
-     "source": "limitless",
-     "status": "unavailable"
-    },
-    {
-     "count": 34,
-     "error": null,
-     "kind": "official",
-     "official_total": null,
-     "source": "official_cardlist",
-     "status": "ok"
-    },
-    {
-     "count": 34,
-     "error": null,
-     "kind": "official",
-     "official_total": null,
-     "source": "official_cardlist",
-     "status": "ok"
-    },
-    {
-     "count": 51,
-     "error": null,
-     "kind": "official",
-     "official_total": null,
-     "source": "official_cardlist",
-     "status": "ok"
-    },
-    {
-     "count": 203,
-     "error": null,
-     "kind": "official",
-     "official_total": null,
-     "source": "official_cardlist",
-     "status": "ok"
-    },
-    {
-     "count": 482,
-     "error": null,
-     "kind": "official",
-     "official_total": null,
-     "source": "official_cardlist",
      "status": "ok"
     }
    ]
@@ -4087,9 +4070,9 @@
     "warnings": []
    },
    "last_dry_run_at": "2026-12-24T09:36:23+09:00",
-   "last_observed_at": "2026-12-24T16:57:10+09:00",
+   "last_observed_at": "2026-12-24T17:48:52+09:00",
    "last_observed_product_count": 10,
-   "last_success_at": "2026-12-24T16:57:10+09:00",
+   "last_success_at": "2026-12-24T17:48:52+09:00",
    "last_updated_at": "2026-12-24T16:57:10+09:00",
    "manual_alerts": [],
    "official_product_count": 10,
@@ -4485,6 +4468,66 @@
       "m7": "retry_due"
      },
      "warnings": []
+    },
+    {
+     "added_count": 0,
+     "alerts": [],
+     "at": "2026-12-24T17:48:52+09:00",
+     "corrections": [],
+     "degraded": false,
+     "degraded_reason": null,
+     "dry_run": false,
+     "errors": [],
+     "events": [],
+     "filled_count": 0,
+     "id_mappings": [],
+     "known_product_count": 10,
+     "official_code_count": 9,
+     "official_new_series": false,
+     "official_product_count": 10,
+     "official_series": {
+      "slug": "mega",
+      "text": "「ポケモンカードゲーム MEGA」 シリーズ",
+      "url": "https://www.pokemon-card.com/rules/regulation/mega.html"
+     },
+     "official_series_count": 9,
+     "pending_milestones": [],
+     "pending_summary": {
+      "blocked": 0,
+      "by_kind": {
+       "source": 2
+      },
+      "manual": 0,
+      "next_retry_at": "2026-12-24T22:57:10+09:00",
+      "oldest_first_seen_at": "2026-12-24T16:57:10+09:00",
+      "total": 2
+     },
+     "products_count": 0,
+     "rejected_count": 0,
+     "source_results": [
+      {
+       "code": null,
+       "count": 10,
+       "error": null,
+       "fetched_at": "2026-12-24T17:48:52+09:00",
+       "kind": "official",
+       "metadata": {
+        "code_count": 9,
+        "new_series": false,
+        "product_count_definition": "displayed expansion/high-class pack product rows in the latest regulation series; products sharing one code are counted separately, while official_links/official_code_count are deduplicated by code",
+        "series_count": 9,
+        "series_url": "https://www.pokemon-card.com/rules/regulation/mega.html",
+        "stage": "latest_series"
+       },
+       "official_total": null,
+       "source": "official",
+       "status": "ok",
+       "url": "https://www.pokemon-card.com/rules/regulation/mega.html"
+      }
+     ],
+     "status": "no_change",
+     "trigger": null,
+     "warnings": []
     }
    ],
    "skip": {
@@ -4504,38 +4547,6 @@
      "official_total": null,
      "source": "official",
      "status": "ok"
-    },
-    {
-     "count": 114,
-     "error": null,
-     "kind": "structured",
-     "official_total": 78,
-     "source": "carddex",
-     "status": "ok"
-    },
-    {
-     "count": 0,
-     "error": "robots.txt disallows https://api.tcgdex.net/v2/ja/sets/M7",
-     "kind": "structured",
-     "official_total": null,
-     "source": "tcgdex",
-     "status": "fetch_error"
-    },
-    {
-     "count": 114,
-     "error": null,
-     "kind": "unofficial",
-     "official_total": 78,
-     "source": "cardstop",
-     "status": "ok"
-    },
-    {
-     "count": 0,
-     "error": "HTTP 403 https://www.fujicardshop.com/card-lists/aura-seeker/",
-     "kind": "unofficial",
-     "official_total": null,
-     "source": "fuji",
-     "status": "fetch_error"
     }
    ]
   }
