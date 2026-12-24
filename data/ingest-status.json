@@ -5,13 +5,235 @@
    "alert_needed": false,
    "alert_reasons": [],
    "armed": false,
-   "dry_run_requested": true,
+   "dry_run_requested": false,
    "last_applied_at": null,
    "last_dry_run": {
     "alerts": [],
     "armed": false,
-    "checked_at": "2026-12-23T13:31:30.673696+09:00",
+    "checked_at": "2026-12-24T09:36:23.958287+09:00",
+    "data_changed": false,
+    "deferred_pending": [],
     "dry_run": true,
+    "error_kind": null,
+    "events": [
+     {
+      "code": "EB06",
+      "due_at": null,
+      "kind": "product_change",
+      "milestone": null,
+      "reason": "product_change"
+     },
+     {
+      "code": "OP18",
+      "due_at": null,
+      "kind": "product_change",
+      "milestone": null,
+      "reason": "product_change"
+     },
+     {
+      "code": "OP19",
+      "due_at": null,
+      "kind": "product_change",
+      "milestone": null,
+      "reason": "product_change"
+     },
+     {
+      "code": "PEB01",
+      "due_at": null,
+      "kind": "product_change",
+      "milestone": null,
+      "reason": "product_change"
+     },
+     {
+      "code": "ST37",
+      "due_at": null,
+      "kind": "product_change",
+      "milestone": null,
+      "reason": "product_change"
+     },
+     {
+      "code": "ST38",
+      "due_at": null,
+      "kind": "product_change",
+      "milestone": null,
+      "reason": "product_change"
+     },
+     {
+      "code": "ST38",
+      "due_at": "2026-12-05",
+      "kind": "milestone",
+      "milestone": "release-14d",
+      "reason": "milestone"
+     },
+     {
+      "code": "ST38",
+      "due_at": "2026-12-12",
+      "kind": "milestone",
+      "milestone": "release-7d",
+      "reason": "milestone"
+     },
+     {
+      "code": "ST38",
+      "due_at": "2026-12-17",
+      "kind": "milestone",
+      "milestone": "release-2d",
+      "reason": "milestone"
+     },
+     {
+      "code": "ST38",
+      "due_at": "2026-12-18",
+      "kind": "milestone",
+      "milestone": "release-1d",
+      "reason": "milestone"
+     },
+     {
+      "code": "ST38",
+      "due_at": "2026-12-19",
+      "kind": "milestone",
+      "milestone": "release",
+      "reason": "milestone"
+     },
+     {
+      "code": "ST38",
+      "due_at": "2026-12-20",
+      "kind": "milestone",
+      "milestone": "release+1d",
+      "reason": "milestone"
+     },
+     {
+      "code": "ST38",
+      "due_at": "2026-12-22",
+      "kind": "milestone",
+      "milestone": "release+3d",
+      "reason": "milestone"
+     },
+     {
+      "code": "ST37",
+      "due_at": "2026-12-05",
+      "kind": "milestone",
+      "milestone": "release-14d",
+      "reason": "milestone"
+     },
+     {
+      "code": "ST37",
+      "due_at": "2026-12-12",
+      "kind": "milestone",
+      "milestone": "release-7d",
+      "reason": "milestone"
+     },
+     {
+      "code": "ST37",
+      "due_at": "2026-12-17",
+      "kind": "milestone",
+      "milestone": "release-2d",
+      "reason": "milestone"
+     },
+     {
+      "code": "ST37",
+      "due_at": "2026-12-18",
+      "kind": "milestone",
+      "milestone": "release-1d",
+      "reason": "milestone"
+     },
+     {
+      "code": "ST37",
+      "due_at": "2026-12-19",
+      "kind": "milestone",
+      "milestone": "release",
+      "reason": "milestone"
+     },
+     {
+      "code": "ST37",
+      "due_at": "2026-12-20",
+      "kind": "milestone",
+      "milestone": "release+1d",
+      "reason": "milestone"
+     },
+     {
+      "code": "ST37",
+      "due_at": "2026-12-22",
+      "kind": "milestone",
+      "milestone": "release+3d",
+      "reason": "milestone"
+     },
+     {
+      "code": "OP18",
+      "due_at": "2026-11-07",
+      "kind": "milestone",
+      "milestone": "release-14d",
+      "reason": "milestone"
+     },
+     {
+      "code": "OP18",
+      "due_at": "2026-11-14",
+      "kind": "milestone",
+      "milestone": "release-7d",
+      "reason": "milestone"
+     },
+     {
+      "code": "OP18",
+      "due_at": "2026-11-19",
+      "kind": "milestone",
+      "milestone": "release-2d",
+      "reason": "milestone"
+     },
+     {
+      "code": "OP18",
+      "due_at": "2026-11-20",
+      "kind": "milestone",
+      "milestone": "release-1d",
+      "reason": "milestone"
+     },
+     {
+      "code": "OP18",
+      "due_at": "2026-11-21",
+      "kind": "milestone",
+      "milestone": "release",
+      "reason": "milestone"
+     },
+     {
+      "code": "OP18",
+      "due_at": "2026-11-22",
+      "kind": "milestone",
+      "milestone": "release+1d",
+      "reason": "milestone"
+     },
+     {
+      "code": "OP18",
+      "due_at": "2026-11-24",
+      "kind": "milestone",
+      "milestone": "release+3d",
+      "reason": "milestone"
+     },
+     {
+      "code": "OP18",
+      "due_at": "2026-11-28",
+      "kind": "milestone",
+      "milestone": "release+7d",
+      "reason": "milestone"
+     },
+     {
+      "code": "OP18",
+      "due_at": "2026-12-05",
+      "kind": "milestone",
+      "milestone": "release+14d",
+      "reason": "milestone"
+     },
+     {
+      "code": "OP18",
+      "due_at": "2026-12-21",
+      "kind": "milestone",
+      "milestone": "release+30d",
+      "reason": "milestone"
+     },
+     {
+      "code": null,
+      "due_at": null,
+      "kind": "inventory",
+      "milestone": null,
+      "reason": "inventory"
+     }
+    ],
     "fetched": [
      "https://www.onepiece-cardgame.com/products/",
      "https://www.onepiece-cardgame.com/cardlist/",
@@ -21,142 +243,74 @@
      "https://www.onepiece-cardgame.com/cardlist/?series=550701",
      "https://www.onepiece-cardgame.com/cardlist/?series=550801",
      "https://www.onepiece-cardgame.com/cardlist/?series=550901",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-001_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-001.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-001_p1_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-001_p1.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-002_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-002.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-002_p1_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-002_p1.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-003_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-003.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-003_p1_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-003_p1.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-004_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-004.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-004_p1_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-004_p1.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-005_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-005.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-005_p1_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-005_p1.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-006_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-006.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-006_p1_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-006_p1.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-007_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-007.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-007_p1_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-007_p1.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-008_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-008.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-008_p1_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-008_p1.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-009_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-009.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-009_p1_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-009_p1.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-010_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-010.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-010_p1_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-010_p1.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-011_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-011.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-011_p1_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-011_p1.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-012_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-012.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-012_p1_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-012_p1.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-013_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-013.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-013_p1_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-013_p1.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-014_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-014.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-014_p1_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-014_p1.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-015_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-015.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-015_p1_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-015_p1.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-016_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-016.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-016_p1_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-016_p1.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-017_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-017.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST37/ST37-017_p1_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-017_p1.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-001_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-001.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-001_p1_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-001_p1.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-002_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-002.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-002_p1_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-002_p1.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-003_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-003.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-003_p1_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-003_p1.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-004_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-004.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-004_p1_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-004_p1.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-005_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-005.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-005_p1_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-005_p1.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-006_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-006.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-006_p1_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-006_p1.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-007_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-007.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-007_p1_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-007_p1.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-008_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-008.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-008_p1_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-008_p1.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-009_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-009.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-009_p1_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-009_p1.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-010_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-010.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-010_p1_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-010_p1.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-011_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-011.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-011_p1_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-011_p1.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-012_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-012.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-012_p1_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-012_p1.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-013_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-013.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-013_p1_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-013_p1.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-014_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-014.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-014_p1_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-014_p1.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-015_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-015.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-015_p1_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-015_p1.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-016_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-016.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-016_p1_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-016_p1.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-017_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-017.png",
-     "HEAD https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST38/ST38-017_p1_JP.webp",
-     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-017_p1.png"
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-001.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-001_p1.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-002.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-002_p1.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-003.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-003_p1.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-004.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-004_p1.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-005.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-005_p1.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-006.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-006_p1.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-007.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-007_p1.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-008.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-008_p1.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-009.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-009_p1.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-010.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-010_p1.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-011.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-011_p1.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-012.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-012_p1.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-013.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-013_p1.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-014.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-014_p1.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-015.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-015_p1.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-016.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-016_p1.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-017.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST37-017_p1.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-001.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-001_p1.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-002.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-002_p1.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-003.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-003_p1.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-004.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-004_p1.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-005.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-005_p1.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-006.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-006_p1.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-007.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-007_p1.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-008.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-008_p1.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-009.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-009_p1.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-010.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-010_p1.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-011.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-011_p1.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-012.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-012_p1.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-013.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-013_p1.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-014.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-014_p1.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-015.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-015_p1.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-016.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-016_p1.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-017.png?261124",
+     "HEAD https://www.onepiece-cardgame.com/images/cardlist/card/ST38-017_p1.png?261124"
     ],
     "id_mappings": [],
     "images_filled": 68,
@@ -336,6 +490,24 @@
       "kind": "release+3d"
      }
     ],
+    "pending_summary": {
+     "blocked": 0,
+     "by_kind": {},
+     "manual": 0,
+     "next_retry_at": null,
+     "oldest_first_seen_at": null,
+     "total": 0
+    },
+    "pipeline_stages": [
+     "event",
+     "fetch",
+     "normalize",
+     "match",
+     "confidence",
+     "safety",
+     "apply",
+     "pending"
+    ],
     "planned_changes": {
      "applied": false,
      "existing_record_changes": [],
@@ -416,6 +588,7 @@
      ],
      "new_singles": [
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st37-001",
@@ -424,9 +597,11 @@
        "printing": "ST37",
        "reprint": false,
        "rowid": "ST37-001",
+       "source": "official_cardlist",
        "variant": "standard"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st37-001~st37~parallel~art-a",
@@ -435,9 +610,11 @@
        "printing": "ST37",
        "reprint": false,
        "rowid": "ST37-001_p1",
+       "source": "official_cardlist",
        "variant": "parallel"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st37-002",
@@ -446,9 +623,11 @@
        "printing": "ST37",
        "reprint": false,
        "rowid": "ST37-002",
+       "source": "official_cardlist",
        "variant": "standard"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st37-002~st37~parallel~art-a",
@@ -457,9 +636,11 @@
        "printing": "ST37",
        "reprint": false,
        "rowid": "ST37-002_p1",
+       "source": "official_cardlist",
        "variant": "parallel"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st37-003",
@@ -468,9 +649,11 @@
        "printing": "ST37",
        "reprint": false,
        "rowid": "ST37-003",
+       "source": "official_cardlist",
        "variant": "standard"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st37-003~st37~parallel~art-a",
@@ -479,9 +662,11 @@
        "printing": "ST37",
        "reprint": false,
        "rowid": "ST37-003_p1",
+       "source": "official_cardlist",
        "variant": "parallel"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st37-004",
@@ -490,9 +675,11 @@
        "printing": "ST37",
        "reprint": false,
        "rowid": "ST37-004",
+       "source": "official_cardlist",
        "variant": "standard"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st37-004~st37~parallel~art-a",
@@ -501,9 +688,11 @@
        "printing": "ST37",
        "reprint": false,
        "rowid": "ST37-004_p1",
+       "source": "official_cardlist",
        "variant": "parallel"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st37-005",
@@ -512,9 +701,11 @@
        "printing": "ST37",
        "reprint": false,
        "rowid": "ST37-005",
+       "source": "official_cardlist",
        "variant": "standard"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st37-005~st37~parallel~art-a",
@@ -523,9 +714,11 @@
        "printing": "ST37",
        "reprint": false,
        "rowid": "ST37-005_p1",
+       "source": "official_cardlist",
        "variant": "parallel"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st37-006",
@@ -534,9 +727,11 @@
        "printing": "ST37",
        "reprint": false,
        "rowid": "ST37-006",
+       "source": "official_cardlist",
        "variant": "standard"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st37-006~st37~parallel~art-a",
@@ -545,9 +740,11 @@
        "printing": "ST37",
        "reprint": false,
        "rowid": "ST37-006_p1",
+       "source": "official_cardlist",
        "variant": "parallel"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st37-007",
@@ -556,9 +753,11 @@
        "printing": "ST37",
        "reprint": false,
        "rowid": "ST37-007",
+       "source": "official_cardlist",
        "variant": "standard"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st37-007~st37~parallel~art-a",
@@ -567,9 +766,11 @@
        "printing": "ST37",
        "reprint": false,
        "rowid": "ST37-007_p1",
+       "source": "official_cardlist",
        "variant": "parallel"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st37-008",
@@ -578,9 +779,11 @@
        "printing": "ST37",
        "reprint": false,
        "rowid": "ST37-008",
+       "source": "official_cardlist",
        "variant": "standard"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st37-008~st37~parallel~art-a",
@@ -589,9 +792,11 @@
        "printing": "ST37",
        "reprint": false,
        "rowid": "ST37-008_p1",
+       "source": "official_cardlist",
        "variant": "parallel"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st37-009",
@@ -600,9 +805,11 @@
        "printing": "ST37",
        "reprint": false,
        "rowid": "ST37-009",
+       "source": "official_cardlist",
        "variant": "standard"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st37-009~st37~parallel~art-a",
@@ -611,9 +818,11 @@
        "printing": "ST37",
        "reprint": false,
        "rowid": "ST37-009_p1",
+       "source": "official_cardlist",
        "variant": "parallel"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st37-010",
@@ -622,9 +831,11 @@
        "printing": "ST37",
        "reprint": false,
        "rowid": "ST37-010",
+       "source": "official_cardlist",
        "variant": "standard"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st37-010~st37~parallel~art-a",
@@ -633,9 +844,11 @@
        "printing": "ST37",
        "reprint": false,
        "rowid": "ST37-010_p1",
+       "source": "official_cardlist",
        "variant": "parallel"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st37-011",
@@ -644,9 +857,11 @@
        "printing": "ST37",
        "reprint": false,
        "rowid": "ST37-011",
+       "source": "official_cardlist",
        "variant": "standard"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st37-011~st37~parallel~art-a",
@@ -655,9 +870,11 @@
        "printing": "ST37",
        "reprint": false,
        "rowid": "ST37-011_p1",
+       "source": "official_cardlist",
        "variant": "parallel"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st37-012",
@@ -666,9 +883,11 @@
        "printing": "ST37",
        "reprint": false,
        "rowid": "ST37-012",
+       "source": "official_cardlist",
        "variant": "standard"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st37-012~st37~parallel~art-a",
@@ -677,9 +896,11 @@
        "printing": "ST37",
        "reprint": false,
        "rowid": "ST37-012_p1",
+       "source": "official_cardlist",
        "variant": "parallel"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st37-013",
@@ -688,9 +909,11 @@
        "printing": "ST37",
        "reprint": false,
        "rowid": "ST37-013",
+       "source": "official_cardlist",
        "variant": "standard"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st37-013~st37~parallel~art-a",
@@ -699,9 +922,11 @@
        "printing": "ST37",
        "reprint": false,
        "rowid": "ST37-013_p1",
+       "source": "official_cardlist",
        "variant": "parallel"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st37-014",
@@ -710,9 +935,11 @@
        "printing": "ST37",
        "reprint": false,
        "rowid": "ST37-014",
+       "source": "official_cardlist",
        "variant": "standard"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st37-014~st37~parallel~art-a",
@@ -721,9 +948,11 @@
        "printing": "ST37",
        "reprint": false,
        "rowid": "ST37-014_p1",
+       "source": "official_cardlist",
        "variant": "parallel"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st37-015",
@@ -732,9 +961,11 @@
        "printing": "ST37",
        "reprint": false,
        "rowid": "ST37-015",
+       "source": "official_cardlist",
        "variant": "standard"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st37-015~st37~parallel~art-a",
@@ -743,9 +974,11 @@
        "printing": "ST37",
        "reprint": false,
        "rowid": "ST37-015_p1",
+       "source": "official_cardlist",
        "variant": "parallel"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st37-016",
@@ -754,9 +987,11 @@
        "printing": "ST37",
        "reprint": false,
        "rowid": "ST37-016",
+       "source": "official_cardlist",
        "variant": "standard"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st37-016~st37~parallel~art-a",
@@ -765,9 +1000,11 @@
        "printing": "ST37",
        "reprint": false,
        "rowid": "ST37-016_p1",
+       "source": "official_cardlist",
        "variant": "parallel"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st37-017",
@@ -776,9 +1013,11 @@
        "printing": "ST37",
        "reprint": false,
        "rowid": "ST37-017",
+       "source": "official_cardlist",
        "variant": "standard"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st37-017~st37~parallel~art-a",
@@ -787,9 +1026,11 @@
        "printing": "ST37",
        "reprint": false,
        "rowid": "ST37-017_p1",
+       "source": "official_cardlist",
        "variant": "parallel"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st38-001",
@@ -798,9 +1039,11 @@
        "printing": "ST38",
        "reprint": false,
        "rowid": "ST38-001",
+       "source": "official_cardlist",
        "variant": "standard"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st38-001~st38~parallel~art-a",
@@ -809,9 +1052,11 @@
        "printing": "ST38",
        "reprint": false,
        "rowid": "ST38-001_p1",
+       "source": "official_cardlist",
        "variant": "parallel"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st38-002",
@@ -820,9 +1065,11 @@
        "printing": "ST38",
        "reprint": false,
        "rowid": "ST38-002",
+       "source": "official_cardlist",
        "variant": "standard"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st38-002~st38~parallel~art-a",
@@ -831,9 +1078,11 @@
        "printing": "ST38",
        "reprint": false,
        "rowid": "ST38-002_p1",
+       "source": "official_cardlist",
        "variant": "parallel"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st38-003",
@@ -842,9 +1091,11 @@
        "printing": "ST38",
        "reprint": false,
        "rowid": "ST38-003",
+       "source": "official_cardlist",
        "variant": "standard"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st38-003~st38~parallel~art-a",
@@ -853,9 +1104,11 @@
        "printing": "ST38",
        "reprint": false,
        "rowid": "ST38-003_p1",
+       "source": "official_cardlist",
        "variant": "parallel"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st38-004",
@@ -864,9 +1117,11 @@
        "printing": "ST38",
        "reprint": false,
        "rowid": "ST38-004",
+       "source": "official_cardlist",
        "variant": "standard"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st38-004~st38~parallel~art-a",
@@ -875,9 +1130,11 @@
        "printing": "ST38",
        "reprint": false,
        "rowid": "ST38-004_p1",
+       "source": "official_cardlist",
        "variant": "parallel"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st38-005",
@@ -886,9 +1143,11 @@
        "printing": "ST38",
        "reprint": false,
        "rowid": "ST38-005",
+       "source": "official_cardlist",
        "variant": "standard"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st38-005~st38~parallel~art-a",
@@ -897,9 +1156,11 @@
        "printing": "ST38",
        "reprint": false,
        "rowid": "ST38-005_p1",
+       "source": "official_cardlist",
        "variant": "parallel"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st38-006",
@@ -908,9 +1169,11 @@
        "printing": "ST38",
        "reprint": false,
        "rowid": "ST38-006",
+       "source": "official_cardlist",
        "variant": "standard"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st38-006~st38~parallel~art-a",
@@ -919,9 +1182,11 @@
        "printing": "ST38",
        "reprint": false,
        "rowid": "ST38-006_p1",
+       "source": "official_cardlist",
        "variant": "parallel"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st38-007",
@@ -930,9 +1195,11 @@
        "printing": "ST38",
        "reprint": false,
        "rowid": "ST38-007",
+       "source": "official_cardlist",
        "variant": "standard"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st38-007~st38~parallel~art-a",
@@ -941,9 +1208,11 @@
        "printing": "ST38",
        "reprint": false,
        "rowid": "ST38-007_p1",
+       "source": "official_cardlist",
        "variant": "parallel"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st38-008",
@@ -952,9 +1221,11 @@
        "printing": "ST38",
        "reprint": false,
        "rowid": "ST38-008",
+       "source": "official_cardlist",
        "variant": "standard"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st38-008~st38~parallel~art-a",
@@ -963,9 +1234,11 @@
        "printing": "ST38",
        "reprint": false,
        "rowid": "ST38-008_p1",
+       "source": "official_cardlist",
        "variant": "parallel"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st38-009",
@@ -974,9 +1247,11 @@
        "printing": "ST38",
        "reprint": false,
        "rowid": "ST38-009",
+       "source": "official_cardlist",
        "variant": "standard"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st38-009~st38~parallel~art-a",
@@ -985,9 +1260,11 @@
        "printing": "ST38",
        "reprint": false,
        "rowid": "ST38-009_p1",
+       "source": "official_cardlist",
        "variant": "parallel"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st38-010",
@@ -996,9 +1273,11 @@
        "printing": "ST38",
        "reprint": false,
        "rowid": "ST38-010",
+       "source": "official_cardlist",
        "variant": "standard"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st38-010~st38~parallel~art-a",
@@ -1007,9 +1286,11 @@
        "printing": "ST38",
        "reprint": false,
        "rowid": "ST38-010_p1",
+       "source": "official_cardlist",
        "variant": "parallel"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st38-011",
@@ -1018,9 +1299,11 @@
        "printing": "ST38",
        "reprint": false,
        "rowid": "ST38-011",
+       "source": "official_cardlist",
        "variant": "standard"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st38-011~st38~parallel~art-a",
@@ -1029,9 +1312,11 @@
        "printing": "ST38",
        "reprint": false,
        "rowid": "ST38-011_p1",
+       "source": "official_cardlist",
        "variant": "parallel"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st38-012",
@@ -1040,9 +1325,11 @@
        "printing": "ST38",
        "reprint": false,
        "rowid": "ST38-012",
+       "source": "official_cardlist",
        "variant": "standard"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st38-012~st38~parallel~art-a",
@@ -1051,9 +1338,11 @@
        "printing": "ST38",
        "reprint": false,
        "rowid": "ST38-012_p1",
+       "source": "official_cardlist",
        "variant": "parallel"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st38-013",
@@ -1062,9 +1351,11 @@
        "printing": "ST38",
        "reprint": false,
        "rowid": "ST38-013",
+       "source": "official_cardlist",
        "variant": "standard"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st38-013~st38~parallel~art-a",
@@ -1073,9 +1364,11 @@
        "printing": "ST38",
        "reprint": false,
        "rowid": "ST38-013_p1",
+       "source": "official_cardlist",
        "variant": "parallel"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st38-014",
@@ -1084,9 +1377,11 @@
        "printing": "ST38",
        "reprint": false,
        "rowid": "ST38-014",
+       "source": "official_cardlist",
        "variant": "standard"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st38-014~st38~parallel~art-a",
@@ -1095,9 +1390,11 @@
        "printing": "ST38",
        "reprint": false,
        "rowid": "ST38-014_p1",
+       "source": "official_cardlist",
        "variant": "parallel"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st38-015",
@@ -1106,9 +1403,11 @@
        "printing": "ST38",
        "reprint": false,
        "rowid": "ST38-015",
+       "source": "official_cardlist",
        "variant": "standard"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st38-015~st38~parallel~art-a",
@@ -1117,9 +1416,11 @@
        "printing": "ST38",
        "reprint": false,
        "rowid": "ST38-015_p1",
+       "source": "official_cardlist",
        "variant": "parallel"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st38-016",
@@ -1128,9 +1429,11 @@
        "printing": "ST38",
        "reprint": false,
        "rowid": "ST38-016",
+       "source": "official_cardlist",
        "variant": "standard"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st38-016~st38~parallel~art-a",
@@ -1139,9 +1442,11 @@
        "printing": "ST38",
        "reprint": false,
        "rowid": "ST38-016_p1",
+       "source": "official_cardlist",
        "variant": "parallel"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st38-017",
@@ -1150,9 +1455,11 @@
        "printing": "ST38",
        "reprint": false,
        "rowid": "ST38-017",
+       "source": "official_cardlist",
        "variant": "standard"
       },
       {
+       "confidence": "confirmed",
        "existing_id_collision": false,
        "existing_record_rewritten": false,
        "id": "st38-017~st38~parallel~art-a",
@@ -1161,11 +1468,162 @@
        "printing": "ST38",
        "reprint": false,
        "rowid": "ST38-017_p1",
+       "source": "official_cardlist",
        "variant": "parallel"
       }
      ],
+     "pending": {},
+     "provenance": {
+      "cards": {
+       "confidence": "confirmed",
+       "source": "official_cardlist"
+      },
+      "images": {
+       "confidence": "confirmed",
+       "source": "official_cardlist",
+       "url": "response_data_src_or_src"
+      },
+      "limitless": "unavailable"
+     },
      "reprints": []
     },
+    "source_results": [
+     {
+      "count": 6,
+      "error": null,
+      "fetched_at": "2026-12-24T09:36:23+09:00",
+      "kind": "official",
+      "metadata": {
+       "sha256": "c6aa83ca595c3a427ade4262b2c68f42bcb6d59cd59f3f6888a2a93f60f77dde"
+      },
+      "official_total": null,
+      "source": "official_products",
+      "status": "ok",
+      "url": "https://www.onepiece-cardgame.com/products/"
+     },
+     {
+      "count": 66,
+      "error": null,
+      "fetched_at": "2026-12-24T09:36:23+09:00",
+      "kind": "official",
+      "metadata": {
+       "sha256": "b91251b3ec973efc239662851a16e85138d9e80fe72f45b5674862ff7e43e473"
+      },
+      "official_total": null,
+      "source": "official_cardlist_index",
+      "status": "ok",
+      "url": "https://www.onepiece-cardgame.com/cardlist/"
+     },
+     {
+      "count": 0,
+      "error": "no_response_real_url_adapter;pattern_generation_disabled",
+      "fetched_at": "2026-12-24T09:36:23+09:00",
+      "kind": "complement",
+      "metadata": {
+       "adopted": false
+      },
+      "official_total": null,
+      "source": "limitless",
+      "status": "unavailable",
+      "url": null
+     },
+     {
+      "count": 34,
+      "error": null,
+      "fetched_at": "2026-12-24T09:36:23+09:00",
+      "kind": "official",
+      "metadata": {
+       "code": "ST37",
+       "confidence": "confirmed",
+       "series_id": "550037",
+       "sha256": "adcd308fd8ae3ba27107c6cf8fc2c7aa3c217ee573ee81749c70eb4598ebdd54"
+      },
+      "official_total": null,
+      "source": "official_cardlist",
+      "status": "ok",
+      "url": "https://www.onepiece-cardgame.com/cardlist/?series=550037"
+     },
+     {
+      "count": 34,
+      "error": null,
+      "fetched_at": "2026-12-24T09:36:23+09:00",
+      "kind": "official",
+      "metadata": {
+       "code": "ST38",
+       "confidence": "confirmed",
+       "series_id": "550038",
+       "sha256": "0de00a0bbdb8c7d4a0305c11ffd84b47f9b39bbef61e534f78c03f96dc7109d6"
+      },
+      "official_total": null,
+      "source": "official_cardlist",
+      "status": "ok",
+      "url": "https://www.onepiece-cardgame.com/cardlist/?series=550038"
+     },
+     {
+      "count": 159,
+      "error": null,
+      "fetched_at": "2026-12-24T09:36:23+09:00",
+      "kind": "official",
+      "metadata": {
+       "code": "OP18",
+       "confidence": "confirmed",
+       "series_id": "550118",
+       "sha256": "b91251b3ec973efc239662851a16e85138d9e80fe72f45b5674862ff7e43e473"
+      },
+      "official_total": null,
+      "source": "official_cardlist",
+      "status": "ok",
+      "url": "https://www.onepiece-cardgame.com/cardlist/?series=550118"
+     },
+     {
+      "count": 51,
+      "error": null,
+      "fetched_at": "2026-12-24T09:36:23+09:00",
+      "kind": "official",
+      "metadata": {
+       "code": "FAMILY",
+       "confidence": "confirmed",
+       "series_id": "550701",
+       "sha256": "b4356bae195ac0403fa55fc8366df599c100c680c2ab463eaaccb82ba8b2de60"
+      },
+      "official_total": null,
+      "source": "official_cardlist",
+      "status": "ok",
+      "url": "https://www.onepiece-cardgame.com/cardlist/?series=550701"
+     },
+     {
+      "count": 203,
+      "error": null,
+      "fetched_at": "2026-12-24T09:36:23+09:00",
+      "kind": "official",
+      "metadata": {
+       "code": "LIMITED",
+       "confidence": "confirmed",
+       "series_id": "550801",
+       "sha256": "6be3825fb4e43e9a95a3e6981a86e240506db19e960a82dc28fe4c8bb6174243"
+      },
+      "official_total": null,
+      "source": "official_cardlist",
+      "status": "ok",
+      "url": "https://www.onepiece-cardgame.com/cardlist/?series=550801"
+     },
+     {
+      "count": 482,
+      "error": null,
+      "fetched_at": "2026-12-24T09:36:23+09:00",
+      "kind": "official",
+      "metadata": {
+       "code": "PROMO",
+       "confidence": "confirmed",
+       "series_id": "550901",
+       "sha256": "b4098b9906d8739d8263cc67e36e747f30f6aaba5b5170105a768df27e7b0e8c"
+      },
+      "official_total": null,
+      "source": "official_cardlist",
+      "status": "ok",
+      "url": "https://www.onepiece-cardgame.com/cardlist/?series=550901"
+     }
+    ],
     "status": "ok",
     "title": "onepiece",
     "triggers": [
@@ -1226,10 +1684,10 @@
     ],
     "warnings": []
    },
-   "last_dry_run_at": "2026-12-23T13:31:30+09:00",
-   "last_observed_at": "2026-12-23T13:31:30+09:00",
+   "last_dry_run_at": "2026-12-24T09:36:23+09:00",
+   "last_observed_at": "2026-12-24T09:36:23+09:00",
    "last_observed_product_count": 6,
-   "last_success_at": "2026-12-23T13:31:30+09:00",
+   "last_success_at": "2026-12-24T09:36:23+09:00",
    "last_updated_at": null,
    "manual_alerts": [],
    "official_product_count": 6,
@@ -1331,6 +1789,14 @@
      "kind": "release+3d"
     }
    ],
+   "pending_summary": {
+    "blocked": 0,
+    "by_kind": {},
+    "manual": 0,
+    "next_retry_at": null,
+    "oldest_first_seen_at": null,
+    "total": 0
+   },
    "recent_runs": [
     {
      "alerts": [],
@@ -2331,6 +2797,540 @@
       {
        "code": "ST38",
        "kind": "release+3d"
+      }
+     ],
+     "status": "ok",
+     "triggers": [
+      {
+       "codes": [
+        "EB06",
+        "OP18",
+        "OP19",
+        "PEB01",
+        "ST37",
+        "ST38"
+       ],
+       "type": "product_change"
+      },
+      {
+       "codes": [
+        "OP18",
+        "ST37",
+        "ST38"
+       ],
+       "milestones": {
+        "OP18": [
+         "release-14d",
+         "release-7d",
+         "release-2d",
+         "release-1d",
+         "release",
+         "release+1d",
+         "release+3d",
+         "release+7d",
+         "release+14d",
+         "release+30d"
+        ],
+        "ST37": [
+         "release-14d",
+         "release-7d",
+         "release-2d",
+         "release-1d",
+         "release",
+         "release+1d",
+         "release+3d"
+        ],
+        "ST38": [
+         "release-14d",
+         "release-7d",
+         "release-2d",
+         "release-1d",
+         "release",
+         "release+1d",
+         "release+3d"
+        ]
+       },
+       "type": "milestone"
+      },
+      {
+       "type": "inventory"
+      }
+     ],
+     "warnings": []
+    },
+    {
+     "alerts": [],
+     "at": "2026-12-24T09:36:23+09:00",
+     "dry_run": true,
+     "events": [
+      {
+       "code": "EB06",
+       "due_at": null,
+       "kind": "product_change",
+       "milestone": null,
+       "reason": "product_change"
+      },
+      {
+       "code": "OP18",
+       "due_at": null,
+       "kind": "product_change",
+       "milestone": null,
+       "reason": "product_change"
+      },
+      {
+       "code": "OP19",
+       "due_at": null,
+       "kind": "product_change",
+       "milestone": null,
+       "reason": "product_change"
+      },
+      {
+       "code": "PEB01",
+       "due_at": null,
+       "kind": "product_change",
+       "milestone": null,
+       "reason": "product_change"
+      },
+      {
+       "code": "ST37",
+       "due_at": null,
+       "kind": "product_change",
+       "milestone": null,
+       "reason": "product_change"
+      },
+      {
+       "code": "ST38",
+       "due_at": null,
+       "kind": "product_change",
+       "milestone": null,
+       "reason": "product_change"
+      },
+      {
+       "code": "ST38",
+       "due_at": "2026-12-05",
+       "kind": "milestone",
+       "milestone": "release-14d",
+       "reason": "milestone"
+      },
+      {
+       "code": "ST38",
+       "due_at": "2026-12-12",
+       "kind": "milestone",
+       "milestone": "release-7d",
+       "reason": "milestone"
+      },
+      {
+       "code": "ST38",
+       "due_at": "2026-12-17",
+       "kind": "milestone",
+       "milestone": "release-2d",
+       "reason": "milestone"
+      },
+      {
+       "code": "ST38",
+       "due_at": "2026-12-18",
+       "kind": "milestone",
+       "milestone": "release-1d",
+       "reason": "milestone"
+      },
+      {
+       "code": "ST38",
+       "due_at": "2026-12-19",
+       "kind": "milestone",
+       "milestone": "release",
+       "reason": "milestone"
+      },
+      {
+       "code": "ST38",
+       "due_at": "2026-12-20",
+       "kind": "milestone",
+       "milestone": "release+1d",
+       "reason": "milestone"
+      },
+      {
+       "code": "ST38",
+       "due_at": "2026-12-22",
+       "kind": "milestone",
+       "milestone": "release+3d",
+       "reason": "milestone"
+      },
+      {
+       "code": "ST37",
+       "due_at": "2026-12-05",
+       "kind": "milestone",
+       "milestone": "release-14d",
+       "reason": "milestone"
+      },
+      {
+       "code": "ST37",
+       "due_at": "2026-12-12",
+       "kind": "milestone",
+       "milestone": "release-7d",
+       "reason": "milestone"
+      },
+      {
+       "code": "ST37",
+       "due_at": "2026-12-17",
+       "kind": "milestone",
+       "milestone": "release-2d",
+       "reason": "milestone"
+      },
+      {
+       "code": "ST37",
+       "due_at": "2026-12-18",
+       "kind": "milestone",
+       "milestone": "release-1d",
+       "reason": "milestone"
+      },
+      {
+       "code": "ST37",
+       "due_at": "2026-12-19",
+       "kind": "milestone",
+       "milestone": "release",
+       "reason": "milestone"
+      },
+      {
+       "code": "ST37",
+       "due_at": "2026-12-20",
+       "kind": "milestone",
+       "milestone": "release+1d",
+       "reason": "milestone"
+      },
+      {
+       "code": "ST37",
+       "due_at": "2026-12-22",
+       "kind": "milestone",
+       "milestone": "release+3d",
+       "reason": "milestone"
+      },
+      {
+       "code": "OP18",
+       "due_at": "2026-11-07",
+       "kind": "milestone",
+       "milestone": "release-14d",
+       "reason": "milestone"
+      },
+      {
+       "code": "OP18",
+       "due_at": "2026-11-14",
+       "kind": "milestone",
+       "milestone": "release-7d",
+       "reason": "milestone"
+      },
+      {
+       "code": "OP18",
+       "due_at": "2026-11-19",
+       "kind": "milestone",
+       "milestone": "release-2d",
+       "reason": "milestone"
+      },
+      {
+       "code": "OP18",
+       "due_at": "2026-11-20",
+       "kind": "milestone",
+       "milestone": "release-1d",
+       "reason": "milestone"
+      },
+      {
+       "code": "OP18",
+       "due_at": "2026-11-21",
+       "kind": "milestone",
+       "milestone": "release",
+       "reason": "milestone"
+      },
+      {
+       "code": "OP18",
+       "due_at": "2026-11-22",
+       "kind": "milestone",
+       "milestone": "release+1d",
+       "reason": "milestone"
+      },
+      {
+       "code": "OP18",
+       "due_at": "2026-11-24",
+       "kind": "milestone",
+       "milestone": "release+3d",
+       "reason": "milestone"
+      },
+      {
+       "code": "OP18",
+       "due_at": "2026-11-28",
+       "kind": "milestone",
+       "milestone": "release+7d",
+       "reason": "milestone"
+      },
+      {
+       "code": "OP18",
+       "due_at": "2026-12-05",
+       "kind": "milestone",
+       "milestone": "release+14d",
+       "reason": "milestone"
+      },
+      {
+       "code": "OP18",
+       "due_at": "2026-12-21",
+       "kind": "milestone",
+       "milestone": "release+30d",
+       "reason": "milestone"
+      },
+      {
+       "code": null,
+       "due_at": null,
+       "kind": "inventory",
+       "milestone": null,
+       "reason": "inventory"
+      }
+     ],
+     "id_mappings": [],
+     "images_filled": 68,
+     "known_product_count": 6,
+     "new_sets": [
+      "ST37",
+      "ST38"
+     ],
+     "new_singles": 68,
+     "official_product_count": 6,
+     "pending_milestones": [
+      {
+       "code": "OP18",
+       "kind": "release-14d"
+      },
+      {
+       "code": "OP18",
+       "kind": "release-7d"
+      },
+      {
+       "code": "OP18",
+       "kind": "release-2d"
+      },
+      {
+       "code": "OP18",
+       "kind": "release-1d"
+      },
+      {
+       "code": "OP18",
+       "kind": "release"
+      },
+      {
+       "code": "OP18",
+       "kind": "release+1d"
+      },
+      {
+       "code": "OP18",
+       "kind": "release+3d"
+      },
+      {
+       "code": "OP18",
+       "kind": "release+7d"
+      },
+      {
+       "code": "OP18",
+       "kind": "release+14d"
+      },
+      {
+       "code": "OP18",
+       "kind": "release+30d"
+      },
+      {
+       "code": "ST37",
+       "kind": "release-14d"
+      },
+      {
+       "code": "ST37",
+       "kind": "release-7d"
+      },
+      {
+       "code": "ST37",
+       "kind": "release-2d"
+      },
+      {
+       "code": "ST37",
+       "kind": "release-1d"
+      },
+      {
+       "code": "ST37",
+       "kind": "release"
+      },
+      {
+       "code": "ST37",
+       "kind": "release+1d"
+      },
+      {
+       "code": "ST37",
+       "kind": "release+3d"
+      },
+      {
+       "code": "ST38",
+       "kind": "release-14d"
+      },
+      {
+       "code": "ST38",
+       "kind": "release-7d"
+      },
+      {
+       "code": "ST38",
+       "kind": "release-2d"
+      },
+      {
+       "code": "ST38",
+       "kind": "release-1d"
+      },
+      {
+       "code": "ST38",
+       "kind": "release"
+      },
+      {
+       "code": "ST38",
+       "kind": "release+1d"
+      },
+      {
+       "code": "ST38",
+       "kind": "release+3d"
+      }
+     ],
+     "pending_summary": {
+      "blocked": 0,
+      "by_kind": {},
+      "manual": 0,
+      "next_retry_at": null,
+      "oldest_first_seen_at": null,
+      "total": 0
+     },
+     "source_results": [
+      {
+       "count": 6,
+       "error": null,
+       "fetched_at": "2026-12-24T09:36:23+09:00",
+       "kind": "official",
+       "metadata": {
+        "sha256": "c6aa83ca595c3a427ade4262b2c68f42bcb6d59cd59f3f6888a2a93f60f77dde"
+       },
+       "official_total": null,
+       "source": "official_products",
+       "status": "ok",
+       "url": "https://www.onepiece-cardgame.com/products/"
+      },
+      {
+       "count": 66,
+       "error": null,
+       "fetched_at": "2026-12-24T09:36:23+09:00",
+       "kind": "official",
+       "metadata": {
+        "sha256": "b91251b3ec973efc239662851a16e85138d9e80fe72f45b5674862ff7e43e473"
+       },
+       "official_total": null,
+       "source": "official_cardlist_index",
+       "status": "ok",
+       "url": "https://www.onepiece-cardgame.com/cardlist/"
+      },
+      {
+       "count": 0,
+       "error": "no_response_real_url_adapter;pattern_generation_disabled",
+       "fetched_at": "2026-12-24T09:36:23+09:00",
+       "kind": "complement",
+       "metadata": {
+        "adopted": false
+       },
+       "official_total": null,
+       "source": "limitless",
+       "status": "unavailable",
+       "url": null
+      },
+      {
+       "count": 34,
+       "error": null,
+       "fetched_at": "2026-12-24T09:36:23+09:00",
+       "kind": "official",
+       "metadata": {
+        "code": "ST37",
+        "confidence": "confirmed",
+        "series_id": "550037",
+        "sha256": "adcd308fd8ae3ba27107c6cf8fc2c7aa3c217ee573ee81749c70eb4598ebdd54"
+       },
+       "official_total": null,
+       "source": "official_cardlist",
+       "status": "ok",
+       "url": "https://www.onepiece-cardgame.com/cardlist/?series=550037"
+      },
+      {
+       "count": 34,
+       "error": null,
+       "fetched_at": "2026-12-24T09:36:23+09:00",
+       "kind": "official",
+       "metadata": {
+        "code": "ST38",
+        "confidence": "confirmed",
+        "series_id": "550038",
+        "sha256": "0de00a0bbdb8c7d4a0305c11ffd84b47f9b39bbef61e534f78c03f96dc7109d6"
+       },
+       "official_total": null,
+       "source": "official_cardlist",
+       "status": "ok",
+       "url": "https://www.onepiece-cardgame.com/cardlist/?series=550038"
+      },
+      {
+       "count": 159,
+       "error": null,
+       "fetched_at": "2026-12-24T09:36:23+09:00",
+       "kind": "official",
+       "metadata": {
+        "code": "OP18",
+        "confidence": "confirmed",
+        "series_id": "550118",
+        "sha256": "b91251b3ec973efc239662851a16e85138d9e80fe72f45b5674862ff7e43e473"
+       },
+       "official_total": null,
+       "source": "official_cardlist",
+       "status": "ok",
+       "url": "https://www.onepiece-cardgame.com/cardlist/?series=550118"
+      },
+      {
+       "count": 51,
+       "error": null,
+       "fetched_at": "2026-12-24T09:36:23+09:00",
+       "kind": "official",
+       "metadata": {
+        "code": "FAMILY",
+        "confidence": "confirmed",
+        "series_id": "550701",
+        "sha256": "b4356bae195ac0403fa55fc8366df599c100c680c2ab463eaaccb82ba8b2de60"
+       },
+       "official_total": null,
+       "source": "official_cardlist",
+       "status": "ok",
+       "url": "https://www.onepiece-cardgame.com/cardlist/?series=550701"
+      },
+      {
+       "count": 203,
+       "error": null,
+       "fetched_at": "2026-12-24T09:36:23+09:00",
+       "kind": "official",
+       "metadata": {
+        "code": "LIMITED",
+        "confidence": "confirmed",
+        "series_id": "550801",
+        "sha256": "6be3825fb4e43e9a95a3e6981a86e240506db19e960a82dc28fe4c8bb6174243"
+       },
+       "official_total": null,
+       "source": "official_cardlist",
+       "status": "ok",
+       "url": "https://www.onepiece-cardgame.com/cardlist/?series=550801"
+      },
+      {
+       "count": 482,
+       "error": null,
+       "fetched_at": "2026-12-24T09:36:23+09:00",
+       "kind": "official",
+       "metadata": {
+        "code": "PROMO",
+        "confidence": "confirmed",
+        "series_id": "550901",
+        "sha256": "b4098b9906d8739d8263cc67e36e747f30f6aaba5b5170105a768df27e7b0e8c"
+       },
+       "official_total": null,
+       "source": "official_cardlist",
+       "status": "ok",
+       "url": "https://www.onepiece-cardgame.com/cardlist/?series=550901"
       }
      ],
      "status": "ok",
@@ -2401,46 +3401,484 @@
     "milestone_keys": [],
     "reason": null,
     "since": null
-   }
+   },
+   "source_summary": [
+    {
+     "count": 6,
+     "error": null,
+     "kind": "official",
+     "official_total": null,
+     "source": "official_products",
+     "status": "ok"
+    },
+    {
+     "count": 66,
+     "error": null,
+     "kind": "official",
+     "official_total": null,
+     "source": "official_cardlist_index",
+     "status": "ok"
+    },
+    {
+     "count": 0,
+     "error": "no_response_real_url_adapter;pattern_generation_disabled",
+     "kind": "complement",
+     "official_total": null,
+     "source": "limitless",
+     "status": "unavailable"
+    },
+    {
+     "count": 34,
+     "error": null,
+     "kind": "official",
+     "official_total": null,
+     "source": "official_cardlist",
+     "status": "ok"
+    },
+    {
+     "count": 34,
+     "error": null,
+     "kind": "official",
+     "official_total": null,
+     "source": "official_cardlist",
+     "status": "ok"
+    },
+    {
+     "count": 159,
+     "error": null,
+     "kind": "official",
+     "official_total": null,
+     "source": "official_cardlist",
+     "status": "ok"
+    },
+    {
+     "count": 51,
+     "error": null,
+     "kind": "official",
+     "official_total": null,
+     "source": "official_cardlist",
+     "status": "ok"
+    },
+    {
+     "count": 203,
+     "error": null,
+     "kind": "official",
+     "official_total": null,
+     "source": "official_cardlist",
+     "status": "ok"
+    },
+    {
+     "count": 482,
+     "error": null,
+     "kind": "official",
+     "official_total": null,
+     "source": "official_cardlist",
+     "status": "ok"
+    }
+   ]
   },
   "pokemon": {
    "alert_needed": false,
    "alert_reasons": [],
    "armed": false,
-   "dry_run_requested": true,
+   "dry_run_requested": false,
    "last_applied_at": null,
    "last_dry_run": {
     "added": [],
     "alerts": [],
     "armed": false,
-    "at": "2026-12-23T13:31:30+09:00",
+    "at": "2026-12-24T09:36:23+09:00",
+    "carddex_usage": {
+     "blocked_429": false,
+     "daily_limit": 1000,
+     "daily_local_cap": 900,
+     "date_utc": "2026-12-24",
+     "per_run_cap": 10,
+     "requests": 2,
+     "run_requests": 2
+    },
+    "corrections": [],
+    "data_changed": false,
+    "degraded": false,
+    "degraded_reason": null,
     "dry_run": true,
-    "errors": [
-     "official product list parsed 0 products; keeping existing"
+    "errors": [],
+    "events": [
+     {
+      "code": "m7",
+      "due_at": "2026-12-24T09:36:23+09:00",
+      "kind": "retry_due",
+      "milestone": null,
+      "reason": "retry_due"
+     }
     ],
-    "filled": [],
-    "heavy_observations": [],
+    "filled": [
+     "m7-079:image",
+     "m7-080:image",
+     "m7-081:image",
+     "m7-082:image",
+     "m7-083:image",
+     "m7-084:image",
+     "m7-085:image",
+     "m7-086:image",
+     "m7-087:image",
+     "m7-088:image",
+     "m7-089:image",
+     "m7-090:image",
+     "m7-091:image",
+     "m7-092:image",
+     "m7-093:image",
+     "m7-094:image",
+     "m7-095:image",
+     "m7-096:image",
+     "m7-097:image",
+     "m7-098:image",
+     "m7-099:image",
+     "m7-100:image",
+     "m7-101:image",
+     "m7-102:image",
+     "m7-103:image",
+     "m7-104:image",
+     "m7-105:image",
+     "m7-106:image",
+     "m7-107:image",
+     "m7-108:image",
+     "m7-109:image",
+     "m7-110:image",
+     "m7-111:image",
+     "m7-112:image",
+     "m7-113:image",
+     "m7-114:image"
+    ],
+    "heavy_observations": [
+     {
+      "code": "m7",
+      "why": "retry_due"
+     }
+    ],
     "id_mappings": [],
     "known_product_count": null,
-    "official_product_count": 0,
+    "official_code_count": 9,
+    "official_new_series": false,
+    "official_product_count": 10,
+    "official_product_count_definition": "displayed expansion/high-class pack product rows in the latest regulation series; products sharing one code are counted separately, while official_links/official_code_count are deduplicated by code",
+    "official_products": [
+     {
+      "code": "m7",
+      "text": "拡張パック「ハドウシーカー」",
+      "url": "https://www.pokemon-card.com/ex/m7/"
+     },
+     {
+      "code": "m6a",
+      "text": "拡張パック「30th CELEBRATION」",
+      "url": "https://www.30th.pokemon-card.com/product/m6a"
+     },
+     {
+      "code": "m6",
+      "text": "拡張パック「ストームエメラルダ」",
+      "url": "https://www.pokemon-card.com/ex/m6/"
+     },
+     {
+      "code": "m5",
+      "text": "拡張パック「アビスアイ」",
+      "url": "https://www.pokemon-card.com/ex/m5/"
+     },
+     {
+      "code": "m4",
+      "text": "拡張パック「ニンジャスピナー」",
+      "url": "https://www.pokemon-card.com/ex/m4/"
+     },
+     {
+      "code": "m3",
+      "text": "拡張パック「ムニキスゼロ」",
+      "url": "https://www.pokemon-card.com/ex/m3/"
+     },
+     {
+      "code": "m2a",
+      "text": "ハイクラスパック「MEGAドリームex」",
+      "url": "https://www.pokemon-card.com/ex/m2a/"
+     },
+     {
+      "code": "m2",
+      "text": "拡張パック「インフェルノX」",
+      "url": "https://www.pokemon-card.com/ex/m2/"
+     },
+     {
+      "code": "m1",
+      "text": "拡張パック「メガブレイブ」",
+      "url": "https://www.pokemon-card.com/ex/m1/"
+     },
+     {
+      "code": "m1",
+      "text": "拡張パック「メガシンフォニア」",
+      "url": "https://www.pokemon-card.com/ex/m1/"
+     }
+    ],
+    "official_series": {
+     "slug": "mega",
+     "text": "「ポケモンカードゲーム MEGA」 シリーズ",
+     "url": "https://www.pokemon-card.com/rules/regulation/mega.html"
+    },
+    "official_series_count": 9,
     "pending_milestones": [],
-    "planned_changes": {},
+    "pending_summary": {
+     "blocked": 0,
+     "by_kind": {
+      "source": 2
+     },
+     "manual": 0,
+     "next_retry_at": "2026-12-24T15:36:23+09:00",
+     "oldest_first_seen_at": "2026-12-24T09:36:23+09:00",
+     "total": 2
+    },
+    "planned_changes": {
+     "added_ids": [],
+     "applied": false,
+     "corrections": [],
+     "data_changed": true,
+     "existing_record_changes": [
+      "m7-079:image",
+      "m7-080:image",
+      "m7-081:image",
+      "m7-082:image",
+      "m7-083:image",
+      "m7-084:image",
+      "m7-085:image",
+      "m7-086:image",
+      "m7-087:image",
+      "m7-088:image",
+      "m7-089:image",
+      "m7-090:image",
+      "m7-091:image",
+      "m7-092:image",
+      "m7-093:image",
+      "m7-094:image",
+      "m7-095:image",
+      "m7-096:image",
+      "m7-097:image",
+      "m7-098:image",
+      "m7-099:image",
+      "m7-100:image",
+      "m7-101:image",
+      "m7-102:image",
+      "m7-103:image",
+      "m7-104:image",
+      "m7-105:image",
+      "m7-106:image",
+      "m7-107:image",
+      "m7-108:image",
+      "m7-109:image",
+      "m7-110:image",
+      "m7-111:image",
+      "m7-112:image",
+      "m7-113:image",
+      "m7-114:image"
+     ],
+     "id_mappings": [],
+     "products": [],
+     "quarantined": [
+      {
+       "candidate_sources": [
+        "carddex"
+       ],
+       "conflicts": [
+        {
+         "candidate": "U",
+         "existing": "C",
+         "field": "rarity"
+        }
+       ],
+       "id": "m7-032",
+       "number": "032/078",
+       "resolution": "existing_official_kept"
+      },
+      {
+       "candidate_sources": [
+        "carddex"
+       ],
+       "conflicts": [
+        {
+         "candidate": "C",
+         "existing": "U",
+         "field": "rarity"
+        }
+       ],
+       "id": "m7-047",
+       "number": "047/078",
+       "resolution": "existing_official_kept"
+      }
+     ]
+    },
     "products": [],
-    "rejected": [],
-    "sets": {},
-    "status": "skipped_safety",
+    "quarantined": [
+     {
+      "candidate_sources": [
+       "carddex"
+      ],
+      "conflicts": [
+       {
+        "candidate": "U",
+        "existing": "C",
+        "field": "rarity"
+       }
+      ],
+      "id": "m7-032",
+      "number": "032/078",
+      "resolution": "existing_official_kept"
+     },
+     {
+      "candidate_sources": [
+       "carddex"
+      ],
+      "conflicts": [
+       {
+        "candidate": "C",
+        "existing": "U",
+        "field": "rarity"
+       }
+      ],
+      "id": "m7-047",
+      "number": "047/078",
+      "resolution": "existing_official_kept"
+     }
+    ],
+    "rejected": [
+     {
+      "conflicts": [
+       {
+        "candidate": "U",
+        "existing": "C",
+        "field": "rarity"
+       }
+      ],
+      "id": "m7-032",
+      "number": "032/078",
+      "reason": "existing_record_conflict_quarantined",
+      "resolution": "existing_official_kept"
+     },
+     {
+      "conflicts": [
+       {
+        "candidate": "C",
+        "existing": "U",
+        "field": "rarity"
+       }
+      ],
+      "id": "m7-047",
+      "number": "047/078",
+      "reason": "existing_record_conflict_quarantined",
+      "resolution": "existing_official_kept"
+     }
+    ],
+    "sets": {
+     "m7": {
+      "accepted": 112,
+      "sources": {
+       "carddex": 114,
+       "cardstop": 114
+      }
+     }
+    },
+    "source_results": [
+     {
+      "code": null,
+      "count": 10,
+      "error": null,
+      "fetched_at": "2026-12-24T09:36:23+09:00",
+      "kind": "official",
+      "metadata": {
+       "code_count": 9,
+       "new_series": false,
+       "product_count_definition": "displayed expansion/high-class pack product rows in the latest regulation series; products sharing one code are counted separately, while official_links/official_code_count are deduplicated by code",
+       "series_count": 9,
+       "series_url": "https://www.pokemon-card.com/rules/regulation/mega.html",
+       "stage": "latest_series"
+      },
+      "official_total": null,
+      "source": "official",
+      "status": "ok",
+      "url": "https://www.pokemon-card.com/rules/regulation/mega.html"
+     },
+     {
+      "code": "m7",
+      "count": 114,
+      "error": null,
+      "fetched_at": "2026-12-24T09:36:23+09:00",
+      "kind": "structured",
+      "metadata": {
+       "attribution": "Data by CardDex https://carddex.dev",
+       "image_rights": "not_granted_by_carddex_terms",
+       "set_id": "ja-M7",
+       "skipped_special_numbers": 0,
+       "total_cards": 114
+      },
+      "official_total": 78,
+      "source": "carddex",
+      "status": "ok",
+      "url": "https://api.carddex.dev/v1/sets/ja-M7/cards?pageSize=250"
+     },
+     {
+      "code": "m7",
+      "count": 0,
+      "error": "robots.txt disallows https://api.tcgdex.net/v2/ja/sets/M7",
+      "fetched_at": "2026-12-24T09:36:23+09:00",
+      "kind": "structured",
+      "metadata": {},
+      "official_total": null,
+      "source": "tcgdex",
+      "status": "fetch_error",
+      "url": "https://api.tcgdex.net/v2/ja/sets/M7"
+     },
+     {
+      "code": "m7",
+      "count": 114,
+      "error": null,
+      "fetched_at": "2026-12-24T09:36:23+09:00",
+      "kind": "unofficial",
+      "metadata": {},
+      "official_total": 78,
+      "source": "cardstop",
+      "status": "ok",
+      "url": "https://price.cardstophk.com/en/cardlist/pokemon/m7/"
+     },
+     {
+      "code": "m7",
+      "count": 0,
+      "error": "HTTP 403 https://www.fujicardshop.com/card-lists/aura-seeker/",
+      "fetched_at": "2026-12-24T09:36:23+09:00",
+      "kind": "unofficial",
+      "metadata": {},
+      "official_total": null,
+      "source": "fuji",
+      "status": "fetch_error",
+      "url": "https://www.fujicardshop.com/card-lists/aura-seeker/"
+     }
+    ],
+    "status": "dry_run",
     "title": "pokemon",
-    "trigger": null,
+    "trigger": {
+     "m7": "retry_due"
+    },
     "warnings": []
    },
-   "last_dry_run_at": "2026-12-23T13:31:30+09:00",
-   "last_observed_at": "2026-12-23T13:31:30+09:00",
-   "last_observed_product_count": 0,
-   "last_success_at": null,
+   "last_dry_run_at": "2026-12-24T09:36:23+09:00",
+   "last_observed_at": "2026-12-24T09:36:23+09:00",
+   "last_observed_product_count": 10,
+   "last_success_at": "2026-12-24T09:36:23+09:00",
    "last_updated_at": null,
    "manual_alerts": [],
-   "official_product_count": null,
+   "official_product_count": 10,
    "pending_milestones": [],
+   "pending_summary": {
+    "blocked": 0,
+    "by_kind": {
+     "source": 2
+    },
+    "manual": 0,
+    "next_retry_at": "2026-12-24T15:36:23+09:00",
+    "oldest_first_seen_at": "2026-12-24T09:36:23+09:00",
+    "total": 2
+   },
    "recent_runs": [
     {
      "added_count": 0,
@@ -2574,17 +4012,183 @@
      "status": "skipped_safety",
      "trigger": null,
      "warnings": []
+    },
+    {
+     "added_count": 0,
+     "alerts": [],
+     "at": "2026-12-24T09:36:23+09:00",
+     "corrections": [],
+     "degraded": false,
+     "degraded_reason": null,
+     "dry_run": true,
+     "errors": [],
+     "events": [
+      {
+       "code": "m7",
+       "due_at": "2026-12-24T09:36:23+09:00",
+       "kind": "retry_due",
+       "milestone": null,
+       "reason": "retry_due"
+      }
+     ],
+     "filled_count": 36,
+     "id_mappings": [],
+     "known_product_count": null,
+     "official_code_count": 9,
+     "official_new_series": false,
+     "official_product_count": 10,
+     "official_series": {
+      "slug": "mega",
+      "text": "「ポケモンカードゲーム MEGA」 シリーズ",
+      "url": "https://www.pokemon-card.com/rules/regulation/mega.html"
+     },
+     "official_series_count": 9,
+     "pending_milestones": [],
+     "pending_summary": {
+      "blocked": 0,
+      "by_kind": {
+       "source": 2
+      },
+      "manual": 0,
+      "next_retry_at": "2026-12-24T15:36:23+09:00",
+      "oldest_first_seen_at": "2026-12-24T09:36:23+09:00",
+      "total": 2
+     },
+     "products_count": 0,
+     "rejected_count": 2,
+     "source_results": [
+      {
+       "code": null,
+       "count": 10,
+       "error": null,
+       "fetched_at": "2026-12-24T09:36:23+09:00",
+       "kind": "official",
+       "metadata": {
+        "code_count": 9,
+        "new_series": false,
+        "product_count_definition": "displayed expansion/high-class pack product rows in the latest regulation series; products sharing one code are counted separately, while official_links/official_code_count are deduplicated by code",
+        "series_count": 9,
+        "series_url": "https://www.pokemon-card.com/rules/regulation/mega.html",
+        "stage": "latest_series"
+       },
+       "official_total": null,
+       "source": "official",
+       "status": "ok",
+       "url": "https://www.pokemon-card.com/rules/regulation/mega.html"
+      },
+      {
+       "code": "m7",
+       "count": 114,
+       "error": null,
+       "fetched_at": "2026-12-24T09:36:23+09:00",
+       "kind": "structured",
+       "metadata": {
+        "attribution": "Data by CardDex https://carddex.dev",
+        "image_rights": "not_granted_by_carddex_terms",
+        "set_id": "ja-M7",
+        "skipped_special_numbers": 0,
+        "total_cards": 114
+       },
+       "official_total": 78,
+       "source": "carddex",
+       "status": "ok",
+       "url": "https://api.carddex.dev/v1/sets/ja-M7/cards?pageSize=250"
+      },
+      {
+       "code": "m7",
+       "count": 0,
+       "error": "robots.txt disallows https://api.tcgdex.net/v2/ja/sets/M7",
+       "fetched_at": "2026-12-24T09:36:23+09:00",
+       "kind": "structured",
+       "metadata": {},
+       "official_total": null,
+       "source": "tcgdex",
+       "status": "fetch_error",
+       "url": "https://api.tcgdex.net/v2/ja/sets/M7"
+      },
+      {
+       "code": "m7",
+       "count": 114,
+       "error": null,
+       "fetched_at": "2026-12-24T09:36:23+09:00",
+       "kind": "unofficial",
+       "metadata": {},
+       "official_total": 78,
+       "source": "cardstop",
+       "status": "ok",
+       "url": "https://price.cardstophk.com/en/cardlist/pokemon/m7/"
+      },
+      {
+       "code": "m7",
+       "count": 0,
+       "error": "HTTP 403 https://www.fujicardshop.com/card-lists/aura-seeker/",
+       "fetched_at": "2026-12-24T09:36:23+09:00",
+       "kind": "unofficial",
+       "metadata": {},
+       "official_total": null,
+       "source": "fuji",
+       "status": "fetch_error",
+       "url": "https://www.fujicardshop.com/card-lists/aura-seeker/"
+      }
+     ],
+     "status": "dry_run",
+     "trigger": {
+      "m7": "retry_due"
+     },
+     "warnings": []
     }
    ],
    "skip": {
-    "consecutive_count": 7,
-    "duration_seconds": 528845,
-    "last_at": "2026-12-23T13:31:30+09:00",
-    "last_counted_at": "2026-12-23T13:31:30+09:00",
+    "consecutive_count": 0,
+    "duration_seconds": 0,
+    "last_at": null,
+    "last_counted_at": null,
     "milestone_keys": [],
-    "reason": "official product list parsed 0 products; keeping existing",
-    "since": "2026-12-17T10:37:25+09:00"
-   }
+    "reason": null,
+    "since": null
+   },
+   "source_summary": [
+    {
+     "count": 10,
+     "error": null,
+     "kind": "official",
+     "official_total": null,
+     "source": "official",
+     "status": "ok"
+    },
+    {
+     "count": 114,
+     "error": null,
+     "kind": "structured",
+     "official_total": 78,
+     "source": "carddex",
+     "status": "ok"
+    },
+    {
+     "count": 0,
+     "error": "robots.txt disallows https://api.tcgdex.net/v2/ja/sets/M7",
+     "kind": "structured",
+     "official_total": null,
+     "source": "tcgdex",
+     "status": "fetch_error"
+    },
+    {
+     "count": 114,
+     "error": null,
+     "kind": "unofficial",
+     "official_total": 78,
+     "source": "cardstop",
+     "status": "ok"
+    },
+    {
+     "count": 0,
+     "error": "HTTP 403 https://www.fujicardshop.com/card-lists/aura-seeker/",
+     "kind": "unofficial",
+     "official_total": null,
+     "source": "fuji",
+     "status": "fetch_error"
+    }
+   ]
   }
  },
  "version": 1
