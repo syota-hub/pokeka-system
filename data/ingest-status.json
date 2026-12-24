@@ -5,7 +5,7 @@
    "alert_needed": false,
    "alert_reasons": [],
    "armed": false,
-   "dry_run_requested": false,
+   "dry_run_requested": true,
    "last_applied_at": null,
    "last_dry_run": {
     "alerts": [],
@@ -2407,7 +2407,7 @@
    "alert_needed": false,
    "alert_reasons": [],
    "armed": false,
-   "dry_run_requested": false,
+   "dry_run_requested": true,
    "last_applied_at": null,
    "last_dry_run": {
     "added": [],

@@ -52,6 +52,25 @@
   "ignored_codes": [],
   "last_inventory_at": "2026-12-16T18:21:00+09:00",
   "official_links": {},
+  "pending": {
+   "source:m7:carddex:cards": {
+    "attempts": 0,
+    "code": "m7",
+    "detail": {
+     "reason": "CardDex adapter added 2026-12-17; M7 secrets/images were missing in public split"
+    },
+    "entity_id": "carddex",
+    "field": "cards",
+    "first_seen_at": "2026-12-17T10:37:00+09:00",
+    "key": "source:m7:carddex:cards",
+    "kind": "source",
+    "last_attempt_at": null,
+    "next_retry_at": "2026-12-17T10:37:00+09:00",
+    "reason": "pipeline_source_added",
+    "source": "carddex",
+    "status": "retry"
+   }
+  },
   "sets": {
    "m7": {
     "box_id": "hadou-seeker-box",
@@ -1246,7 +1265,12 @@
        "cardstop",
        "fuji"
       ],
-      "status": "provisional"
+      "status": "provisional",
+      "visual_checked": {
+       "by": "Muse browser visual check",
+       "checked_at": "2026-12-17",
+       "url": "https://images.carddex.dev/cards/ja-M7/ja-M7-079.webp"
+      }
      },
      "m7-080": {
       "number": "080/078",
@@ -1268,7 +1292,12 @@
        "cardstop",
        "fuji"
       ],
-      "status": "provisional"
+      "status": "provisional",
+      "visual_checked": {
+       "by": "Muse browser visual check",
+       "checked_at": "2026-12-17",
+       "url": "https://images.carddex.dev/cards/ja-M7/ja-M7-080.webp"
+      }
      },
      "m7-081": {
       "number": "081/078",
@@ -1290,7 +1319,12 @@
        "cardstop",
        "fuji"
       ],
-      "status": "provisional"
+      "status": "provisional",
+      "visual_checked": {
+       "by": "Muse browser visual check",
+       "checked_at": "2026-12-17",
+       "url": "https://images.carddex.dev/cards/ja-M7/ja-M7-081.webp"
+      }
      },
      "m7-082": {
       "number": "082/078",
@@ -1312,7 +1346,12 @@
        "cardstop",
        "fuji"
       ],
-      "status": "provisional"
+      "status": "provisional",
+      "visual_checked": {
+       "by": "Muse browser visual check",
+       "checked_at": "2026-12-17",
+       "url": "https://images.carddex.dev/cards/ja-M7/ja-M7-082.webp"
+      }
      },
      "m7-083": {
       "number": "083/078",
@@ -1334,7 +1373,12 @@
        "cardstop",
        "fuji"
       ],
-      "status": "provisional"
+      "status": "provisional",
+      "visual_checked": {
+       "by": "Muse browser visual check",
+       "checked_at": "2026-12-17",
+       "url": "https://images.carddex.dev/cards/ja-M7/ja-M7-083.webp"
+      }
      },
      "m7-084": {
       "number": "084/078",
@@ -1356,7 +1400,12 @@
        "cardstop",
        "fuji"
       ],
-      "status": "provisional"
+      "status": "provisional",
+      "visual_checked": {
+       "by": "Muse browser visual check",
+       "checked_at": "2026-12-17",
+       "url": "https://images.carddex.dev/cards/ja-M7/ja-M7-084.webp"
+      }
      },
      "m7-085": {
       "number": "085/078",
@@ -1378,7 +1427,12 @@
        "cardstop",
        "fuji"
       ],
-      "status": "provisional"
+      "status": "provisional",
+      "visual_checked": {
+       "by": "Muse browser visual check",
+       "checked_at": "2026-12-17",
+       "url": "https://images.carddex.dev/cards/ja-M7/ja-M7-085.webp"
+      }
      },
      "m7-086": {
       "number": "086/078",
@@ -1400,7 +1454,12 @@
        "cardstop",
        "fuji"
       ],
-      "status": "provisional"
+      "status": "provisional",
+      "visual_checked": {
+       "by": "Muse browser visual check",
+       "checked_at": "2026-12-17",
+       "url": "https://images.carddex.dev/cards/ja-M7/ja-M7-086.webp"
+      }
      },
      "m7-087": {
       "number": "087/078",
@@ -1422,7 +1481,12 @@
        "cardstop",
        "fuji"
       ],
-      "status": "provisional"
+      "status": "provisional",
+      "visual_checked": {
+       "by": "Muse browser visual check",
+       "checked_at": "2026-12-17",
+       "url": "https://images.carddex.dev/cards/ja-M7/ja-M7-087.webp"
+      }
      },
      "m7-088": {
       "number": "088/078",
@@ -1444,7 +1508,12 @@
        "cardstop",
        "fuji"
       ],
-      "status": "provisional"
+      "status": "provisional",
+      "visual_checked": {
+       "by": "Muse browser visual check",
+       "checked_at": "2026-12-17",
+       "url": "https://images.carddex.dev/cards/ja-M7/ja-M7-088.webp"
+      }
      },
      "m7-089": {
       "number": "089/078",
@@ -1466,7 +1535,12 @@
        "cardstop",
        "fuji"
       ],
-      "status": "provisional"
+      "status": "provisional",
+      "visual_checked": {
+       "by": "Muse browser visual check",
+       "checked_at": "2026-12-17",
+       "url": "https://images.carddex.dev/cards/ja-M7/ja-M7-089.webp"
+      }
      },
      "m7-090": {
       "number": "090/078",
@@ -1488,7 +1562,12 @@
        "cardstop",
        "fuji"
       ],
-      "status": "provisional"
+      "status": "provisional",
+      "visual_checked": {
+       "by": "Muse browser visual check",
+       "checked_at": "2026-12-17",
+       "url": "https://images.carddex.dev/cards/ja-M7/ja-M7-090.webp"
+      }
      },
      "m7-091": {
       "number": "091/078",
@@ -1510,7 +1589,12 @@
        "cardstop",
        "fuji"
       ],
-      "status": "provisional"
+      "status": "provisional",
+      "visual_checked": {
+       "by": "Muse browser visual check",
+       "checked_at": "2026-12-17",
+       "url": "https://images.carddex.dev/cards/ja-M7/ja-M7-091.webp"
+      }
      },
      "m7-092": {
       "number": "092/078",
@@ -1532,7 +1616,12 @@
        "cardstop",
        "fuji"
       ],
-      "status": "provisional"
+      "status": "provisional",
+      "visual_checked": {
+       "by": "Muse browser visual check",
+       "checked_at": "2026-12-17",
+       "url": "https://images.carddex.dev/cards/ja-M7/ja-M7-092.webp"
+      }
      },
      "m7-093": {
       "number": "093/078",
@@ -1554,7 +1643,12 @@
        "cardstop",
        "fuji"
       ],
-      "status": "provisional"
+      "status": "provisional",
+      "visual_checked": {
+       "by": "Muse browser visual check",
+       "checked_at": "2026-12-17",
+       "url": "https://images.carddex.dev/cards/ja-M7/ja-M7-093.webp"
+      }
      },
      "m7-094": {
       "number": "094/078",
@@ -1576,7 +1670,12 @@
        "cardstop",
        "fuji"
       ],
-      "status": "provisional"
+      "status": "provisional",
+      "visual_checked": {
+       "by": "Muse browser visual check",
+       "checked_at": "2026-12-17",
+       "url": "https://images.carddex.dev/cards/ja-M7/ja-M7-094.webp"
+      }
      },
      "m7-095": {
       "number": "095/078",
@@ -1598,7 +1697,12 @@
        "cardstop",
        "fuji"
       ],
-      "status": "provisional"
+      "status": "provisional",
+      "visual_checked": {
+       "by": "Muse browser visual check",
+       "checked_at": "2026-12-17",
+       "url": "https://images.carddex.dev/cards/ja-M7/ja-M7-095.webp"
+      }
      },
      "m7-096": {
       "number": "096/078",
@@ -1620,7 +1724,12 @@
        "cardstop",
        "fuji"
       ],
-      "status": "provisional"
+      "status": "provisional",
+      "visual_checked": {
+       "by": "Muse browser visual check",
+       "checked_at": "2026-12-17",
+       "url": "https://images.carddex.dev/cards/ja-M7/ja-M7-096.webp"
+      }
      },
      "m7-097": {
       "number": "097/078",
@@ -1642,7 +1751,12 @@
        "cardstop",
        "fuji"
       ],
-      "status": "provisional"
+      "status": "provisional",
+      "visual_checked": {
+       "by": "Muse browser visual check",
+       "checked_at": "2026-12-17",
+       "url": "https://images.carddex.dev/cards/ja-M7/ja-M7-097.webp"
+      }
      },
      "m7-098": {
       "number": "098/078",
@@ -1664,7 +1778,12 @@
        "cardstop",
        "fuji"
       ],
-      "status": "provisional"
+      "status": "provisional",
+      "visual_checked": {
+       "by": "Muse browser visual check",
+       "checked_at": "2026-12-17",
+       "url": "https://images.carddex.dev/cards/ja-M7/ja-M7-098.webp"
+      }
      },
      "m7-099": {
       "number": "099/078",
@@ -1686,7 +1805,12 @@
        "cardstop",
        "fuji"
       ],
-      "status": "provisional"
+      "status": "provisional",
+      "visual_checked": {
+       "by": "Muse browser visual check",
+       "checked_at": "2026-12-17",
+       "url": "https://images.carddex.dev/cards/ja-M7/ja-M7-099.webp"
+      }
      },
      "m7-100": {
       "number": "100/078",
@@ -1708,7 +1832,12 @@
        "cardstop",
        "fuji"
       ],
-      "status": "provisional"
+      "status": "provisional",
+      "visual_checked": {
+       "by": "Muse browser visual check",
+       "checked_at": "2026-12-17",
+       "url": "https://images.carddex.dev/cards/ja-M7/ja-M7-100.webp"
+      }
      },
      "m7-101": {
       "number": "101/078",
@@ -1730,7 +1859,12 @@
        "cardstop",
        "fuji"
       ],
-      "status": "provisional"
+      "status": "provisional",
+      "visual_checked": {
+       "by": "Muse browser visual check",
+       "checked_at": "2026-12-17",
+       "url": "https://images.carddex.dev/cards/ja-M7/ja-M7-101.webp"
+      }
      },
      "m7-102": {
       "number": "102/078",
@@ -1752,7 +1886,12 @@
        "cardstop",
        "fuji"
       ],
-      "status": "provisional"
+      "status": "provisional",
+      "visual_checked": {
+       "by": "Muse browser visual check",
+       "checked_at": "2026-12-17",
+       "url": "https://images.carddex.dev/cards/ja-M7/ja-M7-102.webp"
+      }
      },
      "m7-103": {
       "number": "103/078",
@@ -1774,7 +1913,12 @@
        "cardstop",
        "fuji"
       ],
-      "status": "provisional"
+      "status": "provisional",
+      "visual_checked": {
+       "by": "Muse browser visual check",
+       "checked_at": "2026-12-17",
+       "url": "https://images.carddex.dev/cards/ja-M7/ja-M7-103.webp"
+      }
      },
      "m7-104": {
       "number": "104/078",
@@ -1796,7 +1940,12 @@
        "cardstop",
        "fuji"
       ],
-      "status": "provisional"
+      "status": "provisional",
+      "visual_checked": {
+       "by": "Muse browser visual check",
+       "checked_at": "2026-12-17",
+       "url": "https://images.carddex.dev/cards/ja-M7/ja-M7-104.webp"
+      }
      },
      "m7-105": {
       "number": "105/078",
@@ -1818,7 +1967,12 @@
        "cardstop",
        "fuji"
       ],
-      "status": "provisional"
+      "status": "provisional",
+      "visual_checked": {
+       "by": "Muse browser visual check",
+       "checked_at": "2026-12-17",
+       "url": "https://images.carddex.dev/cards/ja-M7/ja-M7-105.webp"
+      }
      },
      "m7-106": {
       "number": "106/078",
@@ -1840,7 +1994,12 @@
        "cardstop",
        "fuji"
       ],
-      "status": "provisional"
+      "status": "provisional",
+      "visual_checked": {
+       "by": "Muse browser visual check",
+       "checked_at": "2026-12-17",
+       "url": "https://images.carddex.dev/cards/ja-M7/ja-M7-106.webp"
+      }
      },
      "m7-107": {
       "number": "107/078",
@@ -1862,7 +2021,12 @@
        "cardstop",
        "fuji"
       ],
-      "status": "provisional"
+      "status": "provisional",
+      "visual_checked": {
+       "by": "Muse browser visual check",
+       "checked_at": "2026-12-17",
+       "url": "https://images.carddex.dev/cards/ja-M7/ja-M7-107.webp"
+      }
      },
      "m7-108": {
       "number": "108/078",
@@ -1884,7 +2048,12 @@
        "cardstop",
        "fuji"
       ],
-      "status": "provisional"
+      "status": "provisional",
+      "visual_checked": {
+       "by": "Muse browser visual check",
+       "checked_at": "2026-12-17",
+       "url": "https://images.carddex.dev/cards/ja-M7/ja-M7-108.webp"
+      }
      },
      "m7-109": {
       "number": "109/078",
@@ -1906,7 +2075,12 @@
        "cardstop",
        "fuji"
       ],
-      "status": "provisional"
+      "status": "provisional",
+      "visual_checked": {
+       "by": "Muse browser visual check",
+       "checked_at": "2026-12-17",
+       "url": "https://images.carddex.dev/cards/ja-M7/ja-M7-109.webp"
+      }
      },
      "m7-110": {
       "number": "110/078",
@@ -1928,7 +2102,12 @@
        "cardstop",
        "fuji"
       ],
-      "status": "provisional"
+      "status": "provisional",
+      "visual_checked": {
+       "by": "Muse browser visual check",
+       "checked_at": "2026-12-17",
+       "url": "https://images.carddex.dev/cards/ja-M7/ja-M7-110.webp"
+      }
      },
      "m7-111": {
       "number": "111/078",
@@ -1950,7 +2129,12 @@
        "cardstop",
        "fuji"
       ],
-      "status": "provisional"
+      "status": "provisional",
+      "visual_checked": {
+       "by": "Muse browser visual check",
+       "checked_at": "2026-12-17",
+       "url": "https://images.carddex.dev/cards/ja-M7/ja-M7-111.webp"
+      }
      },
      "m7-112": {
       "number": "112/078",
@@ -1972,7 +2156,12 @@
        "cardstop",
        "fuji"
       ],
-      "status": "provisional"
+      "status": "provisional",
+      "visual_checked": {
+       "by": "Muse browser visual check",
+       "checked_at": "2026-12-17",
+       "url": "https://images.carddex.dev/cards/ja-M7/ja-M7-112.webp"
+      }
      },
      "m7-113": {
       "number": "113/078",
@@ -2001,7 +2190,12 @@
        "fuji",
        "cardstop"
       ],
-      "status": "confirmed"
+      "status": "confirmed",
+      "visual_checked": {
+       "by": "Muse browser visual check",
+       "checked_at": "2026-12-17",
+       "url": "https://images.carddex.dev/cards/ja-M7/ja-M7-113.webp"
+      }
      },
      "m7-114": {
       "number": "114/078",
@@ -2023,7 +2217,12 @@
        "cardstop",
        "fuji"
       ],
-      "status": "provisional"
+      "status": "provisional",
+      "visual_checked": {
+       "by": "Muse browser visual check",
+       "checked_at": "2026-12-17",
+       "url": "https://images.carddex.dev/cards/ja-M7/ja-M7-114.webp"
+      }
      }
     },
     "code": "M7",
