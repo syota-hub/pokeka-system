@@ -97,6 +97,7 @@
 </nav>
 <main>
   <div id="ingest-status" class="ingest-status" aria-live="polite"></div>
+  <div class="ingest-status">Data by <a href="https://carddex.dev" target="_blank" rel="noopener">CardDex</a></div>
   <!-- ホーム -->
   <section id="view-home">
     <div class="card">
@@ -670,7 +671,7 @@ function renderPicker(){
     hits.slice(0, MAX).map(({m}) => {
       const p = priceOf({masterId: m.id, grade: "", manual: ""});
       return `<div class="pk-row">
-        ${m.image ? `<img class="pk-thumb" loading="lazy" src="${esc(m.image)}" alt="">` : `<div class="pk-thumb pk-thumb-none">画像<br>なし</div>`}
+        ${m.image ? `<img class="pk-thumb" loading="lazy" referrerpolicy="no-referrer" src="${esc(m.image)}" alt="">` : `<div class="pk-thumb pk-thumb-none">画像<br>なし</div>`}
         <div class="grow">
           <div class="pk-name">${esc(m.name)}</div>
           <div class="muted">${esc(m.set || "")}${m.number ? " ／ " + esc(m.number) : ""}${m.rarity ? " ／ " + esc(m.rarity) : ""}</div>
@@ -911,7 +912,7 @@ function onPhotoOp(file){
        すべて並べてユーザーがタップで選ぶ（Claude監査 2026-12-10）。初期選択済みにはしない */
     box.innerHTML = cands.map(m => {
       const vl = OP_VARIANT_LABEL[m.variant] || "通常版";
-      return `<button class="cand cand-img" data-op-cand="${esc(m.id)}">${m.image ? `<img class="pk-thumb" loading="lazy" src="${esc(m.image)}" alt="">` : `<span class="pk-thumb pk-thumb-none">画像<br>なし</span>`}<span>✔ ${esc(m.name)}${m.number ? "（" + esc(m.number) + "）" : ""}<br><span class="muted">${esc(m.set || "")} ／ ${vl}${m.rarity ? " ／ " + esc(m.rarity) : ""}</span></span></button>`;
+      return `<button class="cand cand-img" data-op-cand="${esc(m.id)}">${m.image ? `<img class="pk-thumb" loading="lazy" referrerpolicy="no-referrer" src="${esc(m.image)}" alt="">` : `<span class="pk-thumb pk-thumb-none">画像<br>なし</span>`}<span>✔ ${esc(m.name)}${m.number ? "（" + esc(m.number) + "）" : ""}<br><span class="muted">${esc(m.set || "")} ／ ${vl}${m.rarity ? " ／ " + esc(m.rarity) : ""}</span></span></button>`;
     }).join("");
     box.querySelectorAll("img.pk-thumb").forEach(img => img.addEventListener("error", () => {
       const s = document.createElement("span");
@@ -1405,7 +1406,7 @@ function renderOp(){
       const vl = OP_VARIANT_LABEL[m.variant] || "";
       const pl = opPriceLine(m);
       return `<div class="pk-row">
-        ${m.image ? `<img class="pk-thumb" loading="lazy" src="${esc(m.image)}" alt="">` : `<div class="pk-thumb pk-thumb-none">画像<br>なし</div>`}
+        ${m.image ? `<img class="pk-thumb" loading="lazy" referrerpolicy="no-referrer" src="${esc(m.image)}" alt="">` : `<div class="pk-thumb pk-thumb-none">画像<br>なし</div>`}
         <div class="grow">
           <div class="pk-name">${esc(m.name)}</div>
           <div class="muted">${esc(m.set || "")}${m.number ? " ／ " + esc(m.number) : ""}${m.rarity ? " ／ " + esc(m.rarity) : ""}${vl ? " ／ " + vl : ""}</div>
