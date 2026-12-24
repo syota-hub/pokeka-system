@@ -2,7 +2,64 @@
  "version": 1,
  "title": "onepiece",
  "note": "Event-driven new-set ingestion state. Light products-page diff each watch run; ingestion only on product change / release milestones / 7-day inventory. rows seeded from onepiece/manifest.json (2026-12-02 build, 5274 rows).",
- "products": {},
+ "products": {
+  "PEB01": {
+   "name": "プレミアムエクストラブースター 夢の一枚【PEB-01】",
+   "release": "2027-04-24",
+   "list_price": 440,
+   "series_id": null,
+   "announced_at": "2026-12-24",
+   "milestones_done": []
+  },
+  "OP19": {
+   "name": "ブースターパック 応答せよ、世界【OP-19】",
+   "release": "2027-02-27",
+   "list_price": 240,
+   "series_id": null,
+   "announced_at": "2026-12-24",
+   "milestones_done": []
+  },
+  "EB06": {
+   "name": "エクストラブースター EAST BLUE【EB-06】",
+   "release": "2027-01-30",
+   "list_price": 240,
+   "series_id": null,
+   "announced_at": "2026-12-24",
+   "milestones_done": []
+  },
+  "ST38": {
+   "name": "スタートデッキ バロックワークス【ST-38】",
+   "release": "2026-12-19",
+   "list_price": 1430,
+   "series_id": "550038",
+   "announced_at": "2026-12-24",
+   "milestones_done": [
+    "release-14d",
+    "release-7d",
+    "release-2d",
+    "release-1d",
+    "release",
+    "release+1d",
+    "release+3d"
+   ]
+  },
+  "ST37": {
+   "name": "スタートデッキ 砂漠の王女と海賊たち【ST-37】",
+   "release": "2026-12-19",
+   "list_price": 1430,
+   "series_id": "550037",
+   "announced_at": "2026-12-24",
+   "milestones_done": [
+    "release-14d",
+    "release-7d",
+    "release-2d",
+    "release-1d",
+    "release",
+    "release+1d",
+    "release+3d"
+   ]
+  }
+ },
  "series": {
   "550001": {
    "code": "ST01",
@@ -436,21 +493,35 @@
    "name": "ファミリーデッキセット",
    "row_count": 51,
    "first_seen": "2026-12-02",
-   "last_checked": "2026-12-02"
+   "last_checked": "2026-12-24"
   },
   "550801": {
    "code": "LIMITED",
    "name": "限定商品収録カード",
    "row_count": 203,
    "first_seen": "2026-12-02",
-   "last_checked": "2026-12-02"
+   "last_checked": "2026-12-24"
   },
   "550901": {
    "code": "PROMO",
    "name": "プロモーションカード",
    "row_count": 482,
    "first_seen": "2026-12-02",
-   "last_checked": "2026-12-02"
+   "last_checked": "2026-12-24"
+  },
+  "550037": {
+   "code": "ST37",
+   "name": "スタートデッキ 砂漠の王女と海賊たち【ST-37】",
+   "first_seen": "2026-12-24",
+   "row_count": 34,
+   "last_checked": "2026-12-24"
+  },
+  "550038": {
+   "code": "ST38",
+   "name": "スタートデッキ バロックワークス【ST-38】",
+   "first_seen": "2026-12-24",
+   "row_count": 34,
+   "last_checked": "2026-12-24"
   }
  },
  "rows": {
@@ -47919,8 +47990,951 @@
    "key": null,
    "series_id": "550036",
    "set_name": "スタートデッキ 黄 ユースタス・キッド【ST-36】"
+  },
+  "ST37-001": {
+   "variant_id": "st37-001",
+   "card_key": "ST37-001",
+   "printing": "ST37",
+   "kind": "standard",
+   "key": null,
+   "series_id": "550037",
+   "set_name": "スタートデッキ 砂漠の王女と海賊たち【ST-37】"
+  },
+  "ST37-001_p1": {
+   "variant_id": "st37-001~st37~parallel~art-a",
+   "card_key": "ST37-001",
+   "printing": "ST37",
+   "kind": "parallel",
+   "key": "art-a",
+   "series_id": "550037",
+   "set_name": "スタートデッキ 砂漠の王女と海賊たち【ST-37】"
+  },
+  "ST37-002": {
+   "variant_id": "st37-002",
+   "card_key": "ST37-002",
+   "printing": "ST37",
+   "kind": "standard",
+   "key": null,
+   "series_id": "550037",
+   "set_name": "スタートデッキ 砂漠の王女と海賊たち【ST-37】"
+  },
+  "ST37-002_p1": {
+   "variant_id": "st37-002~st37~parallel~art-a",
+   "card_key": "ST37-002",
+   "printing": "ST37",
+   "kind": "parallel",
+   "key": "art-a",
+   "series_id": "550037",
+   "set_name": "スタートデッキ 砂漠の王女と海賊たち【ST-37】"
+  },
+  "ST37-003": {
+   "variant_id": "st37-003",
+   "card_key": "ST37-003",
+   "printing": "ST37",
+   "kind": "standard",
+   "key": null,
+   "series_id": "550037",
+   "set_name": "スタートデッキ 砂漠の王女と海賊たち【ST-37】"
+  },
+  "ST37-003_p1": {
+   "variant_id": "st37-003~st37~parallel~art-a",
+   "card_key": "ST37-003",
+   "printing": "ST37",
+   "kind": "parallel",
+   "key": "art-a",
+   "series_id": "550037",
+   "set_name": "スタートデッキ 砂漠の王女と海賊たち【ST-37】"
+  },
+  "ST37-004": {
+   "variant_id": "st37-004",
+   "card_key": "ST37-004",
+   "printing": "ST37",
+   "kind": "standard",
+   "key": null,
+   "series_id": "550037",
+   "set_name": "スタートデッキ 砂漠の王女と海賊たち【ST-37】"
+  },
+  "ST37-004_p1": {
+   "variant_id": "st37-004~st37~parallel~art-a",
+   "card_key": "ST37-004",
+   "printing": "ST37",
+   "kind": "parallel",
+   "key": "art-a",
+   "series_id": "550037",
+   "set_name": "スタートデッキ 砂漠の王女と海賊たち【ST-37】"
+  },
+  "ST37-005": {
+   "variant_id": "st37-005",
+   "card_key": "ST37-005",
+   "printing": "ST37",
+   "kind": "standard",
+   "key": null,
+   "series_id": "550037",
+   "set_name": "スタートデッキ 砂漠の王女と海賊たち【ST-37】"
+  },
+  "ST37-005_p1": {
+   "variant_id": "st37-005~st37~parallel~art-a",
+   "card_key": "ST37-005",
+   "printing": "ST37",
+   "kind": "parallel",
+   "key": "art-a",
+   "series_id": "550037",
+   "set_name": "スタートデッキ 砂漠の王女と海賊たち【ST-37】"
+  },
+  "ST37-006": {
+   "variant_id": "st37-006",
+   "card_key": "ST37-006",
+   "printing": "ST37",
+   "kind": "standard",
+   "key": null,
+   "series_id": "550037",
+   "set_name": "スタートデッキ 砂漠の王女と海賊たち【ST-37】"
+  },
+  "ST37-006_p1": {
+   "variant_id": "st37-006~st37~parallel~art-a",
+   "card_key": "ST37-006",
+   "printing": "ST37",
+   "kind": "parallel",
+   "key": "art-a",
+   "series_id": "550037",
+   "set_name": "スタートデッキ 砂漠の王女と海賊たち【ST-37】"
+  },
+  "ST37-007": {
+   "variant_id": "st37-007",
+   "card_key": "ST37-007",
+   "printing": "ST37",
+   "kind": "standard",
+   "key": null,
+   "series_id": "550037",
+   "set_name": "スタートデッキ 砂漠の王女と海賊たち【ST-37】"
+  },
+  "ST37-007_p1": {
+   "variant_id": "st37-007~st37~parallel~art-a",
+   "card_key": "ST37-007",
+   "printing": "ST37",
+   "kind": "parallel",
+   "key": "art-a",
+   "series_id": "550037",
+   "set_name": "スタートデッキ 砂漠の王女と海賊たち【ST-37】"
+  },
+  "ST37-008": {
+   "variant_id": "st37-008",
+   "card_key": "ST37-008",
+   "printing": "ST37",
+   "kind": "standard",
+   "key": null,
+   "series_id": "550037",
+   "set_name": "スタートデッキ 砂漠の王女と海賊たち【ST-37】"
+  },
+  "ST37-008_p1": {
+   "variant_id": "st37-008~st37~parallel~art-a",
+   "card_key": "ST37-008",
+   "printing": "ST37",
+   "kind": "parallel",
+   "key": "art-a",
+   "series_id": "550037",
+   "set_name": "スタートデッキ 砂漠の王女と海賊たち【ST-37】"
+  },
+  "ST37-009": {
+   "variant_id": "st37-009",
+   "card_key": "ST37-009",
+   "printing": "ST37",
+   "kind": "standard",
+   "key": null,
+   "series_id": "550037",
+   "set_name": "スタートデッキ 砂漠の王女と海賊たち【ST-37】"
+  },
+  "ST37-009_p1": {
+   "variant_id": "st37-009~st37~parallel~art-a",
+   "card_key": "ST37-009",
+   "printing": "ST37",
+   "kind": "parallel",
+   "key": "art-a",
+   "series_id": "550037",
+   "set_name": "スタートデッキ 砂漠の王女と海賊たち【ST-37】"
+  },
+  "ST37-010": {
+   "variant_id": "st37-010",
+   "card_key": "ST37-010",
+   "printing": "ST37",
+   "kind": "standard",
+   "key": null,
+   "series_id": "550037",
+   "set_name": "スタートデッキ 砂漠の王女と海賊たち【ST-37】"
+  },
+  "ST37-010_p1": {
+   "variant_id": "st37-010~st37~parallel~art-a",
+   "card_key": "ST37-010",
+   "printing": "ST37",
+   "kind": "parallel",
+   "key": "art-a",
+   "series_id": "550037",
+   "set_name": "スタートデッキ 砂漠の王女と海賊たち【ST-37】"
+  },
+  "ST37-011": {
+   "variant_id": "st37-011",
+   "card_key": "ST37-011",
+   "printing": "ST37",
+   "kind": "standard",
+   "key": null,
+   "series_id": "550037",
+   "set_name": "スタートデッキ 砂漠の王女と海賊たち【ST-37】"
+  },
+  "ST37-011_p1": {
+   "variant_id": "st37-011~st37~parallel~art-a",
+   "card_key": "ST37-011",
+   "printing": "ST37",
+   "kind": "parallel",
+   "key": "art-a",
+   "series_id": "550037",
+   "set_name": "スタートデッキ 砂漠の王女と海賊たち【ST-37】"
+  },
+  "ST37-012": {
+   "variant_id": "st37-012",
+   "card_key": "ST37-012",
+   "printing": "ST37",
+   "kind": "standard",
+   "key": null,
+   "series_id": "550037",
+   "set_name": "スタートデッキ 砂漠の王女と海賊たち【ST-37】"
+  },
+  "ST37-012_p1": {
+   "variant_id": "st37-012~st37~parallel~art-a",
+   "card_key": "ST37-012",
+   "printing": "ST37",
+   "kind": "parallel",
+   "key": "art-a",
+   "series_id": "550037",
+   "set_name": "スタートデッキ 砂漠の王女と海賊たち【ST-37】"
+  },
+  "ST37-013": {
+   "variant_id": "st37-013",
+   "card_key": "ST37-013",
+   "printing": "ST37",
+   "kind": "standard",
+   "key": null,
+   "series_id": "550037",
+   "set_name": "スタートデッキ 砂漠の王女と海賊たち【ST-37】"
+  },
+  "ST37-013_p1": {
+   "variant_id": "st37-013~st37~parallel~art-a",
+   "card_key": "ST37-013",
+   "printing": "ST37",
+   "kind": "parallel",
+   "key": "art-a",
+   "series_id": "550037",
+   "set_name": "スタートデッキ 砂漠の王女と海賊たち【ST-37】"
+  },
+  "ST37-014": {
+   "variant_id": "st37-014",
+   "card_key": "ST37-014",
+   "printing": "ST37",
+   "kind": "standard",
+   "key": null,
+   "series_id": "550037",
+   "set_name": "スタートデッキ 砂漠の王女と海賊たち【ST-37】"
+  },
+  "ST37-014_p1": {
+   "variant_id": "st37-014~st37~parallel~art-a",
+   "card_key": "ST37-014",
+   "printing": "ST37",
+   "kind": "parallel",
+   "key": "art-a",
+   "series_id": "550037",
+   "set_name": "スタートデッキ 砂漠の王女と海賊たち【ST-37】"
+  },
+  "ST37-015": {
+   "variant_id": "st37-015",
+   "card_key": "ST37-015",
+   "printing": "ST37",
+   "kind": "standard",
+   "key": null,
+   "series_id": "550037",
+   "set_name": "スタートデッキ 砂漠の王女と海賊たち【ST-37】"
+  },
+  "ST37-015_p1": {
+   "variant_id": "st37-015~st37~parallel~art-a",
+   "card_key": "ST37-015",
+   "printing": "ST37",
+   "kind": "parallel",
+   "key": "art-a",
+   "series_id": "550037",
+   "set_name": "スタートデッキ 砂漠の王女と海賊たち【ST-37】"
+  },
+  "ST37-016": {
+   "variant_id": "st37-016",
+   "card_key": "ST37-016",
+   "printing": "ST37",
+   "kind": "standard",
+   "key": null,
+   "series_id": "550037",
+   "set_name": "スタートデッキ 砂漠の王女と海賊たち【ST-37】"
+  },
+  "ST37-016_p1": {
+   "variant_id": "st37-016~st37~parallel~art-a",
+   "card_key": "ST37-016",
+   "printing": "ST37",
+   "kind": "parallel",
+   "key": "art-a",
+   "series_id": "550037",
+   "set_name": "スタートデッキ 砂漠の王女と海賊たち【ST-37】"
+  },
+  "ST37-017": {
+   "variant_id": "st37-017",
+   "card_key": "ST37-017",
+   "printing": "ST37",
+   "kind": "standard",
+   "key": null,
+   "series_id": "550037",
+   "set_name": "スタートデッキ 砂漠の王女と海賊たち【ST-37】"
+  },
+  "ST37-017_p1": {
+   "variant_id": "st37-017~st37~parallel~art-a",
+   "card_key": "ST37-017",
+   "printing": "ST37",
+   "kind": "parallel",
+   "key": "art-a",
+   "series_id": "550037",
+   "set_name": "スタートデッキ 砂漠の王女と海賊たち【ST-37】"
+  },
+  "ST38-001": {
+   "variant_id": "st38-001",
+   "card_key": "ST38-001",
+   "printing": "ST38",
+   "kind": "standard",
+   "key": null,
+   "series_id": "550038",
+   "set_name": "スタートデッキ バロックワークス【ST-38】"
+  },
+  "ST38-001_p1": {
+   "variant_id": "st38-001~st38~parallel~art-a",
+   "card_key": "ST38-001",
+   "printing": "ST38",
+   "kind": "parallel",
+   "key": "art-a",
+   "series_id": "550038",
+   "set_name": "スタートデッキ バロックワークス【ST-38】"
+  },
+  "ST38-002": {
+   "variant_id": "st38-002",
+   "card_key": "ST38-002",
+   "printing": "ST38",
+   "kind": "standard",
+   "key": null,
+   "series_id": "550038",
+   "set_name": "スタートデッキ バロックワークス【ST-38】"
+  },
+  "ST38-002_p1": {
+   "variant_id": "st38-002~st38~parallel~art-a",
+   "card_key": "ST38-002",
+   "printing": "ST38",
+   "kind": "parallel",
+   "key": "art-a",
+   "series_id": "550038",
+   "set_name": "スタートデッキ バロックワークス【ST-38】"
+  },
+  "ST38-003": {
+   "variant_id": "st38-003",
+   "card_key": "ST38-003",
+   "printing": "ST38",
+   "kind": "standard",
+   "key": null,
+   "series_id": "550038",
+   "set_name": "スタートデッキ バロックワークス【ST-38】"
+  },
+  "ST38-003_p1": {
+   "variant_id": "st38-003~st38~parallel~art-a",
+   "card_key": "ST38-003",
+   "printing": "ST38",
+   "kind": "parallel",
+   "key": "art-a",
+   "series_id": "550038",
+   "set_name": "スタートデッキ バロックワークス【ST-38】"
+  },
+  "ST38-004": {
+   "variant_id": "st38-004",
+   "card_key": "ST38-004",
+   "printing": "ST38",
+   "kind": "standard",
+   "key": null,
+   "series_id": "550038",
+   "set_name": "スタートデッキ バロックワークス【ST-38】"
+  },
+  "ST38-004_p1": {
+   "variant_id": "st38-004~st38~parallel~art-a",
+   "card_key": "ST38-004",
+   "printing": "ST38",
+   "kind": "parallel",
+   "key": "art-a",
+   "series_id": "550038",
+   "set_name": "スタートデッキ バロックワークス【ST-38】"
+  },
+  "ST38-005": {
+   "variant_id": "st38-005",
+   "card_key": "ST38-005",
+   "printing": "ST38",
+   "kind": "standard",
+   "key": null,
+   "series_id": "550038",
+   "set_name": "スタートデッキ バロックワークス【ST-38】"
+  },
+  "ST38-005_p1": {
+   "variant_id": "st38-005~st38~parallel~art-a",
+   "card_key": "ST38-005",
+   "printing": "ST38",
+   "kind": "parallel",
+   "key": "art-a",
+   "series_id": "550038",
+   "set_name": "スタートデッキ バロックワークス【ST-38】"
+  },
+  "ST38-006": {
+   "variant_id": "st38-006",
+   "card_key": "ST38-006",
+   "printing": "ST38",
+   "kind": "standard",
+   "key": null,
+   "series_id": "550038",
+   "set_name": "スタートデッキ バロックワークス【ST-38】"
+  },
+  "ST38-006_p1": {
+   "variant_id": "st38-006~st38~parallel~art-a",
+   "card_key": "ST38-006",
+   "printing": "ST38",
+   "kind": "parallel",
+   "key": "art-a",
+   "series_id": "550038",
+   "set_name": "スタートデッキ バロックワークス【ST-38】"
+  },
+  "ST38-007": {
+   "variant_id": "st38-007",
+   "card_key": "ST38-007",
+   "printing": "ST38",
+   "kind": "standard",
+   "key": null,
+   "series_id": "550038",
+   "set_name": "スタートデッキ バロックワークス【ST-38】"
+  },
+  "ST38-007_p1": {
+   "variant_id": "st38-007~st38~parallel~art-a",
+   "card_key": "ST38-007",
+   "printing": "ST38",
+   "kind": "parallel",
+   "key": "art-a",
+   "series_id": "550038",
+   "set_name": "スタートデッキ バロックワークス【ST-38】"
+  },
+  "ST38-008": {
+   "variant_id": "st38-008",
+   "card_key": "ST38-008",
+   "printing": "ST38",
+   "kind": "standard",
+   "key": null,
+   "series_id": "550038",
+   "set_name": "スタートデッキ バロックワークス【ST-38】"
+  },
+  "ST38-008_p1": {
+   "variant_id": "st38-008~st38~parallel~art-a",
+   "card_key": "ST38-008",
+   "printing": "ST38",
+   "kind": "parallel",
+   "key": "art-a",
+   "series_id": "550038",
+   "set_name": "スタートデッキ バロックワークス【ST-38】"
+  },
+  "ST38-009": {
+   "variant_id": "st38-009",
+   "card_key": "ST38-009",
+   "printing": "ST38",
+   "kind": "standard",
+   "key": null,
+   "series_id": "550038",
+   "set_name": "スタートデッキ バロックワークス【ST-38】"
+  },
+  "ST38-009_p1": {
+   "variant_id": "st38-009~st38~parallel~art-a",
+   "card_key": "ST38-009",
+   "printing": "ST38",
+   "kind": "parallel",
+   "key": "art-a",
+   "series_id": "550038",
+   "set_name": "スタートデッキ バロックワークス【ST-38】"
+  },
+  "ST38-010": {
+   "variant_id": "st38-010",
+   "card_key": "ST38-010",
+   "printing": "ST38",
+   "kind": "standard",
+   "key": null,
+   "series_id": "550038",
+   "set_name": "スタートデッキ バロックワークス【ST-38】"
+  },
+  "ST38-010_p1": {
+   "variant_id": "st38-010~st38~parallel~art-a",
+   "card_key": "ST38-010",
+   "printing": "ST38",
+   "kind": "parallel",
+   "key": "art-a",
+   "series_id": "550038",
+   "set_name": "スタートデッキ バロックワークス【ST-38】"
+  },
+  "ST38-011": {
+   "variant_id": "st38-011",
+   "card_key": "ST38-011",
+   "printing": "ST38",
+   "kind": "standard",
+   "key": null,
+   "series_id": "550038",
+   "set_name": "スタートデッキ バロックワークス【ST-38】"
+  },
+  "ST38-011_p1": {
+   "variant_id": "st38-011~st38~parallel~art-a",
+   "card_key": "ST38-011",
+   "printing": "ST38",
+   "kind": "parallel",
+   "key": "art-a",
+   "series_id": "550038",
+   "set_name": "スタートデッキ バロックワークス【ST-38】"
+  },
+  "ST38-012": {
+   "variant_id": "st38-012",
+   "card_key": "ST38-012",
+   "printing": "ST38",
+   "kind": "standard",
+   "key": null,
+   "series_id": "550038",
+   "set_name": "スタートデッキ バロックワークス【ST-38】"
+  },
+  "ST38-012_p1": {
+   "variant_id": "st38-012~st38~parallel~art-a",
+   "card_key": "ST38-012",
+   "printing": "ST38",
+   "kind": "parallel",
+   "key": "art-a",
+   "series_id": "550038",
+   "set_name": "スタートデッキ バロックワークス【ST-38】"
+  },
+  "ST38-013": {
+   "variant_id": "st38-013",
+   "card_key": "ST38-013",
+   "printing": "ST38",
+   "kind": "standard",
+   "key": null,
+   "series_id": "550038",
+   "set_name": "スタートデッキ バロックワークス【ST-38】"
+  },
+  "ST38-013_p1": {
+   "variant_id": "st38-013~st38~parallel~art-a",
+   "card_key": "ST38-013",
+   "printing": "ST38",
+   "kind": "parallel",
+   "key": "art-a",
+   "series_id": "550038",
+   "set_name": "スタートデッキ バロックワークス【ST-38】"
+  },
+  "ST38-014": {
+   "variant_id": "st38-014",
+   "card_key": "ST38-014",
+   "printing": "ST38",
+   "kind": "standard",
+   "key": null,
+   "series_id": "550038",
+   "set_name": "スタートデッキ バロックワークス【ST-38】"
+  },
+  "ST38-014_p1": {
+   "variant_id": "st38-014~st38~parallel~art-a",
+   "card_key": "ST38-014",
+   "printing": "ST38",
+   "kind": "parallel",
+   "key": "art-a",
+   "series_id": "550038",
+   "set_name": "スタートデッキ バロックワークス【ST-38】"
+  },
+  "ST38-015": {
+   "variant_id": "st38-015",
+   "card_key": "ST38-015",
+   "printing": "ST38",
+   "kind": "standard",
+   "key": null,
+   "series_id": "550038",
+   "set_name": "スタートデッキ バロックワークス【ST-38】"
+  },
+  "ST38-015_p1": {
+   "variant_id": "st38-015~st38~parallel~art-a",
+   "card_key": "ST38-015",
+   "printing": "ST38",
+   "kind": "parallel",
+   "key": "art-a",
+   "series_id": "550038",
+   "set_name": "スタートデッキ バロックワークス【ST-38】"
+  },
+  "ST38-016": {
+   "variant_id": "st38-016",
+   "card_key": "ST38-016",
+   "printing": "ST38",
+   "kind": "standard",
+   "key": null,
+   "series_id": "550038",
+   "set_name": "スタートデッキ バロックワークス【ST-38】"
+  },
+  "ST38-016_p1": {
+   "variant_id": "st38-016~st38~parallel~art-a",
+   "card_key": "ST38-016",
+   "printing": "ST38",
+   "kind": "parallel",
+   "key": "art-a",
+   "series_id": "550038",
+   "set_name": "スタートデッキ バロックワークス【ST-38】"
+  },
+  "ST38-017": {
+   "variant_id": "st38-017",
+   "card_key": "ST38-017",
+   "printing": "ST38",
+   "kind": "standard",
+   "key": null,
+   "series_id": "550038",
+   "set_name": "スタートデッキ バロックワークス【ST-38】"
+  },
+  "ST38-017_p1": {
+   "variant_id": "st38-017~st38~parallel~art-a",
+   "card_key": "ST38-017",
+   "printing": "ST38",
+   "kind": "parallel",
+   "key": "art-a",
+   "series_id": "550038",
+   "set_name": "スタートデッキ バロックワークス【ST-38】"
   }
  },
- "last_inventory_at": null,
- "audit": []
+ "last_inventory_at": "2026-12-24",
+ "audit": [
+  {
+   "at": "2026-12-24T16:57:10.807666+09:00",
+   "status": "ok",
+   "triggers": [
+    {
+     "type": "product_change",
+     "codes": [
+      "EB06",
+      "OP19",
+      "PEB01",
+      "ST37",
+      "ST38"
+     ]
+    },
+    {
+     "type": "milestone",
+     "codes": [
+      "ST37",
+      "ST38"
+     ],
+     "milestones": {
+      "ST37": [
+       "release-14d",
+       "release-7d",
+       "release-2d",
+       "release-1d",
+       "release",
+       "release+1d",
+       "release+3d"
+      ],
+      "ST38": [
+       "release-14d",
+       "release-7d",
+       "release-2d",
+       "release-1d",
+       "release",
+       "release+1d",
+       "release+3d"
+      ]
+     }
+    },
+    {
+     "type": "inventory"
+    }
+   ],
+   "new_sets": [
+    "ST37",
+    "ST38"
+   ],
+   "new_singles": 68,
+   "images_filled": 68,
+   "pending_images": 0,
+   "official_product_count": 5,
+   "known_product_count": 6,
+   "pending_milestones": [],
+   "events": [
+    {
+     "kind": "product_change",
+     "code": "EB06",
+     "milestone": null,
+     "due_at": null,
+     "reason": "product_change"
+    },
+    {
+     "kind": "product_change",
+     "code": "OP19",
+     "milestone": null,
+     "due_at": null,
+     "reason": "product_change"
+    },
+    {
+     "kind": "product_change",
+     "code": "PEB01",
+     "milestone": null,
+     "due_at": null,
+     "reason": "product_change"
+    },
+    {
+     "kind": "product_change",
+     "code": "ST37",
+     "milestone": null,
+     "due_at": null,
+     "reason": "product_change"
+    },
+    {
+     "kind": "product_change",
+     "code": "ST38",
+     "milestone": null,
+     "due_at": null,
+     "reason": "product_change"
+    },
+    {
+     "kind": "milestone",
+     "code": "ST38",
+     "milestone": "release-14d",
+     "due_at": "2026-12-05",
+     "reason": "milestone"
+    },
+    {
+     "kind": "milestone",
+     "code": "ST38",
+     "milestone": "release-7d",
+     "due_at": "2026-12-12",
+     "reason": "milestone"
+    },
+    {
+     "kind": "milestone",
+     "code": "ST38",
+     "milestone": "release-2d",
+     "due_at": "2026-12-17",
+     "reason": "milestone"
+    },
+    {
+     "kind": "milestone",
+     "code": "ST38",
+     "milestone": "release-1d",
+     "due_at": "2026-12-18",
+     "reason": "milestone"
+    },
+    {
+     "kind": "milestone",
+     "code": "ST38",
+     "milestone": "release",
+     "due_at": "2026-12-19",
+     "reason": "milestone"
+    },
+    {
+     "kind": "milestone",
+     "code": "ST38",
+     "milestone": "release+1d",
+     "due_at": "2026-12-20",
+     "reason": "milestone"
+    },
+    {
+     "kind": "milestone",
+     "code": "ST38",
+     "milestone": "release+3d",
+     "due_at": "2026-12-22",
+     "reason": "milestone"
+    },
+    {
+     "kind": "milestone",
+     "code": "ST37",
+     "milestone": "release-14d",
+     "due_at": "2026-12-05",
+     "reason": "milestone"
+    },
+    {
+     "kind": "milestone",
+     "code": "ST37",
+     "milestone": "release-7d",
+     "due_at": "2026-12-12",
+     "reason": "milestone"
+    },
+    {
+     "kind": "milestone",
+     "code": "ST37",
+     "milestone": "release-2d",
+     "due_at": "2026-12-17",
+     "reason": "milestone"
+    },
+    {
+     "kind": "milestone",
+     "code": "ST37",
+     "milestone": "release-1d",
+     "due_at": "2026-12-18",
+     "reason": "milestone"
+    },
+    {
+     "kind": "milestone",
+     "code": "ST37",
+     "milestone": "release",
+     "due_at": "2026-12-19",
+     "reason": "milestone"
+    },
+    {
+     "kind": "milestone",
+     "code": "ST37",
+     "milestone": "release+1d",
+     "due_at": "2026-12-20",
+     "reason": "milestone"
+    },
+    {
+     "kind": "milestone",
+     "code": "ST37",
+     "milestone": "release+3d",
+     "due_at": "2026-12-22",
+     "reason": "milestone"
+    },
+    {
+     "kind": "inventory",
+     "code": null,
+     "milestone": null,
+     "due_at": null,
+     "reason": "inventory"
+    }
+   ],
+   "source_results": [
+    {
+     "source": "official_products",
+     "kind": "official",
+     "status": "ok",
+     "url": "https://www.onepiece-cardgame.com/products/",
+     "fetched_at": "2026-12-24T16:57:10+09:00",
+     "count": 5,
+     "official_total": null,
+     "error": null,
+     "metadata": {
+      "sha256": "45fceba2d7d346250743d12dc314b1fd0549b1e35b4d7dcb1a45d4a5aa7cb5ff"
+     }
+    },
+    {
+     "source": "official_cardlist_index",
+     "kind": "official",
+     "status": "ok",
+     "url": "https://www.onepiece-cardgame.com/cardlist/",
+     "fetched_at": "2026-12-24T16:57:10+09:00",
+     "count": 66,
+     "official_total": null,
+     "error": null,
+     "metadata": {
+      "sha256": "b91251b3ec973efc239662851a16e85138d9e80fe72f45b5674862ff7e43e473"
+     }
+    },
+    {
+     "source": "limitless",
+     "kind": "complement",
+     "status": "unavailable",
+     "url": null,
+     "fetched_at": "2026-12-24T16:57:10+09:00",
+     "count": 0,
+     "official_total": null,
+     "error": "no_response_real_url_adapter;pattern_generation_disabled",
+     "metadata": {
+      "adopted": false
+     }
+    },
+    {
+     "source": "official_cardlist",
+     "kind": "official",
+     "status": "ok",
+     "url": "https://www.onepiece-cardgame.com/cardlist/?series=550037",
+     "fetched_at": "2026-12-24T16:57:10+09:00",
+     "count": 34,
+     "official_total": null,
+     "error": null,
+     "metadata": {
+      "code": "ST37",
+      "series_id": "550037",
+      "confidence": "confirmed",
+      "sha256": "adcd308fd8ae3ba27107c6cf8fc2c7aa3c217ee573ee81749c70eb4598ebdd54"
+     }
+    },
+    {
+     "source": "official_cardlist",
+     "kind": "official",
+     "status": "ok",
+     "url": "https://www.onepiece-cardgame.com/cardlist/?series=550038",
+     "fetched_at": "2026-12-24T16:57:10+09:00",
+     "count": 34,
+     "official_total": null,
+     "error": null,
+     "metadata": {
+      "code": "ST38",
+      "series_id": "550038",
+      "confidence": "confirmed",
+      "sha256": "0de00a0bbdb8c7d4a0305c11ffd84b47f9b39bbef61e534f78c03f96dc7109d6"
+     }
+    },
+    {
+     "source": "official_cardlist",
+     "kind": "official",
+     "status": "ok",
+     "url": "https://www.onepiece-cardgame.com/cardlist/?series=550701",
+     "fetched_at": "2026-12-24T16:57:10+09:00",
+     "count": 51,
+     "official_total": null,
+     "error": null,
+     "metadata": {
+      "code": "FAMILY",
+      "series_id": "550701",
+      "confidence": "confirmed",
+      "sha256": "b4356bae195ac0403fa55fc8366df599c100c680c2ab463eaaccb82ba8b2de60"
+     }
+    },
+    {
+     "source": "official_cardlist",
+     "kind": "official",
+     "status": "ok",
+     "url": "https://www.onepiece-cardgame.com/cardlist/?series=550801",
+     "fetched_at": "2026-12-24T16:57:10+09:00",
+     "count": 203,
+     "official_total": null,
+     "error": null,
+     "metadata": {
+      "code": "LIMITED",
+      "series_id": "550801",
+      "confidence": "confirmed",
+      "sha256": "6be3825fb4e43e9a95a3e6981a86e240506db19e960a82dc28fe4c8bb6174243"
+     }
+    },
+    {
+     "source": "official_cardlist",
+     "kind": "official",
+     "status": "ok",
+     "url": "https://www.onepiece-cardgame.com/cardlist/?series=550901",
+     "fetched_at": "2026-12-24T16:57:10+09:00",
+     "count": 482,
+     "official_total": null,
+     "error": null,
+     "metadata": {
+      "code": "PROMO",
+      "series_id": "550901",
+      "confidence": "confirmed",
+      "sha256": "b4098b9906d8739d8263cc67e36e747f30f6aaba5b5170105a768df27e7b0e8c"
+     }
+    }
+   ],
+   "pending_summary": {
+    "total": 0,
+    "by_kind": {},
+    "blocked": 0,
+    "manual": 0,
+    "oldest_first_seen_at": null,
+    "next_retry_at": null
+   },
+   "warnings": []
+  }
+ ],
+ "pending": {},
+ "official_product_count": 5
 }
