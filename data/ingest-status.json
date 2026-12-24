@@ -4,7 +4,7 @@
   "onepiece": {
    "alert_needed": false,
    "alert_reasons": [],
-   "armed": false,
+   "armed": true,
    "dry_run_requested": false,
    "last_applied_at": null,
    "last_dry_run": {
@@ -3480,7 +3480,7 @@
   "pokemon": {
    "alert_needed": false,
    "alert_reasons": [],
-   "armed": false,
+   "armed": true,
    "dry_run_requested": false,
    "last_applied_at": null,
    "last_dry_run": {
