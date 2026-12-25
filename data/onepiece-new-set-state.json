@@ -40,7 +40,8 @@
     "release-1d",
     "release",
     "release+1d",
-    "release+3d"
+    "release+3d",
+    "release+7d"
    ]
   },
   "ST37": {
@@ -56,7 +57,8 @@
     "release-1d",
     "release",
     "release+1d",
-    "release+3d"
+    "release+3d",
+    "release+7d"
    ]
   }
  },
@@ -514,14 +516,14 @@
    "name": "スタートデッキ 砂漠の王女と海賊たち【ST-37】",
    "first_seen": "2026-12-24",
    "row_count": 34,
-   "last_checked": "2026-12-24"
+   "last_checked": "2026-12-26"
   },
   "550038": {
    "code": "ST38",
    "name": "スタートデッキ バロックワークス【ST-38】",
    "first_seen": "2026-12-24",
    "row_count": 34,
-   "last_checked": "2026-12-24"
+   "last_checked": "2026-12-26"
   }
  },
  "rows": {
@@ -48921,6 +48923,132 @@
       "series_id": "550901",
       "confidence": "confirmed",
       "sha256": "b4098b9906d8739d8263cc67e36e747f30f6aaba5b5170105a768df27e7b0e8c"
+     }
+    }
+   ],
+   "pending_summary": {
+    "total": 0,
+    "by_kind": {},
+    "blocked": 0,
+    "manual": 0,
+    "oldest_first_seen_at": null,
+    "next_retry_at": null
+   },
+   "warnings": []
+  },
+  {
+   "at": "2026-12-26T00:21:30.223632+09:00",
+   "status": "ok",
+   "triggers": [
+    {
+     "type": "milestone",
+     "codes": [
+      "ST37",
+      "ST38"
+     ],
+     "milestones": {
+      "ST37": [
+       "release+7d"
+      ],
+      "ST38": [
+       "release+7d"
+      ]
+     }
+    }
+   ],
+   "new_sets": [],
+   "new_singles": 0,
+   "images_filled": 0,
+   "pending_images": 0,
+   "official_product_count": 5,
+   "known_product_count": 5,
+   "pending_milestones": [],
+   "events": [
+    {
+     "kind": "milestone",
+     "code": "ST38",
+     "milestone": "release+7d",
+     "due_at": "2026-12-26",
+     "reason": "milestone"
+    },
+    {
+     "kind": "milestone",
+     "code": "ST37",
+     "milestone": "release+7d",
+     "due_at": "2026-12-26",
+     "reason": "milestone"
+    }
+   ],
+   "source_results": [
+    {
+     "source": "official_products",
+     "kind": "official",
+     "status": "ok",
+     "url": "https://www.onepiece-cardgame.com/products/",
+     "fetched_at": "2026-12-26T00:21:30+09:00",
+     "count": 5,
+     "official_total": null,
+     "error": null,
+     "metadata": {
+      "sha256": "8563bfba120bd6a938e882a34c60c24d98ada37339e4ee0074fa2aee7cade342"
+     }
+    },
+    {
+     "source": "official_cardlist_index",
+     "kind": "official",
+     "status": "ok",
+     "url": "https://www.onepiece-cardgame.com/cardlist/",
+     "fetched_at": "2026-12-26T00:21:30+09:00",
+     "count": 66,
+     "official_total": null,
+     "error": null,
+     "metadata": {
+      "sha256": "b91251b3ec973efc239662851a16e85138d9e80fe72f45b5674862ff7e43e473"
+     }
+    },
+    {
+     "source": "limitless",
+     "kind": "complement",
+     "status": "unavailable",
+     "url": null,
+     "fetched_at": "2026-12-26T00:21:30+09:00",
+     "count": 0,
+     "official_total": null,
+     "error": "no_response_real_url_adapter;pattern_generation_disabled",
+     "metadata": {
+      "adopted": false
+     }
+    },
+    {
+     "source": "official_cardlist",
+     "kind": "official",
+     "status": "ok",
+     "url": "https://www.onepiece-cardgame.com/cardlist/?series=550037",
+     "fetched_at": "2026-12-26T00:21:30+09:00",
+     "count": 34,
+     "official_total": null,
+     "error": null,
+     "metadata": {
+      "code": "ST37",
+      "series_id": "550037",
+      "confidence": "confirmed",
+      "sha256": "adcd308fd8ae3ba27107c6cf8fc2c7aa3c217ee573ee81749c70eb4598ebdd54"
+     }
+    },
+    {
+     "source": "official_cardlist",
+     "kind": "official",
+     "status": "ok",
+     "url": "https://www.onepiece-cardgame.com/cardlist/?series=550038",
+     "fetched_at": "2026-12-26T00:21:30+09:00",
+     "count": 34,
+     "official_total": null,
+     "error": null,
+     "metadata": {
+      "code": "ST38",
+      "series_id": "550038",
+      "confidence": "confirmed",
+      "sha256": "0de00a0bbdb8c7d4a0305c11ffd84b47f9b39bbef61e534f78c03f96dc7109d6"
      }
     }
    ],

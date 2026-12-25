@@ -1,5 +1,5 @@
 {
- "last_checked_at": "2026-12-25T00:25:30+09:00",
+ "last_checked_at": "2026-12-26T00:21:30+09:00",
  "titles": {
   "onepiece": {
    "alert_needed": false,
@@ -1685,9 +1685,9 @@
     "warnings": []
    },
    "last_dry_run_at": "2026-12-24T09:36:23+09:00",
-   "last_observed_at": "2026-12-25T00:25:30+09:00",
+   "last_observed_at": "2026-12-26T00:21:30+09:00",
    "last_observed_product_count": 5,
-   "last_success_at": "2026-12-25T00:25:30+09:00",
+   "last_success_at": "2026-12-26T00:21:30+09:00",
    "last_updated_at": "2026-12-24T16:57:10+09:00",
    "manual_alerts": [],
    "official_product_count": 5,
@@ -3741,6 +3741,134 @@
      "status": "no_change",
      "triggers": [],
      "warnings": []
+    },
+    {
+     "alerts": [],
+     "at": "2026-12-26T00:21:30+09:00",
+     "dry_run": false,
+     "events": [
+      {
+       "code": "ST38",
+       "due_at": "2026-12-26",
+       "kind": "milestone",
+       "milestone": "release+7d",
+       "reason": "milestone"
+      },
+      {
+       "code": "ST37",
+       "due_at": "2026-12-26",
+       "kind": "milestone",
+       "milestone": "release+7d",
+       "reason": "milestone"
+      }
+     ],
+     "id_mappings": [],
+     "images_filled": 0,
+     "known_product_count": 5,
+     "new_sets": [],
+     "new_singles": 0,
+     "official_product_count": 5,
+     "pending_milestones": [],
+     "pending_summary": {
+      "blocked": 0,
+      "by_kind": {},
+      "manual": 0,
+      "next_retry_at": null,
+      "oldest_first_seen_at": null,
+      "total": 0
+     },
+     "source_results": [
+      {
+       "count": 5,
+       "error": null,
+       "fetched_at": "2026-12-26T00:21:30+09:00",
+       "kind": "official",
+       "metadata": {
+        "sha256": "8563bfba120bd6a938e882a34c60c24d98ada37339e4ee0074fa2aee7cade342"
+       },
+       "official_total": null,
+       "source": "official_products",
+       "status": "ok",
+       "url": "https://www.onepiece-cardgame.com/products/"
+      },
+      {
+       "count": 66,
+       "error": null,
+       "fetched_at": "2026-12-26T00:21:30+09:00",
+       "kind": "official",
+       "metadata": {
+        "sha256": "b91251b3ec973efc239662851a16e85138d9e80fe72f45b5674862ff7e43e473"
+       },
+       "official_total": null,
+       "source": "official_cardlist_index",
+       "status": "ok",
+       "url": "https://www.onepiece-cardgame.com/cardlist/"
+      },
+      {
+       "count": 0,
+       "error": "no_response_real_url_adapter;pattern_generation_disabled",
+       "fetched_at": "2026-12-26T00:21:30+09:00",
+       "kind": "complement",
+       "metadata": {
+        "adopted": false
+       },
+       "official_total": null,
+       "source": "limitless",
+       "status": "unavailable",
+       "url": null
+      },
+      {
+       "count": 34,
+       "error": null,
+       "fetched_at": "2026-12-26T00:21:30+09:00",
+       "kind": "official",
+       "metadata": {
+        "code": "ST37",
+        "confidence": "confirmed",
+        "series_id": "550037",
+        "sha256": "adcd308fd8ae3ba27107c6cf8fc2c7aa3c217ee573ee81749c70eb4598ebdd54"
+       },
+       "official_total": null,
+       "source": "official_cardlist",
+       "status": "ok",
+       "url": "https://www.onepiece-cardgame.com/cardlist/?series=550037"
+      },
+      {
+       "count": 34,
+       "error": null,
+       "fetched_at": "2026-12-26T00:21:30+09:00",
+       "kind": "official",
+       "metadata": {
+        "code": "ST38",
+        "confidence": "confirmed",
+        "series_id": "550038",
+        "sha256": "0de00a0bbdb8c7d4a0305c11ffd84b47f9b39bbef61e534f78c03f96dc7109d6"
+       },
+       "official_total": null,
+       "source": "official_cardlist",
+       "status": "ok",
+       "url": "https://www.onepiece-cardgame.com/cardlist/?series=550038"
+      }
+     ],
+     "status": "ok",
+     "triggers": [
+      {
+       "codes": [
+        "ST37",
+        "ST38"
+       ],
+       "milestones": {
+        "ST37": [
+         "release+7d"
+        ],
+        "ST38": [
+         "release+7d"
+        ]
+       },
+       "type": "milestone"
+      }
+     ],
+     "warnings": []
     }
    ],
    "skip": {
@@ -3759,6 +3887,38 @@
      "kind": "official",
      "official_total": null,
      "source": "official_products",
+     "status": "ok"
+    },
+    {
+     "count": 66,
+     "error": null,
+     "kind": "official",
+     "official_total": null,
+     "source": "official_cardlist_index",
+     "status": "ok"
+    },
+    {
+     "count": 0,
+     "error": "no_response_real_url_adapter;pattern_generation_disabled",
+     "kind": "complement",
+     "official_total": null,
+     "source": "limitless",
+     "status": "unavailable"
+    },
+    {
+     "count": 34,
+     "error": null,
+     "kind": "official",
+     "official_total": null,
+     "source": "official_cardlist",
+     "status": "ok"
+    },
+    {
+     "count": 34,
+     "error": null,
+     "kind": "official",
+     "official_total": null,
+     "source": "official_cardlist",
      "status": "ok"
     }
    ]
@@ -4148,9 +4308,9 @@
     "warnings": []
    },
    "last_dry_run_at": "2026-12-24T09:36:23+09:00",
-   "last_observed_at": "2026-12-25T00:25:30+09:00",
+   "last_observed_at": "2026-12-26T00:21:30+09:00",
    "last_observed_product_count": 10,
-   "last_success_at": "2026-12-25T00:25:30+09:00",
+   "last_success_at": "2026-12-26T00:21:30+09:00",
    "last_updated_at": "2026-12-24T16:57:10+09:00",
    "manual_alerts": [],
    "official_product_count": 10,
@@ -4161,7 +4321,7 @@
      "source": 2
     },
     "manual": 0,
-    "next_retry_at": "2026-12-25T23:27:15+09:00",
+    "next_retry_at": "2026-12-29T00:21:30+09:00",
     "oldest_first_seen_at": "2026-12-24T16:57:10+09:00",
     "total": 2
    },
@@ -4790,6 +4950,130 @@
      "status": "no_change",
      "trigger": null,
      "warnings": []
+    },
+    {
+     "added_count": 0,
+     "alerts": [],
+     "at": "2026-12-26T00:21:30+09:00",
+     "corrections": [],
+     "degraded": false,
+     "degraded_reason": null,
+     "dry_run": false,
+     "errors": [],
+     "events": [
+      {
+       "code": "m7",
+       "due_at": "2026-12-26T00:21:30+09:00",
+       "kind": "retry_due",
+       "milestone": null,
+       "reason": "retry_due"
+      }
+     ],
+     "filled_count": 0,
+     "id_mappings": [],
+     "known_product_count": 10,
+     "official_code_count": 9,
+     "official_new_series": false,
+     "official_product_count": 10,
+     "official_series": {
+      "slug": "mega",
+      "text": "「ポケモンカードゲーム MEGA」 シリーズ",
+      "url": "https://www.pokemon-card.com/rules/regulation/mega.html"
+     },
+     "official_series_count": 9,
+     "pending_milestones": [],
+     "pending_summary": {
+      "blocked": 0,
+      "by_kind": {
+       "source": 2
+      },
+      "manual": 0,
+      "next_retry_at": "2026-12-29T00:21:30+09:00",
+      "oldest_first_seen_at": "2026-12-24T16:57:10+09:00",
+      "total": 2
+     },
+     "products_count": 0,
+     "rejected_count": 2,
+     "source_results": [
+      {
+       "code": null,
+       "count": 10,
+       "error": null,
+       "fetched_at": "2026-12-26T00:21:30+09:00",
+       "kind": "official",
+       "metadata": {
+        "code_count": 9,
+        "new_series": false,
+        "product_count_definition": "displayed expansion/high-class pack product rows in the latest regulation series; products sharing one code are counted separately, while official_links/official_code_count are deduplicated by code",
+        "series_count": 9,
+        "series_url": "https://www.pokemon-card.com/rules/regulation/mega.html",
+        "stage": "latest_series"
+       },
+       "official_total": null,
+       "source": "official",
+       "status": "ok",
+       "url": "https://www.pokemon-card.com/rules/regulation/mega.html"
+      },
+      {
+       "code": "m7",
+       "count": 114,
+       "error": null,
+       "fetched_at": "2026-12-26T00:21:30+09:00",
+       "kind": "structured",
+       "metadata": {
+        "attribution": "Data by CardDex https://carddex.dev",
+        "image_rights": "not_granted_by_carddex_terms",
+        "set_id": "ja-M7",
+        "skipped_special_numbers": 0,
+        "total_cards": 114
+       },
+       "official_total": 78,
+       "source": "carddex",
+       "status": "ok",
+       "url": "https://api.carddex.dev/v1/sets/ja-M7/cards?pageSize=250"
+      },
+      {
+       "code": "m7",
+       "count": 0,
+       "error": "robots.txt disallows https://api.tcgdex.net/v2/ja/sets/M7",
+       "fetched_at": "2026-12-26T00:21:30+09:00",
+       "kind": "structured",
+       "metadata": {},
+       "official_total": null,
+       "source": "tcgdex",
+       "status": "fetch_error",
+       "url": "https://api.tcgdex.net/v2/ja/sets/M7"
+      },
+      {
+       "code": "m7",
+       "count": 114,
+       "error": null,
+       "fetched_at": "2026-12-26T00:21:30+09:00",
+       "kind": "unofficial",
+       "metadata": {},
+       "official_total": 78,
+       "source": "cardstop",
+       "status": "ok",
+       "url": "https://price.cardstophk.com/en/cardlist/pokemon/m7/"
+      },
+      {
+       "code": "m7",
+       "count": 0,
+       "error": "HTTP 403 https://www.fujicardshop.com/card-lists/aura-seeker/",
+       "fetched_at": "2026-12-26T00:21:30+09:00",
+       "kind": "unofficial",
+       "metadata": {},
+       "official_total": null,
+       "source": "fuji",
+       "status": "fetch_error",
+       "url": "https://www.fujicardshop.com/card-lists/aura-seeker/"
+      }
+     ],
+     "status": "observed_no_change",
+     "trigger": {
+      "m7": "retry_due"
+     },
+     "warnings": []
     }
    ],
    "skip": {
@@ -4809,6 +5093,38 @@
      "official_total": null,
      "source": "official",
      "status": "ok"
+    },
+    {
+     "count": 114,
+     "error": null,
+     "kind": "structured",
+     "official_total": 78,
+     "source": "carddex",
+     "status": "ok"
+    },
+    {
+     "count": 0,
+     "error": "robots.txt disallows https://api.tcgdex.net/v2/ja/sets/M7",
+     "kind": "structured",
+     "official_total": null,
+     "source": "tcgdex",
+     "status": "fetch_error"
+    },
+    {
+     "count": 114,
+     "error": null,
+     "kind": "unofficial",
+     "official_total": 78,
+     "source": "cardstop",
+     "status": "ok"
+    },
+    {
+     "count": 0,
+     "error": "HTTP 403 https://www.fujicardshop.com/card-lists/aura-seeker/",
+     "kind": "unofficial",
+     "official_total": null,
+     "source": "fuji",
+     "status": "fetch_error"
     }
    ]
   }

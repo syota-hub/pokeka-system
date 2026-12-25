@@ -516,15 +516,231 @@
     "trigger": {
      "m7": "retry_due"
     }
+   },
+   {
+    "added": [],
+    "alerts": [],
+    "at": "2026-12-26T00:21:30+09:00",
+    "carddex_usage": {
+     "blocked_429": false,
+     "daily_limit": 1000,
+     "daily_local_cap": 900,
+     "date_utc": "2026-12-25",
+     "per_run_cap": 10,
+     "requests": 2,
+     "run_requests": 2
+    },
+    "corrections": [],
+    "data_changed": false,
+    "degraded": false,
+    "degraded_reason": null,
+    "errors": [],
+    "events": [
+     {
+      "code": "m7",
+      "due_at": "2026-12-26T00:21:30+09:00",
+      "kind": "retry_due",
+      "milestone": null,
+      "reason": "retry_due"
+     }
+    ],
+    "filled": [],
+    "heavy_observations": [
+     {
+      "code": "m7",
+      "why": "retry_due"
+     }
+    ],
+    "id_mappings": [],
+    "known_product_count": 10,
+    "official_code_count": 9,
+    "official_new_series": false,
+    "official_product_count": 10,
+    "official_products": [
+     {
+      "code": "m7",
+      "text": "拡張パック「ハドウシーカー」",
+      "url": "https://www.pokemon-card.com/ex/m7/"
+     },
+     {
+      "code": "m6a",
+      "text": "拡張パック「30th CELEBRATION」",
+      "url": "https://www.30th.pokemon-card.com/product/m6a"
+     },
+     {
+      "code": "m6",
+      "text": "拡張パック「ストームエメラルダ」",
+      "url": "https://www.pokemon-card.com/ex/m6/"
+     },
+     {
+      "code": "m5",
+      "text": "拡張パック「アビスアイ」",
+      "url": "https://www.pokemon-card.com/ex/m5/"
+     },
+     {
+      "code": "m4",
+      "text": "拡張パック「ニンジャスピナー」",
+      "url": "https://www.pokemon-card.com/ex/m4/"
+     },
+     {
+      "code": "m3",
+      "text": "拡張パック「ムニキスゼロ」",
+      "url": "https://www.pokemon-card.com/ex/m3/"
+     },
+     {
+      "code": "m2a",
+      "text": "ハイクラスパック「MEGAドリームex」",
+      "url": "https://www.pokemon-card.com/ex/m2a/"
+     },
+     {
+      "code": "m2",
+      "text": "拡張パック「インフェルノX」",
+      "url": "https://www.pokemon-card.com/ex/m2/"
+     },
+     {
+      "code": "m1",
+      "text": "拡張パック「メガブレイブ」",
+      "url": "https://www.pokemon-card.com/ex/m1/"
+     },
+     {
+      "code": "m1",
+      "text": "拡張パック「メガシンフォニア」",
+      "url": "https://www.pokemon-card.com/ex/m1/"
+     }
+    ],
+    "official_series": {
+     "slug": "mega",
+     "text": "「ポケモンカードゲーム MEGA」 シリーズ",
+     "url": "https://www.pokemon-card.com/rules/regulation/mega.html"
+    },
+    "official_series_count": 9,
+    "pending_milestones": [],
+    "pending_summary": {
+     "blocked": 0,
+     "by_kind": {
+      "source": 2
+     },
+     "manual": 0,
+     "next_retry_at": "2026-12-29T00:21:30+09:00",
+     "oldest_first_seen_at": "2026-12-24T16:57:10+09:00",
+     "total": 2
+    },
+    "rejected": [
+     {
+      "conflicts": [
+       {
+        "candidate": "U",
+        "existing": "C",
+        "field": "rarity"
+       }
+      ],
+      "id": "m7-032",
+      "number": "032/078",
+      "reason": "existing_record_conflict_quarantined",
+      "resolution": "existing_official_kept"
+     },
+     {
+      "conflicts": [
+       {
+        "candidate": "C",
+        "existing": "U",
+        "field": "rarity"
+       }
+      ],
+      "id": "m7-047",
+      "number": "047/078",
+      "reason": "existing_record_conflict_quarantined",
+      "resolution": "existing_official_kept"
+     }
+    ],
+    "source_results": [
+     {
+      "code": null,
+      "count": 10,
+      "error": null,
+      "fetched_at": "2026-12-26T00:21:30+09:00",
+      "kind": "official",
+      "metadata": {
+       "code_count": 9,
+       "new_series": false,
+       "product_count_definition": "displayed expansion/high-class pack product rows in the latest regulation series; products sharing one code are counted separately, while official_links/official_code_count are deduplicated by code",
+       "series_count": 9,
+       "series_url": "https://www.pokemon-card.com/rules/regulation/mega.html",
+       "stage": "latest_series"
+      },
+      "official_total": null,
+      "source": "official",
+      "status": "ok",
+      "url": "https://www.pokemon-card.com/rules/regulation/mega.html"
+     },
+     {
+      "code": "m7",
+      "count": 114,
+      "error": null,
+      "fetched_at": "2026-12-26T00:21:30+09:00",
+      "kind": "structured",
+      "metadata": {
+       "attribution": "Data by CardDex https://carddex.dev",
+       "image_rights": "not_granted_by_carddex_terms",
+       "set_id": "ja-M7",
+       "skipped_special_numbers": 0,
+       "total_cards": 114
+      },
+      "official_total": 78,
+      "source": "carddex",
+      "status": "ok",
+      "url": "https://api.carddex.dev/v1/sets/ja-M7/cards?pageSize=250"
+     },
+     {
+      "code": "m7",
+      "count": 0,
+      "error": "robots.txt disallows https://api.tcgdex.net/v2/ja/sets/M7",
+      "fetched_at": "2026-12-26T00:21:30+09:00",
+      "kind": "structured",
+      "metadata": {},
+      "official_total": null,
+      "source": "tcgdex",
+      "status": "fetch_error",
+      "url": "https://api.tcgdex.net/v2/ja/sets/M7"
+     },
+     {
+      "code": "m7",
+      "count": 114,
+      "error": null,
+      "fetched_at": "2026-12-26T00:21:30+09:00",
+      "kind": "unofficial",
+      "metadata": {},
+      "official_total": 78,
+      "source": "cardstop",
+      "status": "ok",
+      "url": "https://price.cardstophk.com/en/cardlist/pokemon/m7/"
+     },
+     {
+      "code": "m7",
+      "count": 0,
+      "error": "HTTP 403 https://www.fujicardshop.com/card-lists/aura-seeker/",
+      "fetched_at": "2026-12-26T00:21:30+09:00",
+      "kind": "unofficial",
+      "metadata": {},
+      "official_total": null,
+      "source": "fuji",
+      "status": "fetch_error",
+      "url": "https://www.fujicardshop.com/card-lists/aura-seeker/"
+     }
+    ],
+    "status": "observed_no_change",
+    "trigger": {
+     "m7": "retry_due"
+    }
    }
   ],
   "carddex_usage": {
    "blocked_429": false,
    "daily_limit": 1000,
    "daily_local_cap": 900,
-   "date_utc": "2026-12-24",
+   "date_utc": "2026-12-25",
    "per_run_cap": 10,
-   "requests": 4,
+   "requests": 2,
    "run_requests": 2
   },
   "ignored_codes": [],
@@ -636,7 +852,7 @@
   ],
   "pending": {
    "source:m7:fuji:cards": {
-    "attempts": 2,
+    "attempts": 3,
     "code": "m7",
     "detail": {
      "error": "HTTP 403 https://www.fujicardshop.com/card-lists/aura-seeker/"
@@ -646,14 +862,14 @@
     "first_seen_at": "2026-12-24T16:57:10+09:00",
     "key": "source:m7:fuji:cards",
     "kind": "source",
-    "last_attempt_at": "2026-12-24T23:27:15+09:00",
-    "next_retry_at": "2026-12-25T23:27:15+09:00",
+    "last_attempt_at": "2026-12-26T00:21:30+09:00",
+    "next_retry_at": "2026-12-29T00:21:30+09:00",
     "reason": "fetch_error",
     "source": "fuji",
     "status": "retry"
    },
    "source:m7:tcgdex:cards": {
-    "attempts": 2,
+    "attempts": 3,
     "code": "m7",
     "detail": {
      "error": "robots.txt disallows https://api.tcgdex.net/v2/ja/sets/M7"
@@ -663,8 +879,8 @@
     "first_seen_at": "2026-12-24T16:57:10+09:00",
     "key": "source:m7:tcgdex:cards",
     "kind": "source",
-    "last_attempt_at": "2026-12-24T23:27:15+09:00",
-    "next_retry_at": "2026-12-25T23:27:15+09:00",
+    "last_attempt_at": "2026-12-26T00:21:30+09:00",
+    "next_retry_at": "2026-12-29T00:21:30+09:00",
     "reason": "fetch_error",
     "source": "tcgdex",
     "status": "retry"
@@ -6034,7 +6250,7 @@
      "secret_36_host": "www.fujicardshop.com",
      "visual_check": "not completed in this environment; image fetch returned no readable/visual content to the agent"
     },
-    "last_observed_at": "2026-12-24T23:27:15+09:00",
+    "last_observed_at": "2026-12-26T00:21:30+09:00",
     "name": "ハドウシーカー",
     "official_total": 78,
     "product": {
