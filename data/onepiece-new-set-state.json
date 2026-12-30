@@ -495,21 +495,21 @@
    "name": "ファミリーデッキセット",
    "row_count": 51,
    "first_seen": "2026-12-02",
-   "last_checked": "2026-12-24"
+   "last_checked": "2026-12-31"
   },
   "550801": {
    "code": "LIMITED",
    "name": "限定商品収録カード",
    "row_count": 203,
    "first_seen": "2026-12-02",
-   "last_checked": "2026-12-24"
+   "last_checked": "2026-12-31"
   },
   "550901": {
    "code": "PROMO",
    "name": "プロモーションカード",
    "row_count": 482,
    "first_seen": "2026-12-02",
-   "last_checked": "2026-12-24"
+   "last_checked": "2026-12-31"
   },
   "550037": {
    "code": "ST37",
@@ -48606,7 +48606,7 @@
    "set_name": "スタートデッキ バロックワークス【ST-38】"
   }
  },
- "last_inventory_at": "2026-12-24",
+ "last_inventory_at": "2026-12-31",
  "audit": [
   {
    "at": "2026-12-24T16:57:10.807666+09:00",
@@ -49049,6 +49049,129 @@
       "series_id": "550038",
       "confidence": "confirmed",
       "sha256": "0de00a0bbdb8c7d4a0305c11ffd84b47f9b39bbef61e534f78c03f96dc7109d6"
+     }
+    }
+   ],
+   "pending_summary": {
+    "total": 0,
+    "by_kind": {},
+    "blocked": 0,
+    "manual": 0,
+    "oldest_first_seen_at": null,
+    "next_retry_at": null
+   },
+   "warnings": []
+  },
+  {
+   "at": "2026-12-31T08:24:17.561598+09:00",
+   "status": "ok",
+   "triggers": [
+    {
+     "type": "inventory"
+    }
+   ],
+   "new_sets": [],
+   "new_singles": 0,
+   "images_filled": 0,
+   "pending_images": 0,
+   "official_product_count": 5,
+   "known_product_count": 5,
+   "pending_milestones": [],
+   "events": [
+    {
+     "kind": "inventory",
+     "code": null,
+     "milestone": null,
+     "due_at": null,
+     "reason": "inventory"
+    }
+   ],
+   "source_results": [
+    {
+     "source": "official_products",
+     "kind": "official",
+     "status": "ok",
+     "url": "https://www.onepiece-cardgame.com/products/",
+     "fetched_at": "2026-12-31T08:24:17+09:00",
+     "count": 5,
+     "official_total": null,
+     "error": null,
+     "metadata": {
+      "sha256": "fad925aa75b67411e9f95425d5e92d540b8434e7c7abcfced06de84483950480"
+     }
+    },
+    {
+     "source": "official_cardlist_index",
+     "kind": "official",
+     "status": "ok",
+     "url": "https://www.onepiece-cardgame.com/cardlist/",
+     "fetched_at": "2026-12-31T08:24:17+09:00",
+     "count": 66,
+     "official_total": null,
+     "error": null,
+     "metadata": {
+      "sha256": "b91251b3ec973efc239662851a16e85138d9e80fe72f45b5674862ff7e43e473"
+     }
+    },
+    {
+     "source": "limitless",
+     "kind": "complement",
+     "status": "unavailable",
+     "url": null,
+     "fetched_at": "2026-12-31T08:24:17+09:00",
+     "count": 0,
+     "official_total": null,
+     "error": "no_response_real_url_adapter;pattern_generation_disabled",
+     "metadata": {
+      "adopted": false
+     }
+    },
+    {
+     "source": "official_cardlist",
+     "kind": "official",
+     "status": "ok",
+     "url": "https://www.onepiece-cardgame.com/cardlist/?series=550701",
+     "fetched_at": "2026-12-31T08:24:17+09:00",
+     "count": 51,
+     "official_total": null,
+     "error": null,
+     "metadata": {
+      "code": "FAMILY",
+      "series_id": "550701",
+      "confidence": "confirmed",
+      "sha256": "b4356bae195ac0403fa55fc8366df599c100c680c2ab463eaaccb82ba8b2de60"
+     }
+    },
+    {
+     "source": "official_cardlist",
+     "kind": "official",
+     "status": "ok",
+     "url": "https://www.onepiece-cardgame.com/cardlist/?series=550801",
+     "fetched_at": "2026-12-31T08:24:17+09:00",
+     "count": 203,
+     "official_total": null,
+     "error": null,
+     "metadata": {
+      "code": "LIMITED",
+      "series_id": "550801",
+      "confidence": "confirmed",
+      "sha256": "6be3825fb4e43e9a95a3e6981a86e240506db19e960a82dc28fe4c8bb6174243"
+     }
+    },
+    {
+     "source": "official_cardlist",
+     "kind": "official",
+     "status": "ok",
+     "url": "https://www.onepiece-cardgame.com/cardlist/?series=550901",
+     "fetched_at": "2026-12-31T08:24:17+09:00",
+     "count": 482,
+     "official_total": null,
+     "error": null,
+     "metadata": {
+      "code": "PROMO",
+      "series_id": "550901",
+      "confidence": "confirmed",
+      "sha256": "b4098b9906d8739d8263cc67e36e747f30f6aaba5b5170105a768df27e7b0e8c"
      }
     }
    ],
