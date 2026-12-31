@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-29",
+ "updated_at": "2026-12-31",
  "items": {
   "op01-094": {
    "buyback": 105000,
@@ -80,7 +80,7 @@
    "sale": null
   },
   "op01-002": {
-   "buyback": 5,
+   "buyback": 2,
    "flea": null,
    "psa": null,
    "sale": null
@@ -254,7 +254,7 @@
    "sale": null
   },
   "op03-030": {
-   "buyback": 3,
+   "buyback": 2,
    "flea": null,
    "psa": null,
    "sale": null
@@ -596,7 +596,7 @@
    "sale": null
   },
   "op12-037": {
-   "buyback": 70,
+   "buyback": 100,
    "flea": null,
    "psa": null,
    "sale": null
@@ -644,7 +644,7 @@
    "sale": null
   },
   "op13-119": {
-   "buyback": 20,
+   "buyback": 30,
    "flea": null,
    "psa": null,
    "sale": null
@@ -680,7 +680,7 @@
    "sale": null
   },
   "op14-041~eb05~parallel~art-a": {
-   "buyback": 6000,
+   "buyback": 5000,
    "flea": null,
    "psa": null,
    "sale": null
@@ -1298,7 +1298,7 @@
    "sale": null
   },
   "st30-004": {
-   "buyback": 150,
+   "buyback": 200,
    "flea": null,
    "psa": null,
    "sale": null
@@ -1466,7 +1466,7 @@
    "sale": null
   },
   "prb02-015": {
-   "buyback": 5,
+   "buyback": 2,
    "flea": null,
    "psa": null,
    "sale": null
@@ -3062,7 +3062,7 @@
    "sale": null
   },
   "op10-111~op10~parallel~art-a": {
-   "buyback": 400,
+   "buyback": 300,
    "flea": null,
    "psa": null,
    "sale": null
@@ -3146,7 +3146,7 @@
    "sale": null
   },
   "op10-060": {
-   "buyback": 2,
+   "buyback": 3,
    "flea": null,
    "psa": null,
    "sale": null
@@ -4652,7 +4652,7 @@
    "sale": null
   },
   "op18-061~op18~parallel~art-a": {
-   "buyback": 400,
+   "buyback": 300,
    "flea": null,
    "psa": null,
    "sale": null
@@ -4790,7 +4790,7 @@
    "sale": null
   },
   "eb01-048~eb01~parallel~art-a": {
-   "buyback": 700,
+   "buyback": 600,
    "flea": null,
    "psa": null,
    "sale": null
@@ -5318,7 +5318,7 @@
    "sale": null
   },
   "eb05-001~eb05~parallel~art-a": {
-   "buyback": 600,
+   "buyback": 500,
    "flea": null,
    "psa": null,
    "sale": null
@@ -6380,7 +6380,7 @@
    "sale": null
   },
   "st37-003~st37~parallel~art-a": {
-   "buyback": 150,
+   "buyback": 200,
    "flea": null,
    "psa": null,
    "sale": null
@@ -6561,6 +6561,18 @@
   },
   "st38-007~st38~parallel~art-a": {
    "buyback": 50,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op14-100": {
+   "buyback": 5,
+   "flea": null,
+   "psa": null,
+   "sale": null
+  },
+  "op15-056": {
+   "buyback": 2,
    "flea": null,
    "psa": null,
    "sale": null
